@@ -1,48 +1,94 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 
 export function Navbar() {
+  const [open, setOpen] = useState(false)
+
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`
+
   return (
-    <header className="bg-[#0a0a0a]/80 backdrop-blur border-b border-[#2d2d2d]">
+    <header className="bg-background/80 backdrop-blur border-b border-border">
       <Container className="flex items-center justify-between py-4">
-        <NavLink to="/" className="text-[#00ff41] font-mono text-sm tracking-[0.2em] uppercase">
+        <NavLink to="/" className="text-primary font-mono text-sm tracking-[0.2em] uppercase">
           Diavel Services
         </NavLink>
-        <nav className="flex gap-8">
+
+        {/* Desktop nav */}
+        <nav className="hidden md:flex gap-8">
+          <NavLink to="/servicios" className={linkClass}>Servicios</NavLink>
+          <NavLink to="/casos" className={linkClass}>Casos</NavLink>
+          <NavLink to="/sobre-mi" className={linkClass}>Sobre mí</NavLink>
+          <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
+        </nav>
+
+        {/* Hamburger */}
+        <button
+          className="flex md:hidden p-2 min-w-[44px] min-h-[44px] items-center justify-center text-foreground"
+          onClick={() => setOpen(true)}
+          aria-label="Abrir menú"
+        >
+          <Menu className="size-5" />
+        </button>
+      </Container>
+
+      {/* Overlay */}
+      {open && (
+        <div
+          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
+
+      {/* Drawer */}
+      <div
+        className={
+          `fixed top-0 right-0 z-50 h-full w-64 bg-background border-l border-border transform transition-transform duration-300 md:hidden ` +
+          (open ? 'translate-x-0' : 'translate-x-full')
+        }
+      >
+        <div className="flex items-center justify-end p-4">
+          <button
+            className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground"
+            onClick={() => setOpen(false)}
+            aria-label="Cerrar menú"
+          >
+            <X className="size-5" />
+          </button>
+        </div>
+        <nav className="flex flex-col gap-2 px-6">
           <NavLink
             to="/servicios"
-            className={({ isActive }) =>
-              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
-            }
+            className={linkClass}
+            onClick={() => setOpen(false)}
           >
-            Servicios
+            <span className="block py-3">Servicios</span>
           </NavLink>
           <NavLink
             to="/casos"
-            className={({ isActive }) =>
-              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
-            }
+            className={linkClass}
+            onClick={() => setOpen(false)}
           >
-            Casos
+            <span className="block py-3">Casos</span>
           </NavLink>
           <NavLink
             to="/sobre-mi"
-            className={({ isActive }) =>
-              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
-            }
+            className={linkClass}
+            onClick={() => setOpen(false)}
           >
-            Sobre mí
+            <span className="block py-3">Sobre mí</span>
           </NavLink>
           <NavLink
             to="/contacto"
-            className={({ isActive }) =>
-              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
-            }
+            className={linkClass}
+            onClick={() => setOpen(false)}
           >
-            Contacto
+            <span className="block py-3">Contacto</span>
           </NavLink>
         </nav>
-      </Container>
+      </div>
     </header>
   )
 }

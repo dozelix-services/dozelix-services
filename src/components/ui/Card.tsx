@@ -6,5 +6,5 @@ type CardProps = {
 };
 
 export function Card({ children, className = '' }: CardProps) {
-  return <div className={`border border-[#2d2d2d] bg-[#111111] p-6 transition-colors duration-200 hover:border-[#00ff41] ${className}`}>{children}</div>;
+  return <div className={`border border-border bg-card p-4 md:p-6 transition-colors duration-200 hover:border-primary ${className}`}>{children}</div>;
 }

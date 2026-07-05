@@ -5,7 +5,7 @@ import { caseStudies } from '@/data/caseStudies'
 
 export function CasosEstudio() {
   return (
-    <Container className="py-20">
+    <Container className="py-16 md:py-20">
       <SectionTitle>Casos de estudio</SectionTitle>
       <div className="grid gap-6 md:grid-cols-2">
         {caseStudies.map((c) => (

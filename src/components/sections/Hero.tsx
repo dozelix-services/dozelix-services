@@ -6,13 +6,13 @@ import { TypeWriter } from '@/components/ui/TypeWriter'
 export function Hero() {
   return (
     <section className="bg-[#0a0a0a]">
-      <Container className="py-32">
+      <Container className="py-20 md:py-32">
         <div className="space-y-6">
           <Badge>Servicios web</Badge>
-          <h1 className="font-mono text-5xl font-bold tracking-tight sm:text-7xl text-[#e8e8e8]">
+          <h1 className="font-mono text-5xl font-bold tracking-tight sm:text-7xl text-foreground">
             Soluciones digitales claras, rápidas y escalables.
           </h1>
-          <p className="max-w-xl text-base text-[#999999] font-mono">
+          <p className="max-w-xl text-base text-muted-foreground font-mono">
             <TypeWriter text="Diseño, desarrollo y acompañamiento para marcas que necesitan una web profesional y preparada para crecer." />
           </p>
           <div className="flex flex-wrap gap-3">

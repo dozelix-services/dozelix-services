@@ -12,7 +12,7 @@ export function Home() {
   return (
     <>
       <Hero />
-      <section className="bg-[#0a0a0a] py-20">
+      <section className="bg-background py-16 md:py-20">
         <Container>
           <SectionTitle>Servicios</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
@@ -21,13 +21,13 @@ export function Home() {
             ))}
           </div>
           <div className="mt-6">
-            <Link to="/servicios" className="font-mono text-xs uppercase tracking-[0.2em] text-[#00ff41] hover:underline">
+            <Link to="/servicios" className="font-mono text-xs uppercase tracking-[0.2em] text-primary hover:underline">
               Ver todos →
             </Link>
           </div>
         </Container>
       </section>
-      <section className="border-t border-[#2d2d2d] bg-[#0a0a0a] py-20">
+      <section className="border-t border-border bg-background py-16 md:py-20">
         <Container>
           <SectionTitle>Casos de estudio</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
@@ -36,7 +36,7 @@ export function Home() {
             ))}
           </div>
           <div className="mt-6">
-            <Link to="/casos" className="font-mono text-xs uppercase tracking-[0.2em] text-[#00ff41] hover:underline">
+            <Link to="/casos" className="font-mono text-xs uppercase tracking-[0.2em] text-primary hover:underline">
               Ver todos →
             </Link>
           </div>

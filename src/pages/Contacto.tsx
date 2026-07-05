@@ -14,11 +14,11 @@ const contactItems = [
 export function Contacto() {
   return (
     <section>
-      <Container className="py-20">
+      <Container className="py-16 md:py-20">
         <SectionTitle>Contacto</SectionTitle>
         <div className="grid gap-12 md:grid-cols-2 items-center">
           <div>
-            <p className="text-sm text-[#999999] font-mono leading-relaxed">
+            <p className="text-sm text-muted-foreground font-mono leading-relaxed">
               ¿Tenés un proyecto en mente? Hablemos y veamos cómo puedo ayudarte a llevarlo adelante.
             </p>
             <div className="mt-6">
@@ -27,7 +27,7 @@ export function Contacto() {
               </a>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {contactItems.map((item) => {
               const Icon = item.icon
               const Component = item.href ? 'a' : 'div'
@@ -37,11 +37,11 @@ export function Contacto() {
                   href={item.href}
                   target={item.href ? '_blank' : undefined}
                   rel={item.href ? 'noopener noreferrer' : undefined}
-                  className="border border-[#2d2d2d] p-5 hover:border-[#00ff41] transition-colors"
+                  className="border border-border p-5 hover:border-primary transition-colors"
                 >
-                  <Icon className="size-5 text-[#00ff41]" />
-                  <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#999999] font-mono">{item.label}</p>
-                  <p className="mt-1 text-sm text-[#e8e8e8] font-mono truncate">{item.value}</p>
+                  <Icon className="size-5 text-primary" />
+                  <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground font-mono">{item.label}</p>
+                  <p className="mt-1 text-sm text-foreground font-mono truncate">{item.value}</p>
                 </Component>
               )
             })}
