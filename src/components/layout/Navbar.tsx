@@ -1,18 +1,46 @@
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { Container } from '@/components/ui/Container'
 
 export function Navbar() {
   return (
-    <header className="border-b border-slate-200 bg-white/80 backdrop-blur">
+    <header className="bg-[#0a0a0a]/80 backdrop-blur border-b border-[#2d2d2d]">
       <Container className="flex items-center justify-between py-4">
-        <Link to="/" className="text-lg font-semibold text-slate-900">
-          Web Services
-        </Link>
-        <nav className="flex gap-4 text-sm text-slate-600">
-          <Link to="/servicios">Servicios</Link>
-          <Link to="/casos">Casos</Link>
-          <Link to="/sobre-mi">Sobre mí</Link>
-          <Link to="/contacto">Contacto</Link>
+        <NavLink to="/" className="text-[#00ff41] font-mono text-sm tracking-[0.2em] uppercase">
+          Diavel Services
+        </NavLink>
+        <nav className="flex gap-8">
+          <NavLink
+            to="/servicios"
+            className={({ isActive }) =>
+              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
+            }
+          >
+            Servicios
+          </NavLink>
+          <NavLink
+            to="/casos"
+            className={({ isActive }) =>
+              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
+            }
+          >
+            Casos
+          </NavLink>
+          <NavLink
+            to="/sobre-mi"
+            className={({ isActive }) =>
+              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
+            }
+          >
+            Sobre mí
+          </NavLink>
+          <NavLink
+            to="/contacto"
+            className={({ isActive }) =>
+              `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-[#00ff41]' : 'text-[#999999] hover:text-[#00ff41]'}`
+            }
+          >
+            Contacto
+          </NavLink>
         </nav>
       </Container>
     </header>
