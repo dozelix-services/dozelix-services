@@ -44,6 +44,9 @@ export function Navbar() {
 
       {/* Drawer */}
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menú de navegación"
         className={
           `fixed top-0 right-0 z-50 h-full w-64 bg-background border-l border-border transform transition-transform duration-300 md:hidden ` +
           (open ? 'translate-x-0' : 'translate-x-full')

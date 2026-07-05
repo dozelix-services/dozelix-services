@@ -1,5 +1,4 @@
 import { Container } from '@/components/ui/Container'
-import { Button } from '@/components/ui/button'
 import { SectionTitle } from '@/components/sections/SectionTitle'
 import { Mail, MapPin, Code2, Globe } from 'lucide-react'
 import { siteConfig } from '@/data/site'
@@ -22,8 +21,11 @@ export function Contacto() {
               ¿Tenés un proyecto en mente? Hablemos y veamos cómo puedo ayudarte a llevarlo adelante.
             </p>
             <div className="mt-6">
-              <a href={`mailto:${siteConfig.contactEmail}`}>
-                <Button>Enviar mensaje</Button>
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-mono text-xs uppercase tracking-[0.2em] whitespace-nowrap transition-all outline-none select-none h-8 gap-1.5 px-2.5 bg-primary text-primary-foreground hover:opacity-85"
+              >
+                Enviar mensaje
               </a>
             </div>
           </div>

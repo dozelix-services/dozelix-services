@@ -28,9 +28,19 @@ Auditoría OWASP, pentest, vulnerabilidades web.
 - **Uso**: `@redhat auditá seguridad del proyecto`
 - **Áreas**: OWASP Top 10, headers de seguridad, dependencias, autenticación y datos, infraestructura
 
+### `@debugfix` — Depuración y corrección técnica
+
+Corrige bugs, vulnerabilidades y problemas de calidad identificados por QA.
+
+- **Modo**: subagent
+- **Permisos**: lectura + escritura + bash (edición completa)
+- **Uso**: `@debugfix corregí los issues del QA`
+
 ---
 
-## Skill de planificación (default)
+## Skills
+
+### plan (default)
 
 El proyecto usa `default_agent: plan`. El skill `plan` (`.opencode/command/plan.md`) activa el flujo:
 
@@ -39,6 +49,16 @@ El proyecto usa `default_agent: plan`. El skill `plan` (`.opencode/command/plan.
 3. El usuario aprueba el plan
 4. Ejecución paso a paso
 5. Resumen y siguiente paso
+
+### git — Flujo de trabajo git
+
+Skill global definida en Notion: **[skill-git](https://app.notion.com/p/skill-git-3948a879508e817fbec9cefe4b8f98ca)**
+
+- **Activación**: keywords `commit`, `push`, `branch`, `PR`, `merge`, `git`
+- **Convencional commits** en español
+- **Estrategia**: `feature/*` → `develop` → `main`
+- **Hotfix**: `fix-*` directo a `main`/`develop`
+- El skill local `.opencode/command/git.md` carga las instrucciones desde Notion vía MCP
 
 ---
 
