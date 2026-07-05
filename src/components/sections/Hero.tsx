@@ -1,6 +1,6 @@
-import { Badge } from '../ui/Badge';
-import { Button } from '../ui/Button';
-import { Container } from '../ui/Container';
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/button'
+import { Container } from '@/components/ui/Container'
 
 export function Hero() {
   return (
