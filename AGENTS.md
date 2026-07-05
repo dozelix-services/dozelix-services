@@ -56,8 +56,8 @@ Skill global definida en Notion: **[skill-git](https://app.notion.com/p/skill-gi
 
 - **Activación**: keywords `commit`, `push`, `branch`, `PR`, `merge`, `git`
 - **Convencional commits** en español
-- **Estrategia**: `feature/*` → `develop` → `main`
-- **Hotfix**: `fix-*` directo a `main`/`develop`
+- **Estrategia**: `feature/*` → PR a `develop` → PR a `main`
+- **Hotfix**: `fix-*` desde `main` → PR a `main` (con backmerge a `develop`)
 - El skill local `.opencode/command/git.md` carga las instrucciones desde Notion vía MCP
 
 ---
