@@ -8,7 +8,11 @@ export const services = [
     description: 'Sitios rápidos, modernos y pensados para convertir.',
   },
   {
-    title: 'SEO',
+    title: 'SEO técnico',
     description: 'Optimización para mejorar la visibilidad en buscadores.',
+  },
+  {
+    title: 'Consultoría',
+    description: 'Acompañamiento estratégico para potenciar tu presencia digital.',
   },
 ];
