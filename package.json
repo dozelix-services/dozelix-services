@@ -1,7 +1,7 @@
 {
-  "name": "diavel-web",
+  "name": "diavel",
   "version": "1.0.0",
-  "description": "Diavel Services - Desarrollo web pragmático para PyMEs",
+  "description": "Diavel — Desarrollo web pragmático para PyMEs",
   "type": "module",
   "scripts": {
     "dev": "vite",

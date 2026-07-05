@@ -26,6 +26,14 @@ export function SobreMi() {
             </div>
           </div>
         </div>
+        <div className="mt-10 text-center">
+          <a
+            href="/portafolio"
+            className="inline-flex items-center justify-center border border-primary font-mono text-xs uppercase tracking-[0.2em] whitespace-nowrap transition-all h-8 gap-1.5 px-2.5 text-primary bg-transparent hover:bg-primary/10"
+          >
+            Ver portafolio personal →
+          </a>
+        </div>
       </Container>
     </section>
   )
