@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import { Container } from '@/components/ui/Container'
 import { Hero } from '@/components/sections/Hero'
 import { ServiceCard } from '@/components/sections/ServiceCard'
-import { CaseStudyPreview } from '@/components/sections/CaseStudyPreview'
 import { CTA } from '@/components/sections/CTA'
 import { SectionTitle } from '@/components/sections/SectionTitle'
 import { services } from '@/data/services'
@@ -32,7 +31,7 @@ export function Home() {
           <SectionTitle>Casos de estudio</SectionTitle>
           <div className="grid gap-6 md:grid-cols-2">
             {caseStudies.slice(0, 2).map((c) => (
-              <CaseStudyPreview key={c.title} title={c.title} summary={c.summary} />
+              <ServiceCard key={c.title} title={c.title} description={c.description} />
             ))}
           </div>
           <div className="mt-6">

@@ -14,7 +14,6 @@ Portafolio profesional — Diavel Services. React 19 + Vite 8 + TypeScript + Tai
 ## Vercel
 
 - **Team**: `diavel` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
-- **Token**: `{file:.secrets/vercel-token}`
 - **MCP**: remoto en `https://mcp.vercel.com` con OAuth
 
 ### Proyectos
@@ -22,9 +21,6 @@ Portafolio profesional — Diavel Services. React 19 + Vite 8 + TypeScript + Tai
 | Proyecto | ID | Framework | Dominio |
 |----------|----|-----------|---------|
 | `web-services` | `prj_YHqebkNtE33csjyMbBjML3oM3mbK` | Vite | `web-services-orcin.vercel.app` |
-| `portafolios` | `prj_2iYU9m2OVgoaztLz1WPAajgZLEzd` | Vite | `portafolios-weld.vercel.app` |
-
-**Objetivo**: unificar ambos proyectos en un solo monolito Vite + TypeScript + Tailwind, desplegado en el team `diavel` bajo un único dominio (`.env: VERCEL_TOKEN`).
 
 ---
 
