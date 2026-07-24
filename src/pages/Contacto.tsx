@@ -1,6 +1,6 @@
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/sections/SectionTitle'
-import { Mail, MapPin, Code2, Instagram, Calendar } from 'lucide-react'
+import { Mail, MapPin, Code2, Globe, Calendar } from 'lucide-react'
 import { siteConfig } from '@/data/site'
 import { useEffect } from 'react'
 import { getCalApi } from '@calcom/embed-react'
@@ -9,7 +9,7 @@ const contactItems = [
   { icon: Mail, label: 'Email', value: siteConfig.contactEmail, href: `mailto:${siteConfig.contactEmail}` },
   { icon: MapPin, label: 'Ubicación', value: siteConfig.location },
   { icon: Code2, label: 'GitHub', value: siteConfig.socials.github, href: `https://github.com/${siteConfig.socials.github}` },
-  { icon: Instagram, label: 'Instagram', value: `@${siteConfig.socials.instagram}`, href: `https://instagram.com/${siteConfig.socials.instagram}` },
+  { icon: Globe, label: 'Instagram', value: `@${siteConfig.socials.instagram}`, href: `https://instagram.com/${siteConfig.socials.instagram}` },
 ]
 
 export function Contacto() {
