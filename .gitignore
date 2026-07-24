@@ -9,3 +9,4 @@ dist/
 *.log
 .pnpm-debug.log*
 .vite/
+.vercel

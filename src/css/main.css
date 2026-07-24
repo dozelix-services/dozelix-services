@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 210 20% 97%;
-    --foreground: 220 20% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 20% 12%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 12%;
-    --primary: 142 71% 32%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 199 89% 38%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 210 15% 91%;
-    --muted-foreground: 215 16% 38%;
-    --accent: 210 15% 91%;
-    --accent-foreground: 220 20% 12%;
-    --destructive: 0 84% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 214 20% 82%;
-    --input: 214 20% 82%;
-    --ring: 142 71% 32%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 142 100% 20%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 199 100% 25%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 20%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 100% 35%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 70%;
+    --input: 0 0% 70%;
+    --ring: 142 100% 20%;
     --radius: 0;
   }
 
@@ -55,8 +55,13 @@
 
   body {
     @apply bg-background text-foreground font-mono antialiased;
+    font-weight: 600;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .dark body {
+    font-weight: 400;
   }
 
   ::selection {
