@@ -1,22 +1,22 @@
 export const services = [
   {
-    title: 'Desarrollo Web',
-    description: 'Aplicaciones y sitios web modernos, rápidos y optimizados con React, Vite y TypeScript.',
-    example: 'Ejemplo: EduPlatform (Plataforma educativa interactiva con dashboard y gestión de contenido).',
+    'title': 'Landing Pages & Sitios Corporativos',
+    'description': 'Sitios web modernos, ultrarrápidos y optimizados para convertir visitantes en clientes para tu negocio en Chile.',
+    'example': 'Ideal para: Clínicas, constructoras, servicios profesionales, transportes y PyMEs en crecimiento.',
   },
   {
-    title: 'Apps de Escritorio',
-    description: 'Software de escritorio multiplataforma de alto rendimiento con Electron y Tauri.',
-    example: 'Ejemplo: PyWhatsApp (Cliente de escritorio nativo de mensajería seguro y rápido).',
+    'title': 'E-commerce & Catálogos Online',
+    'description': 'Tiendas virtuales autoadministrables con pasarelas de pago integradas (WebPay, Mercado Pago) y diseño móvil impecable.',
+    'example': 'Ideal para: Retail local, comida, indumentaria, distribución y venta de productos.',
   },
   {
-    title: 'Utilidades y CLI',
-    description: 'Herramientas de línea de comandos, automatización y bots robustos en Python y Node.js.',
-    example: 'Ejemplo: MailCLI (Cliente de correo electrónico y mensajería por terminal para agentes de IA).',
+    'title': 'Sistemas de Gestión a Medida',
+    'description': 'Software web y de escritorio para automatizar procesos internos, inventarios, reservas y facturación.',
+    'example': 'Ideal para: Empresas con flujos de trabajo específicos que necesitan soluciones sin suscripciones mensuales abusivas.',
   },
   {
-    title: 'Sistemas y Linux',
-    description: 'Configuración de entornos de desarrollo, optimización de sistemas y arquitecturas a medida.',
-    example: 'Ejemplo: eaSway & Rice (Automatización de entornos Wayland/Sway y gestión de temas con Nix).',
+    'title': 'Optimización SEO & Velocidad',
+    'description': 'Mejora radical en el rendimiento de tu sitio web actual y posicionamiento en Google local (Chile).',
+    'example': 'Ideal para: Negocios que ya tienen web pero no reciben suficientes cotizaciones o llamadas.',
   },
 ];

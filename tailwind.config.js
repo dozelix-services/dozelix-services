@@ -42,10 +42,10 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
       },
-      fontFamily: {
-        mono: ['"JetBrains Mono"', 'monospace'],
-        sans: ['"JetBrains Mono"', 'monospace'],
-      },
+       fontFamily: {
+         sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+         mono: ['"JetBrains Mono"', 'monospace'],
+       },
       maxWidth: {
         container: '1200px',
       },

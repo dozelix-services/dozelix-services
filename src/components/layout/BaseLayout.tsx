@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { Footer } from './Footer'
 import { Navbar } from './Navbar'
+import { WhatsAppFloat } from '@/components/ui/WhatsAppFloat'
 import { useEffect, useState } from 'react'
 
 export function BaseLayout() {
@@ -30,6 +31,7 @@ export function BaseLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }

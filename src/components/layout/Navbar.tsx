@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Menu, X, Sun, Moon } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
@@ -11,29 +11,62 @@ interface NavbarProps {
 export function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [open, setOpen] = useState(false)
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-mono text-xs uppercase tracking-[0.15em] transition-colors font-bold ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    if (open) {
+      window.addEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = 'unset'
+    }
+  }, [open])
+
+  const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-sm font-medium transition-all duration-200 px-4 py-2 rounded-full ${
+      isActive
+        ? 'bg-primary/20 text-foreground font-semibold shadow-sm'
+        : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+    }`
+
+  const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `block w-full text-left text-base font-semibold transition-all duration-200 px-5 py-3 rounded-2xl ${
+      isActive
+        ? 'bg-primary/20 text-foreground shadow-sm'
+        : 'text-muted-foreground hover:text-foreground hover:bg-muted/60'
+    }`
 
   return (
-    <header className="bg-background/80 backdrop-blur border-b border-border sticky top-0 z-50">
+    <header className="bg-background/90 backdrop-blur-md border-b border-border/60 sticky top-0 z-[100] transition-colors">
       <Container className="flex items-center justify-between py-4">
-        <NavLink to="/" className="text-primary font-mono text-sm tracking-[0.2em] uppercase font-bold">
-          Diavel Services
+        <NavLink
+          to="/"
+          className="group flex items-center gap-2 text-foreground font-bold text-base tracking-tight"
+        >
+          <div className="size-8 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-extrabold shadow-md transition-transform group-hover:scale-105">
+            D
+          </div>
+          <span>Diavel <span className="text-primary">Services</span></span>
         </NavLink>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
-          <nav className="flex gap-8">
-            <NavLink to="/servicios" className={linkClass}>Servicios</NavLink>
-            <NavLink to="/sobre-mi" className={linkClass}>Sobre mí</NavLink>
-            <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
+        <div className="hidden md:flex items-center gap-3">
+          <nav className="flex items-center gap-1 bg-card/80 border border-border/80 p-1.5 rounded-full shadow-sm">
+            <NavLink to="/servicios" className={desktopLinkClass}>Servicios</NavLink>
+            <NavLink to="/sobre-mi" className={desktopLinkClass}>Sobre mí</NavLink>
+            <NavLink to="/contacto" className={desktopLinkClass}>Contacto</NavLink>
           </nav>
           <button
             onClick={toggleTheme}
-            className="p-2 text-foreground hover:text-primary transition-colors border border-border"
+            className="p-2.5 rounded-full text-foreground hover:bg-card border border-border/80 transition-all shadow-sm hover:scale-105"
             aria-label="Cambiar tema"
           >
-            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            {isDark ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4 text-amber-700" />}
           </button>
         </div>
 
@@ -41,13 +74,13 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
         <div className="flex items-center gap-2 md:hidden">
           <button
             onClick={toggleTheme}
-            className="p-2 text-foreground hover:text-primary transition-colors border border-border"
+            className="p-2.5 rounded-full text-foreground hover:bg-card border border-border/80 transition-all shadow-sm"
             aria-label="Cambiar tema"
           >
-            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            {isDark ? <Sun className="size-4 text-amber-400" /> : <Moon className="size-4 text-amber-700" />}
           </button>
           <button
-            className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground"
+            className="p-2.5 rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground bg-card border border-border/80 shadow-sm"
             onClick={() => setOpen(true)}
             aria-label="Abrir menú"
           >
@@ -59,53 +92,66 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
       {/* Overlay */}
       {open && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm md:hidden transition-opacity"
           onClick={() => setOpen(false)}
         />
       )}
 
-      {/* Drawer */}
+      {/* Sliding Side Drawer (Bandeja Desplegable Lateral Estándar) */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Menú de navegación"
         className={
-          `fixed top-0 right-0 z-50 h-full w-64 bg-background border-l border-border transform transition-transform duration-300 md:hidden ` +
+          `fixed top-0 right-0 z-[1000] h-full w-72 max-w-[80vw] bg-card border-l border-border shadow-2xl transform transition-transform duration-300 ease-in-out md:hidden p-6 flex flex-col justify-between rounded-l-3xl ` +
           (open ? 'translate-x-0' : 'translate-x-full')
         }
       >
-        <div className="flex items-center justify-end p-4">
-          <button
-            className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground"
-            onClick={() => setOpen(false)}
-            aria-label="Cerrar menú"
-          >
-            <X className="size-5" />
-          </button>
+        <div>
+          <div className="flex items-center justify-between mb-8 pb-4 border-b border-border/60">
+            <div className="flex items-center gap-2">
+              <div className="size-7 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-extrabold text-xs">
+                D
+              </div>
+              <span className="font-bold text-sm text-foreground">Navegación</span>
+            </div>
+            <button
+              className="p-2.5 rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground bg-background border border-border shadow-sm hover:bg-muted transition-colors"
+              onClick={() => setOpen(false)}
+              aria-label="Cerrar menú"
+            >
+              <X className="size-5" />
+            </button>
+          </div>
+
+          <nav className="flex flex-col gap-2">
+            <NavLink
+              to="/servicios"
+              className={mobileLinkClass}
+              onClick={() => setOpen(false)}
+            >
+              Servicios
+            </NavLink>
+            <NavLink
+              to="/sobre-mi"
+              className={mobileLinkClass}
+              onClick={() => setOpen(false)}
+            >
+              Sobre mí
+            </NavLink>
+            <NavLink
+              to="/contacto"
+              className={mobileLinkClass}
+              onClick={() => setOpen(false)}
+            >
+              Contacto
+            </NavLink>
+          </nav>
         </div>
-        <nav className="flex flex-col gap-2 px-6">
-          <NavLink
-            to="/servicios"
-            className={linkClass}
-            onClick={() => setOpen(false)}
-          >
-            <span className="block py-3">Servicios</span>
-          </NavLink>
-          <NavLink
-            to="/sobre-mi"
-            className={linkClass}
-            onClick={() => setOpen(false)}
-          >
-            <span className="block py-3">Sobre mí</span>
-          </NavLink>
-          <NavLink
-            to="/contacto"
-            className={linkClass}
-            onClick={() => setOpen(false)}
-          >
-            <span className="block py-3">Contacto</span>
-          </NavLink>
-        </nav>
+
+        <div className="text-xs text-muted-foreground text-center py-4 border-t border-border/60">
+          Diavel Services © {new Date().getFullYear()}
+        </div>
       </div>
     </header>
   )

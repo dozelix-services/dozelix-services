@@ -4,7 +4,6 @@
 > **Instructions**: `~/.config/opencode/instructions.md`
 > **DB Vectorial**: `~/.config/opencode/vectordb.py`
 > **Registro de proyectos**: `~/proyectos.md`
-> **Backup Notion**: [OPENCODE](https://app.notion.com/p/OPENCODE-3948a879508e815dac38d6a5dee52c36)
 
 # Proyecto: Diavel Services
 
@@ -14,7 +13,6 @@ Portafolio profesional — React 19 + Vite 8 + TypeScript + Tailwind CSS 3.4 + s
 
 ## Vercel
 
-- **Team**: `diavel` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
 - **MCP**: remoto en `https://mcp.vercel.com` con OAuth
 
 | Proyecto | ID | Framework | Dominio |
