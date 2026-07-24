@@ -1,42 +1,28 @@
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/sections/SectionTitle'
 import { services } from '@/data/services'
-import { caseStudies } from '@/data/caseStudies'
 
 export function Servicios() {
   return (
     <section>
-      <Container className="py-16 md:py-20 space-y-20">
-        <div>
-          <SectionTitle>Servicios</SectionTitle>
-          <p className="text-sm text-muted-foreground font-mono mb-8 font-bold">
-            Soluciones digitales claras, directas y sin rodeos para tu negocio.
-          </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            {services.map((s) => (
-              <div key={s.title} className="border border-border p-6 bg-card flex flex-col justify-between">
-                <div>
-                  <h3 className="text-base font-bold text-foreground font-mono">{s.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground font-mono font-bold">{s.description}</p>
-                </div>
+      <Container className="py-12 md:py-20">
+        <SectionTitle>Servicios & Proyectos</SectionTitle>
+        <p className="text-sm text-muted-foreground font-mono mb-8 font-bold">
+          Soluciones digitales claras, directas y sin rodeos, respaldadas por sistemas reales desarrollados a medida.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {services.map((s) => (
+            <div key={s.title} className="border border-border p-6 bg-card flex flex-col justify-between gap-4">
+              <div>
+                <h3 className="text-lg font-bold text-foreground font-mono">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground font-mono font-bold">{s.description}</p>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <SectionTitle>Trabajos y Ejemplos</SectionTitle>
-          <p className="text-sm text-muted-foreground font-mono mb-8 font-bold">
-            Algunos de los sistemas y herramientas que he desarrollado.
-          </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            {caseStudies.map((c) => (
-              <div key={c.title} className="border border-border p-6 bg-card">
-                <h3 className="text-base font-bold text-foreground font-mono">{c.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground font-mono font-bold">{c.description}</p>
+              <div className="border-t border-border pt-4 mt-2">
+                <span className="text-xs uppercase tracking-[0.2em] text-primary font-mono font-bold block mb-1">Caso aplicado</span>
+                <p className="text-xs text-foreground font-mono font-bold">{s.example}</p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </Container>
     </section>
