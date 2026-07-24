@@ -1,18 +1,18 @@
 export const services = [
   {
-    title: 'Diseño de marca',
-    description: 'Identidad visual coherente para comunicar mejor tu propuesta.',
+    title: 'Desarrollo Web',
+    description: 'Aplicaciones y sitios web modernos, rápidos y optimizados con React, Vite y TypeScript.',
   },
   {
-    title: 'Desarrollo web',
-    description: 'Sitios rápidos, modernos y pensados para convertir.',
+    title: 'Apps de Escritorio',
+    description: 'Software de escritorio multiplataforma de alto rendimiento con Electron y Tauri.',
   },
   {
-    title: 'SEO técnico',
-    description: 'Optimización para mejorar la visibilidad en buscadores.',
+    title: 'Utilidades y CLI',
+    description: 'Herramientas de línea de comandos, automatización y bots robustos en Python y Node.js.',
   },
   {
-    title: 'Consultoría',
-    description: 'Acompañamiento estratégico para potenciar tu presencia digital.',
+    title: 'Sistemas y Linux',
+    description: 'Configuración de entornos de desarrollo, optimización de sistemas y arquitecturas a medida.',
   },
 ];

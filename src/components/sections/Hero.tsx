@@ -5,7 +5,7 @@ import { TypeWriter } from '@/components/ui/TypeWriter'
 
 export function Hero() {
   return (
-    <section className="bg-[#0a0a0a]">
+    <section className="bg-background">
       <Container className="py-20 md:py-32">
         <div className="space-y-6">
           <Badge>Servicios web</Badge>

@@ -1,37 +1,60 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Sun, Moon } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 
-export function Navbar() {
+interface NavbarProps {
+  isDark: boolean
+  toggleTheme: () => void
+}
+
+export function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [open, setOpen] = useState(false)
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`
 
   return (
-    <header className="bg-background/80 backdrop-blur border-b border-border">
+    <header className="bg-background/80 backdrop-blur border-b border-border sticky top-0 z-50">
       <Container className="flex items-center justify-between py-4">
         <NavLink to="/" className="text-primary font-mono text-sm tracking-[0.2em] uppercase">
           Diavel Services
         </NavLink>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex gap-8">
-          <NavLink to="/servicios" className={linkClass}>Servicios</NavLink>
-          <NavLink to="/casos" className={linkClass}>Casos</NavLink>
-          <NavLink to="/sobre-mi" className={linkClass}>Sobre mí</NavLink>
-          <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
-        </nav>
+        <div className="hidden md:flex items-center gap-8">
+          <nav className="flex gap-8">
+            <NavLink to="/servicios" className={linkClass}>Servicios</NavLink>
+            <NavLink to="/casos" className={linkClass}>Casos</NavLink>
+            <NavLink to="/sobre-mi" className={linkClass}>Sobre mí</NavLink>
+            <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
+          </nav>
+          <button
+            onClick={toggleTheme}
+            className="p-2 text-foreground hover:text-primary transition-colors border border-border"
+            aria-label="Cambiar tema"
+          >
+            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+        </div>
 
-        {/* Hamburger */}
-        <button
-          className="flex md:hidden p-2 min-w-[44px] min-h-[44px] items-center justify-center text-foreground"
-          onClick={() => setOpen(true)}
-          aria-label="Abrir menú"
-        >
-          <Menu className="size-5" />
-        </button>
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            onClick={toggleTheme}
+            className="p-2 text-foreground hover:text-primary transition-colors border border-border"
+            aria-label="Cambiar tema"
+          >
+            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+          <button
+            className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground"
+            onClick={() => setOpen(true)}
+            aria-label="Abrir menú"
+          >
+            <Menu className="size-5" />
+          </button>
+        </div>
       </Container>
 
       {/* Overlay */}
