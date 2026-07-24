@@ -3,4 +3,10 @@ node_modules/
 .env.local
 .secrets/
 dist/
+.opencode/
+.devcontainer/
+.DS_Store
+*.log
+.pnpm-debug.log*
+.vite/
 .vercel

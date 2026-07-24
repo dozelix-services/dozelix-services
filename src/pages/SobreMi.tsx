@@ -1,38 +1,66 @@
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/sections/SectionTitle'
 import { siteConfig } from '@/data/site'
+import { MapPin, Briefcase, CheckCircle2 } from 'lucide-react'
 
 export function SobreMi() {
   return (
-    <section>
-      <Container className="py-16 md:py-20">
-        <SectionTitle>Sobre mí</SectionTitle>
-        <div className="grid gap-12 md:grid-cols-2">
-          <div>
-            <p className="text-sm text-muted-foreground font-mono leading-relaxed">{siteConfig.bio}</p>
-          </div>
-          <div>
-            <div className="border-b border-border py-3">
-              <span className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em]">Email</span>
-              <p className="mt-1 text-sm text-foreground font-mono">{siteConfig.contactEmail}</p>
-            </div>
-            <div className="border-b border-border py-3">
-              <span className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em]">Ubicación</span>
-              <p className="mt-1 text-sm text-foreground font-mono">{siteConfig.location}</p>
-            </div>
-            <div className="border-b border-border py-3">
-              <span className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em]">Rol</span>
-              <p className="mt-1 text-sm text-foreground font-mono">{siteConfig.role}</p>
-            </div>
-          </div>
+    <section className="py-20 md:py-28 bg-background">
+      <Container>
+        <div className="max-w-3xl mb-16">
+          <SectionTitle>Sobre Mí</SectionTitle>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground mt-3">
+            Desarrollo pragmático y directo al grano
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
+            Sin intermediarios ni agencias infladas. Trabajas directamente con el desarrollador que construye tu solución.
+          </p>
         </div>
-        <div className="mt-10 text-center">
-          <a
-            href="/portafolio"
-            className="inline-flex items-center justify-center border border-primary font-mono text-xs uppercase tracking-[0.2em] whitespace-nowrap transition-all h-8 gap-1.5 px-2.5 text-primary bg-transparent hover:bg-primary/10"
-          >
-            Ver portafolio personal →
-          </a>
+
+        <div className="grid gap-12 md:grid-cols-2 items-start">
+          <div className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm space-y-6">
+            <h3 className="text-2xl font-bold text-foreground">Filosofía de trabajo</h3>
+            <p className="text-base text-muted-foreground leading-relaxed">{siteConfig.bio}</p>
+            <div className="space-y-3 pt-4 border-t border-border/60">
+              <div className="flex items-center gap-3 text-sm text-foreground font-medium">
+                <CheckCircle2 className="size-5 text-primary shrink-0" />
+                <span>Código limpio, mantenible y de alto rendimiento</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-foreground font-medium">
+                <CheckCircle2 className="size-4 text-primary shrink-0" />
+                <span>Comunicación transparente y directa</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-foreground font-medium">
+                <CheckCircle2 className="size-4 text-primary shrink-0" />
+                <span>Enfoque absoluto en conversión y usabilidad</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm space-y-6">
+            <h3 className="text-2xl font-bold text-foreground">Información general</h3>
+            <div className="space-y-6">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-background border border-border/60">
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <MapPin className="size-5" />
+                </div>
+                <div>
+                  <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold block">Ubicación</span>
+                  <p className="text-sm font-semibold text-foreground">{siteConfig.location}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-background border border-border/60">
+                <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <Briefcase className="size-5" />
+                </div>
+                <div>
+                  <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold block">Especialidad</span>
+                  <p className="text-sm font-semibold text-foreground">{siteConfig.role}</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </Container>
     </section>

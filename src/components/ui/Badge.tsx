@@ -5,5 +5,5 @@ type BadgeProps = {
 };
 
 export function Badge({ children }: BadgeProps) {
-  return <span className="inline-flex border border-border bg-card px-3 py-1 font-mono text-xs font-normal uppercase tracking-[0.2em] text-muted-foreground">{children}</span>;
+  return <span className="inline-flex items-center gap-1.5 border border-primary/30 bg-primary/10 px-4 py-1.5 rounded-full font-sans text-xs font-semibold uppercase tracking-wider text-primary shadow-sm">{children}</span>;
 }

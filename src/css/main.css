@@ -4,26 +4,49 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 91%;
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 91%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 91%;
-    --primary: 130 100% 50%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 190 100% 50%;
-    --secondary-foreground: 0 0% 4%;
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 0 0% 18%;
-    --accent-foreground: 0 0% 91%;
-    --destructive: 0 100% 40%;
-    --destructive-foreground: 0 0% 91%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 130 100% 50%;
-    --radius: 0;
+    --background: 40 33% 98%;
+    --foreground: 24 15% 15%;
+    --card: 36 25% 95%;
+    --card-foreground: 24 15% 15%;
+    --popover: 36 25% 95%;
+    --popover-foreground: 24 15% 15%;
+    --primary: 40 37% 63%;
+    --primary-foreground: 24 15% 10%;
+    --secondary: 35 20% 88%;
+    --secondary-foreground: 24 15% 15%;
+    --muted: 36 15% 90%;
+    --muted-foreground: 25 10% 40%;
+    --accent: 40 37% 63%;
+    --accent-foreground: 24 15% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 18% 85%;
+    --input: 36 18% 85%;
+    --ring: 40 37% 63%;
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    --background: 24 12% 8%;
+    --foreground: 40 20% 92%;
+    --card: 24 12% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 24 12% 12%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 40 37% 63%;
+    --primary-foreground: 24 12% 8%;
+    --secondary: 24 10% 18%;
+    --secondary-foreground: 40 20% 92%;
+    --muted: 24 10% 18%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 40 37% 63%;
+    --accent-foreground: 24 12% 8%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 40 20% 92%;
+    --border: 24 10% 20%;
+    --input: 24 10% 20%;
+    --ring: 40 37% 63%;
+    --radius: 1.25rem;
   }
 
   * {
@@ -31,7 +54,8 @@
   }
 
   body {
-    @apply bg-background text-foreground font-mono antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-weight: 400;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
@@ -42,10 +66,20 @@
   }
 }
 
-@keyframes blink {
-  50% { opacity: 0; }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }
 
-.animate-blink {
-  animation: blink 0.7s step-end infinite;
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
 }

@@ -1,12 +1,13 @@
 export const siteConfig = {
   title: 'Diavel Services',
-  description: 'Desarrollo web pragmático para PyMEs.',
+  description: 'Desarrollo web y de software pragmático.',
   contactEmail: 'wsamuelixyw@gmail.com',
-  bio: 'Soy un desarrollador web enfocado en crear soluciones digitales claras, rápidas y escalables para pequeñas y medianas empresas. Creo en el poder de una web bien hecha para transformar negocios.',
-  location: 'Argentina',
-  role: 'Desarrollador Web Full-Stack',
+  bio: 'Ayudo a personas y negocios a crear páginas web y sistemas digitales simples, rápidos y que funcionan de verdad, sin rodeos ni complicaciones tecnológicas.',
+  location: 'Chile',
+  role: 'Desarrollador de Páginas Web y Sistemas',
   socials: {
     github: 'dozelix',
-    linkedin: 'dozelix',
+    instagram: 'dozelix',
+    email: 'wsamuelixyw@gmail.com',
   },
 };

@@ -1,18 +1,22 @@
 export const services = [
   {
-    title: 'Diseño de marca',
-    description: 'Identidad visual coherente para comunicar mejor tu propuesta.',
+    'title': 'Landing Pages & Sitios Corporativos',
+    'description': 'Sitios web modernos, ultrarrápidos y optimizados para convertir visitantes en clientes para tu negocio en Chile.',
+    'example': 'Ideal para: Clínicas, constructoras, servicios profesionales, transportes y PyMEs en crecimiento.',
   },
   {
-    title: 'Desarrollo web',
-    description: 'Sitios rápidos, modernos y pensados para convertir.',
+    'title': 'E-commerce & Catálogos Online',
+    'description': 'Tiendas virtuales autoadministrables con pasarelas de pago integradas (WebPay, Mercado Pago) y diseño móvil impecable.',
+    'example': 'Ideal para: Retail local, comida, indumentaria, distribución y venta de productos.',
   },
   {
-    title: 'SEO técnico',
-    description: 'Optimización para mejorar la visibilidad en buscadores.',
+    'title': 'Sistemas de Gestión a Medida',
+    'description': 'Software web y de escritorio para automatizar procesos internos, inventarios, reservas y facturación.',
+    'example': 'Ideal para: Empresas con flujos de trabajo específicos que necesitan soluciones sin suscripciones mensuales abusivas.',
   },
   {
-    title: 'Consultoría',
-    description: 'Acompañamiento estratégico para potenciar tu presencia digital.',
+    'title': 'Optimización SEO & Velocidad',
+    'description': 'Mejora radical en el rendimiento de tu sitio web actual y posicionamiento en Google local (Chile).',
+    'example': 'Ideal para: Negocios que ya tienen web pero no reciben suficientes cotizaciones o llamadas.',
   },
 ];
