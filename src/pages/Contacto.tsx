@@ -1,10 +1,9 @@
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/sections/SectionTitle'
 import { siteConfig } from '@/data/site'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { getCalApi } from '@calcom/embed-react'
 
-// SVGs de alta resolución para cada plataforma
 const icons = {
   email: (
     <svg className="size-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -42,8 +41,6 @@ const icons = {
 }
 
 export function Contacto() {
-  const [revealed, setRevealed] = useState<Record<string, boolean>>({})
-
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({ namespace: 'reunion' })
@@ -55,49 +52,28 @@ export function Contacto() {
     })()
   }, [])
 
-  const toggleReveal = (key: string) => {
-    setRevealed((prev) => ({ ...prev, [key]: !prev[key] }))
-  }
-
-  const maskEmail = (email: string) => {
-    const [name, domain] = email.split('@')
-    return `${name.slice(0, 2)}••••••@${domain}`
-  }
-
-  const maskUser = (user: string) => {
-    return `${user.slice(0, 2)}••••••`
-  }
-
   const contactItems = [
     {
-      key: 'email',
       icon: icons.email,
       label: 'Email',
-      maskedValue: maskEmail(siteConfig.contactEmail),
-      realValue: siteConfig.contactEmail,
+      value: siteConfig.contactEmail,
       href: `mailto:${siteConfig.contactEmail}`,
     },
     {
-      key: 'location',
       icon: icons.location,
       label: 'Ubicación',
-      maskedValue: siteConfig.location,
-      realValue: siteConfig.location,
+      value: siteConfig.location,
     },
     {
-      key: 'github',
       icon: icons.github,
       label: 'GitHub',
-      maskedValue: maskUser(siteConfig.socials.github),
-      realValue: siteConfig.socials.github,
+      value: `@${siteConfig.socials.github}`,
       href: `https://github.com/${siteConfig.socials.github}`,
     },
     {
-      key: 'instagram',
       icon: icons.instagram,
       label: 'Instagram',
-      maskedValue: `@${maskUser(siteConfig.socials.instagram)}`,
-      realValue: `@${siteConfig.socials.instagram}`,
+      value: `@${siteConfig.socials.instagram}`,
       href: `https://instagram.com/${siteConfig.socials.instagram}`,
     },
   ]
@@ -108,7 +84,7 @@ export function Contacto() {
         <SectionTitle>Contacto</SectionTitle>
         <div className="grid gap-12 md:grid-cols-2 items-center">
           <div>
-            <p className="text-sm text-muted-foreground font-mono leading-relaxed">
+            <p className="text-sm text-muted-foreground font-mono leading-relaxed font-bold">
               ¿Tienes un proyecto en mente? Hablemos por correo o agenda una llamada directamente en mi calendario.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
@@ -131,24 +107,24 @@ export function Contacto() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {contactItems.map((item) => {
-              const isRev = revealed[item.key]
-              const displayVal = isRev ? item.realValue : item.maskedValue
+              const Icon = item.icon
+              const Component = item.href ? 'a' : 'div'
               return (
-                <div
-                  key={item.key}
-                  onClick={() => toggleReveal(item.key)}
-                  className="border border-border p-5 hover:border-primary transition-colors bg-card cursor-pointer select-none"
-                  title="Haz clic para revelar / ocultar"
+                <Component
+                  key={item.label}
+                  href={item.href}
+                  target={item.href ? '_blank' : undefined}
+                  rel={item.href ? 'noopener noreferrer' : undefined}
+                  className="border border-border p-6 hover:border-primary transition-colors bg-card flex flex-col items-center text-center justify-center gap-3 group"
                 >
-                  {item.icon}
-                  <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted-foreground font-mono font-bold">{item.label}</p>
-                  <p className="mt-1 text-sm text-foreground font-mono truncate font-bold">
-                    {displayVal}
-                  </p>
-                  <span className="text-[10px] text-muted-foreground font-mono mt-1 block">
-                    {isRev ? '(Ocultar)' : '(Click para ver)'}
-                  </span>
-                </div>
+                  <div className="p-3 border border-border group-hover:border-primary transition-colors">
+                    {Icon}
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-mono font-bold">{item.label}</p>
+                    <p className="mt-1 text-sm text-foreground font-mono font-bold">{item.value}</p>
+                  </div>
+                </Component>
               )
             })}
           </div>
