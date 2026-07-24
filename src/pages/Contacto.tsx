@@ -55,26 +55,27 @@ export function Contacto() {
   const contactItems = [
     {
       icon: icons.email,
-      label: 'Email',
-      value: siteConfig.contactEmail,
+      label: 'Enviar Correo',
       href: `mailto:${siteConfig.contactEmail}`,
+      isLink: true,
     },
     {
       icon: icons.location,
       label: 'Ubicación',
       value: siteConfig.location,
+      isLink: false,
     },
     {
       icon: icons.github,
       label: 'GitHub',
-      value: `@${siteConfig.socials.github}`,
       href: `https://github.com/${siteConfig.socials.github}`,
+      isLink: true,
     },
     {
       icon: icons.instagram,
       label: 'Instagram',
-      value: `@${siteConfig.socials.instagram}`,
       href: `https://instagram.com/${siteConfig.socials.instagram}`,
+      isLink: true,
     },
   ]
 
@@ -108,21 +109,23 @@ export function Contacto() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {contactItems.map((item) => {
               const Icon = item.icon
-              const Component = item.href ? 'a' : 'div'
+              const Component = item.isLink ? 'a' : 'div'
               return (
                 <Component
                   key={item.label}
                   href={item.href}
-                  target={item.href ? '_blank' : undefined}
-                  rel={item.href ? 'noopener noreferrer' : undefined}
+                  target={item.isLink ? '_blank' : undefined}
+                  rel={item.isLink ? 'noopener noreferrer' : undefined}
                   className="border border-border p-6 hover:border-primary transition-colors bg-card flex flex-col items-center text-center justify-center gap-3 group"
                 >
                   <div className="p-3 border border-border group-hover:border-primary transition-colors">
                     {Icon}
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-mono font-bold">{item.label}</p>
-                    <p className="mt-1 text-sm text-foreground font-mono font-bold">{item.value}</p>
+                    <p className="text-sm uppercase tracking-[0.2em] text-foreground font-mono font-bold">{item.label}</p>
+                    {item.value && (
+                      <p className="mt-1 text-xs text-muted-foreground font-mono font-bold">{item.value}</p>
+                    )}
                   </div>
                 </Component>
               )

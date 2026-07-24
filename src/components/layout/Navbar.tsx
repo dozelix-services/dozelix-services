@@ -12,12 +12,12 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [open, setOpen] = useState(false)
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `font-mono text-xs uppercase tracking-[0.15em] transition-colors ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`
+    `font-mono text-xs uppercase tracking-[0.15em] transition-colors font-bold ${isActive ? 'text-primary' : 'text-muted-foreground hover:text-primary'}`
 
   return (
     <header className="bg-background/80 backdrop-blur border-b border-border sticky top-0 z-50">
       <Container className="flex items-center justify-between py-4">
-        <NavLink to="/" className="text-primary font-mono text-sm tracking-[0.2em] uppercase">
+        <NavLink to="/" className="text-primary font-mono text-sm tracking-[0.2em] uppercase font-bold">
           Diavel Services
         </NavLink>
 
@@ -25,7 +25,6 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
         <div className="hidden md:flex items-center gap-8">
           <nav className="flex gap-8">
             <NavLink to="/servicios" className={linkClass}>Servicios</NavLink>
-            <NavLink to="/casos" className={linkClass}>Casos</NavLink>
             <NavLink to="/sobre-mi" className={linkClass}>Sobre mí</NavLink>
             <NavLink to="/contacto" className={linkClass}>Contacto</NavLink>
           </nav>
@@ -91,13 +90,6 @@ export function Navbar({ isDark, toggleTheme }: NavbarProps) {
             onClick={() => setOpen(false)}
           >
             <span className="block py-3">Servicios</span>
-          </NavLink>
-          <NavLink
-            to="/casos"
-            className={linkClass}
-            onClick={() => setOpen(false)}
-          >
-            <span className="block py-3">Casos</span>
           </NavLink>
           <NavLink
             to="/sobre-mi"
