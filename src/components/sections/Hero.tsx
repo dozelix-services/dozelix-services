@@ -2,25 +2,60 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/Container'
 import { TypeWriter } from '@/components/ui/TypeWriter'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
 
 export function Hero() {
   return (
-    <section className="bg-[#0a0a0a]">
-      <Container className="py-20 md:py-32">
-        <div className="space-y-6">
-          <Badge>Servicios web</Badge>
-          <h1 className="font-mono text-5xl font-bold tracking-tight sm:text-7xl text-foreground">
-            Soluciones digitales claras, rápidas y escalables.
+    <section className="relative overflow-hidden bg-background py-20 md:py-32">
+      {/* Background glow effects */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-primary/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
+
+      <Container className="relative z-10">
+        <div className="max-w-3xl space-y-8">
+          <Badge>
+            <Sparkles className="size-3.5 text-primary" />
+            Desarrollo web & sistemas para PyMEs en Chile
+          </Badge>
+
+          <h1 className="font-sans text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1]">
+            Haz que tu negocio destaque y <span className="text-primary underline decoration-primary/40 decoration-wavy">venda más online</span>.
           </h1>
-          <p className="max-w-xl text-base text-muted-foreground font-mono">
-            <TypeWriter text="Diseño, desarrollo y acompañamiento para marcas que necesitan una web profesional y preparada para crecer." />
+
+          <p className="max-w-2xl text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
+            <TypeWriter text="Creamos páginas web profesionales, tiendas online y software a medida rápidos, modernos y adaptados a la realidad de tu PyME. Sin suscripciones abusivas ni dolores de cabeza." />
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Button>Ver servicios</Button>
-            <Button variant="outline">Hablemos</Button>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+            <Link to="/servicios">
+              <Button size="lg" className="gap-2 group">
+                Explorar servicios
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </Link>
+            <Link to="/contacto">
+              <Button size="lg" variant="outline" className="gap-2">
+                Agendar asesoría gratis
+              </Button>
+            </Link>
+          </div>
+
+          <div className="pt-8 border-t border-border/60 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="size-4 text-primary shrink-0" />
+              <span>Entrega rápida (5-10 días)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="size-4 text-primary shrink-0" />
+              <span>Optimizado para Google (Chile)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="size-4 text-primary shrink-0" />
+              <span>Autoadministrable y seguro</span>
+            </div>
           </div>
         </div>
       </Container>
     </section>
-  );
+  )
 }
