@@ -10,7 +10,7 @@ interface CalPopupProps {
 }
 
 export function CalPopup({
-  calLink = "diavel-0jnv6d/reunion",
+  calLink = "dozelix/reunion",
   namespace = "reunion",
   children,
 }: CalPopupProps) {
@@ -18,6 +18,10 @@ export function CalPopup({
     (async function () {
       const cal = await getCalApi({ namespace })
       cal("ui", {
+        cssVarsPerTheme: {
+          light: { "cal-brand": "#C4AC7E" },
+          dark: { "cal-brand": "#C4AC7E" },
+        },
         hideEventTypeDetails: false,
         layout: "month_view",
       })
@@ -30,8 +34,7 @@ export function CalPopup({
       data-cal-link={calLink}
       data-cal-config={JSON.stringify({
         layout: "month_view",
-        useSlotsViewOnSmallScreen: true,
-        theme: "auto",
+        useSlotsViewOnSmallScreen: "true",
       })}
       className="w-full sm:w-auto"
     >
