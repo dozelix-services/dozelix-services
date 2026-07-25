@@ -28,7 +28,11 @@ export function CalPopup({
     <span
       data-cal-namespace={namespace}
       data-cal-link={calLink}
-      data-cal-config={JSON.stringify({ layout: "month_view" })}
+      data-cal-config={JSON.stringify({
+        layout: "month_view",
+        useSlotsViewOnSmallScreen: true,
+        theme: "auto",
+      })}
       className="w-full sm:w-auto"
     >
       {children}
