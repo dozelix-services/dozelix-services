@@ -48,6 +48,7 @@ export function ThemeToggle({ isDark, toggleTheme }: ThemeToggleProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            aria-hidden="true"
           >
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2" />
@@ -78,6 +79,7 @@ export function ThemeToggle({ isDark, toggleTheme }: ThemeToggleProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            aria-hidden="true"
           >
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>

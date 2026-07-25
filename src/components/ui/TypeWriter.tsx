@@ -27,10 +27,10 @@ export function TypeWriter({ text, speed = 40, onDone }: Props) {
   }, [text, speed, onDone])
 
   return (
-    <span>
-      {displayed}
+    <span aria-live="polite" aria-atomic="true">
+      <span>{displayed}</span>
       {!done && (
-        <span className="inline-block w-[10px] h-[1em] bg-primary ml-0.5 animate-blink" />
+        <span aria-hidden="true" className="inline-block w-[10px] h-[1em] bg-primary ml-0.5 animate-blink" />
       )}
     </span>
   )
