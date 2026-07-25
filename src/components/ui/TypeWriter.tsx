@@ -8,14 +8,18 @@ type Props = {
 
 export function TypeWriter({ text, speed = 40, onDone }: Props) {
   const [displayed, setDisplayed] = useState('')
+  const [done, setDone] = useState(false)
 
   useEffect(() => {
     let i = 0
+    setDisplayed('')
+    setDone(false)
     const interval = setInterval(() => {
       setDisplayed(text.slice(0, i + 1))
       i++
       if (i >= text.length) {
         clearInterval(interval)
+        setDone(true)
         onDone?.()
       }
     }, speed)
@@ -25,7 +29,9 @@ export function TypeWriter({ text, speed = 40, onDone }: Props) {
   return (
     <span>
       {displayed}
-      <span className="inline-block w-[10px] h-[1em] bg-[#00ff41] ml-0.5 animate-blink" />
+      {!done && (
+        <span className="inline-block w-[10px] h-[1em] bg-primary ml-0.5 animate-blink" />
+      )}
     </span>
   )
 }

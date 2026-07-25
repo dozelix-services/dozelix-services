@@ -1,17 +1,17 @@
-import { Hero } from '@/components/sections/Hero'
-import { FAQ } from '@/components/sections/FAQ'
-import { CTA } from '@/components/sections/CTA'
-import { Container } from '@/components/ui/Container'
-import { SectionTitle } from '@/components/sections/SectionTitle'
-import { services } from '@/data/services'
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { Hero } from "@/components/sections/Hero"
+import { FAQ } from "@/components/sections/FAQ"
+import { CTA } from "@/components/sections/CTA"
+import { Container } from "@/components/ui/Container"
+import { SectionTitle } from "@/components/sections/SectionTitle"
+import { services } from "@/data/services"
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
-export function Home() {
+export default function Home() {
   return (
     <>
       <Hero />
-      
+
       <section className="border-t border-border bg-card/50 py-16">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
@@ -22,7 +22,7 @@ export function Home() {
               </p>
             </div>
             <Link
-              to="/servicios"
+              href="/servicios"
               className="mt-4 md:mt-0 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-mono font-bold text-primary hover:underline"
             >
               Ver todos los servicios <ArrowRight className="size-4" />
