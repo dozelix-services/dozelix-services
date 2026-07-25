@@ -14,7 +14,7 @@ function getInitialTheme(): boolean {
 
 function NavbarSkeleton() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md">
+    <header role="status" aria-label="Cargando navegación" className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="h-6 w-32 rounded bg-muted animate-pulse" />
         <div className="hidden md:flex gap-6">
