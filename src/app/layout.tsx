@@ -37,20 +37,11 @@ export const metadata: Metadata = {
     title: `${siteName} | Páginas Web y Sistemas para PyMEs en Chile`,
     description,
     locale: "es_CL",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Diavel Services — Desarrollo web para PyMEs en Chile",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteName} | Páginas Web y Sistemas para PyMEs en Chile`,
     description,
-    images: ["/og-image.png"],
   },
   icons: {
     icon: "/favicon.svg",
