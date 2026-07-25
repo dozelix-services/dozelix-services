@@ -13,7 +13,7 @@ export function Footer() {
             <span className="font-bold text-sm text-foreground tracking-tight">Diavel <span className="text-primary">Services</span></span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground" aria-label="Enlaces del sitio">
             <Link href="/servicios" className="hover:text-primary transition-colors">Servicios</Link>
             <Link href="/sobre-mi" className="hover:text-primary transition-colors">Sobre mí</Link>
             <Link href="/contacto" className="hover:text-primary transition-colors">Contacto</Link>

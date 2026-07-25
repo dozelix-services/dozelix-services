@@ -19,7 +19,7 @@ export default function SobreMi() {
 
         <div className="grid gap-12 md:grid-cols-2 items-start">
           <div className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm space-y-6">
-            <h3 className="text-2xl font-bold text-foreground">Filosofía de trabajo</h3>
+            <h2 className="text-2xl font-bold text-foreground">Filosofía de trabajo</h2>
             <p className="text-base text-muted-foreground leading-relaxed">{siteConfig.bio}</p>
             <div className="space-y-3 pt-4 border-t border-border/60">
               <div className="flex items-center gap-3 text-sm text-foreground font-medium">
@@ -38,7 +38,7 @@ export default function SobreMi() {
           </div>
 
           <div className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm space-y-6">
-            <h3 className="text-2xl font-bold text-foreground">Información general</h3>
+            <h2 className="text-2xl font-bold text-foreground">Información general</h2>
             <div className="space-y-6">
               <div className="flex items-center gap-4 p-4 rounded-2xl bg-background border border-border/60">
                 <div className="size-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">

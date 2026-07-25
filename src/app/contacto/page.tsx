@@ -59,7 +59,7 @@ export default function Contacto() {
         <div className="grid gap-12 lg:grid-cols-2 items-start mb-16">
           <div className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm space-y-8">
             <div>
-              <h3 className="text-2xl font-bold text-foreground mb-3">Canales oficiales</h3>
+              <h2 className="text-2xl font-bold text-foreground mb-3">Canales oficiales</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Elige el medio que te resulte más cómodo. Respondemos con rapidez a todas las consultas de PyMEs.
               </p>
@@ -122,7 +122,7 @@ export default function Contacto() {
                     <img src={item.iconSrc} alt={item.label} className="size-full object-contain dark:invert transition-all" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-foreground mb-1">{item.label}</h4>
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-foreground mb-1">{item.label}</h3>
                     {item.value && (
                       <p className="text-xs font-medium text-muted-foreground">{item.value}</p>
                     )}
