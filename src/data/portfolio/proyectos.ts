@@ -18,12 +18,12 @@ export const proyectos: Proyecto[] = [
     link: "https://github.com/dozelix/easml-framework",
   },
   {
-    title: "ame",
+    title: "mailcli",
     status: "ACTIVE",
     description:
-      "Aplicacion web de escritorio con Electron y React. Interfaz moderna para gestion de tareas y automatizacion de flujos de trabajo.",
-    tags: ["JavaScript", "Electron", "React"],
-    link: "https://github.com/dozelix/ame",
+      "Cliente de correo y mensajeria por terminal (CLI) para integraciones con IA y automatizaciones.",
+    tags: ["Python", "CLI", "Textual"],
+    link: "https://github.com/dozelix/mailcli",
   },
   {
     title: "edu-platform",
