@@ -1,15 +1,11 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
+import { CalPopup } from "@/components/ui/CalEmbed"
 import { siteConfig } from "@/data/site"
-import { Mail, MessageSquare, ArrowRight } from "lucide-react"
+import { Calendar, MessageSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-const CalEmbed = dynamic(() => import("@/components/ui/CalEmbed").then((m) => m.CalEmbed), {
-  ssr: false,
-})
 
 const mailIcon = "/icons/mail.svg"
 const mapPinIcon = "/icons/map-pin.svg"
@@ -70,27 +66,14 @@ export default function Contacto() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="w-full sm:w-auto"
-              >
-                <Button size="lg" className="w-full sm:w-auto gap-2">
-                  <Mail className="size-4" />
-                  Enviar correo
-                  <ArrowRight className="size-4" />
-                </Button>
-              </a>
-            </div>
+            <CalPopup>
+              <Button size="lg" className="w-full sm:w-auto gap-2">
+                <Calendar className="size-4" />
+                Agendar reunión
+              </Button>
+            </CalPopup>
 
-            <div className="space-y-6 pt-6 border-t border-border/60">
-              <div>
-                <h3 className="text-lg font-bold text-foreground mb-3">
-                  Agenda una reunión
-                </h3>
-                <CalEmbed />
-              </div>
-
+            <div className="pt-6 border-t border-border/60">
               <a
                 href="https://wa.me/56946620933"
                 target="_blank"

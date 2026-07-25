@@ -1,23 +1,37 @@
 "use client"
 
-import { BookerEmbed } from "@calcom/atoms"
+import { useEffect, type ReactNode } from "react"
+import { getCalApi } from "@calcom/embed-react"
 
-interface CalEmbedProps {
-  eventSlug?: string
-  username?: string
+interface CalPopupProps {
+  calLink?: string
+  namespace?: string
+  children?: ReactNode
 }
 
-export function CalEmbed({
-  eventSlug = "reunion",
-  username = "diavel-0jnv6d",
-}: CalEmbedProps) {
+export function CalPopup({
+  calLink = "diavel-0jnv6d/reunion",
+  namespace = "reunion",
+  children,
+}: CalPopupProps) {
+  useEffect(() => {
+    (async function () {
+      const cal = await getCalApi({ namespace })
+      cal("ui", {
+        hideEventTypeDetails: false,
+        layout: "month_view",
+      })
+    })()
+  }, [namespace])
+
   return (
-    <div className="w-full min-h-[500px] rounded-2xl overflow-hidden border border-border/80 shadow-sm">
-      <BookerEmbed
-        eventSlug={eventSlug}
-        username={username}
-        view="MONTH_VIEW"
-      />
-    </div>
+    <span
+      data-cal-namespace={namespace}
+      data-cal-link={calLink}
+      data-cal-config={JSON.stringify({ layout: "month_view" })}
+      className="w-full sm:w-auto"
+    >
+      {children}
+    </span>
   )
 }
