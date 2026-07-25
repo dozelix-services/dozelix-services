@@ -15,10 +15,8 @@ Portafolio profesional — Next.js 16 App Router + React 19 + TypeScript 5 + Tai
 
 | Servicio | Propósito |
 |----------|-----------|
-| EmailJS | Formulario de contacto |
-| Cal.com | Agendamiento de reuniones (`@calcom/embed-react`) |
 | WhatsApp | Botón flotante + CTA (`wa.me/56946620933`) |
-| Mercado Pago | Pagos (futuro) |
+| EmailJS | Formulario de contacto (futuro) |
 
 ## Comandos
 
@@ -37,7 +35,7 @@ pnpm deploy     # npm run build && vercel --prod (usa npm internamente)
 | `/` | Home (Hero, FAQ, CTA) |
 | `/servicios` | Servicios |
 | `/sobre-mi` | Sobre mí |
-| `/contacto` | Contacto (EmailJS + Cal.com + WhatsApp) |
+| `/contacto` | Contacto (EmailJS + WhatsApp) |
 
 ## Estructura `src/`
 
@@ -51,7 +49,7 @@ src/
   css/main.css    # Tailwind layers + tokens CSS (variables HSL)
   data/           # site.ts, services.ts
   lib/utils.ts    # cn() (clsx + tailwind-merge)
-  types/          # calcom.d.ts
+  types/          # Declaraciones .d.ts
 ```
 
 ## Convenciones
@@ -66,7 +64,7 @@ src/
 - Proyecto: `diavel-services` (`prj_aBsWbA8YBfreU5bYStlKfGy9uWtr`)
 - Team: `diavel` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
 - Producción: https://web-services-orcin.vercel.app
-- CSP estricto en `vercel.json` — Cal.com hosts permitidos
+- CSP estricto en `vercel.json`
 
 ## Gotchas
 
