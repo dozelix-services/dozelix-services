@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light dark;
     --background: 40 33% 98%;
     --foreground: 24 15% 15%;
     --card: 36 25% 95%;
@@ -15,7 +16,7 @@
     --secondary: 35 20% 88%;
     --secondary-foreground: 24 15% 15%;
     --muted: 36 15% 90%;
-    --muted-foreground: 25 10% 40%;
+    --muted-foreground: 25 15% 30%;
     --accent: 40 37% 63%;
     --accent-foreground: 24 15% 10%;
     --destructive: 0 84% 60%;
@@ -24,9 +25,12 @@
     --input: 36 18% 85%;
     --ring: 40 37% 63%;
     --radius: 1.25rem;
+    --z-header: 50;
+    --z-overlay: 60;
+    --z-menu: 70;
   }
 
-  .dark {
+  :root.dark {
     --background: 24 12% 8%;
     --foreground: 40 20% 92%;
     --card: 24 12% 12%;
@@ -53,6 +57,10 @@
     @apply border-border;
   }
 
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-weight: 400;
@@ -66,20 +74,4 @@
   }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-8px); }
-}
 
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.8; }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}

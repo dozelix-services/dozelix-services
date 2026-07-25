@@ -1,9 +1,9 @@
-import { Container } from '@/components/ui/Container'
-import { SectionTitle } from '@/components/sections/SectionTitle'
-import { siteConfig } from '@/data/site'
-import { MapPin, Briefcase, CheckCircle2 } from 'lucide-react'
+import { Container } from "@/components/ui/Container"
+import { SectionTitle } from "@/components/sections/SectionTitle"
+import { siteConfig } from "@/data/site"
+import { MapPin, Briefcase, CheckCircle2 } from "lucide-react"
 
-export function SobreMi() {
+export default function SobreMi() {
   return (
     <section className="py-20 md:py-28 bg-background">
       <Container>

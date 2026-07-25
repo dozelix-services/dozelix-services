@@ -1,13 +1,13 @@
-import { Container } from '@/components/ui/Container'
-import { SectionTitle } from '@/components/sections/SectionTitle'
-import { services } from '@/data/services'
-import { Globe, ShoppingCart, Code2, Zap, ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
+import { Container } from "@/components/ui/Container"
+import { SectionTitle } from "@/components/sections/SectionTitle"
+import { services } from "@/data/services"
+import { Globe, ShoppingCart, Code2, Zap, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
 const icons = [Globe, ShoppingCart, Code2, Zap]
 
-export function Servicios() {
+export default function Servicios() {
   return (
     <section className="py-20 md:py-28 bg-background">
       <Container>
@@ -50,7 +50,7 @@ export function Servicios() {
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
             Cuéntanos qué tienes en mente y te entregamos una propuesta clara y sin compromisos.
           </p>
-          <Link to="/contacto">
+          <Link href="/contacto">
             <Button size="lg" className="gap-2">
               Solicitar cotización
               <ArrowRight className="size-4" />
