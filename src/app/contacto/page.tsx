@@ -77,17 +77,6 @@ export default function Contacto() {
                   <ArrowRight className="size-4" />
                 </Button>
               </a>
-              <a
-                href="https://wa.me/56946620933"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2">
-                  <MessageSquare className="size-4 text-primary" />
-                  Escribir por WhatsApp
-                </Button>
-              </a>
             </div>
 
             <div className="space-y-6 pt-6 border-t border-border/60">
