@@ -3,9 +3,7 @@
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { siteConfig } from "@/data/site"
-import { useEffect } from "react"
-import { getCalApi } from "@calcom/embed-react"
-import { Mail, Calendar, MessageSquare, ArrowRight } from "lucide-react"
+import { Mail, MessageSquare, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const mailIcon = "/icons/mail.svg"
@@ -14,15 +12,6 @@ const githubIcon = "/icons/github.svg"
 const instagramIcon = "/icons/instagram.svg"
 
 export default function Contacto() {
-  useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "reunion" })
-      cal("ui", {
-        hideEventTypeDetails: false,
-        layout: "month_view",
-      })
-    })()
-  }, [])
 
   const contactItems = [
     {
@@ -87,17 +76,17 @@ export default function Contacto() {
                   <ArrowRight className="size-4" />
                 </Button>
               </a>
-              <span
-                data-cal-namespace="reunion"
-                data-cal-link="dozelix/reunion"
-                data-cal-config='{"layout":"month_view"}'
+              <a
+                href="https://wa.me/56946620933"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-full sm:w-auto"
               >
                 <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2">
-                  <Calendar className="size-4 text-primary" />
+                  <MessageSquare className="size-4 text-primary" />
                   Agendar llamada
                 </Button>
-              </span>
+              </a>
             </div>
 
             <div className="pt-6 border-t border-border/60">
