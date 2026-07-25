@@ -37,7 +37,7 @@ export function FAQ() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {faqs.map((faq, i) => (
-            <div
+            <article
               key={i}
               className="bg-card border border-border/80 p-8 rounded-3xl shadow-sm hover:border-primary/50 transition-all duration-300 flex flex-col justify-between group"
             >
@@ -48,7 +48,7 @@ export function FAQ() {
                 <h3 className="text-lg font-bold text-foreground mb-3">{faq.question}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </Container>
