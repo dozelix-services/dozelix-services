@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { JetBrains_Mono } from "next/font/google"
 import "@/css/main.css"
+import "@calcom/atoms/globals.tw3.min.css"
 import { ClientLayout } from "./ClientLayout"
 import { SkipLink } from "@/components/ui/SkipLink"
 

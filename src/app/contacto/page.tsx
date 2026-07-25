@@ -1,11 +1,15 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
-import { CalEmbed } from "@/components/ui/CalEmbed"
 import { siteConfig } from "@/data/site"
 import { Mail, MessageSquare, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+
+const CalEmbed = dynamic(() => import("@/components/ui/CalEmbed").then((m) => m.CalEmbed), {
+  ssr: false,
+})
 
 const mailIcon = "/icons/mail.svg"
 const mapPinIcon = "/icons/map-pin.svg"
