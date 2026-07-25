@@ -2,8 +2,9 @@
 
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
+import { CalPopup } from "@/components/ui/CalEmbed"
 import { siteConfig } from "@/data/site"
-import { Mail, MessageSquare, ArrowRight } from "lucide-react"
+import { Calendar, MessageSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const mailIcon = "/icons/mail.svg"
@@ -65,29 +66,12 @@ export default function Contacto() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href={`mailto:${siteConfig.contactEmail}`}
-                className="w-full sm:w-auto"
-              >
-                <Button size="lg" className="w-full sm:w-auto gap-2">
-                  <Mail className="size-4" />
-                  Enviar correo
-                  <ArrowRight className="size-4" />
-                </Button>
-              </a>
-              <a
-                href="https://wa.me/56946620933"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2">
-                  <MessageSquare className="size-4 text-primary" />
-                  Agendar llamada
-                </Button>
-              </a>
-            </div>
+            <CalPopup>
+              <Button size="lg" className="w-full sm:w-auto gap-2">
+                <Calendar className="size-4" />
+                Agendar reunión
+              </Button>
+            </CalPopup>
 
             <div className="pt-6 border-t border-border/60">
               <a

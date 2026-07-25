@@ -19,4 +19,9 @@ export const services = [
     'description': 'Mejora radical en el rendimiento de tu sitio web actual y posicionamiento en Google local (Chile).',
     'example': 'Ideal para: Negocios que ya tienen web pero no reciben suficientes cotizaciones o llamadas.',
   },
+  {
+    'title': 'Sistema de Agendamiento Online',
+    'description': 'Plataforma de reservas para consultas, servicios o reuniones con integración de calendario y recordatorios automáticos.',
+    'example': 'Ideal para: Consultores, abogados, centros de salud, academias y profesionales con agenda.',
+  },
 ];

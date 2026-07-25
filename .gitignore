@@ -3,7 +3,7 @@ node_modules/
 .env.local
 .secrets/
 dist/
-.opencode/
+.opencode/*
 .devcontainer/
 .DS_Store
 *.log
