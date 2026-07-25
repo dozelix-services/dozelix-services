@@ -1,51 +1,53 @@
-import { Container } from '@/components/ui/Container'
-import { SectionTitle } from '@/components/sections/SectionTitle'
-import { siteConfig } from '@/data/site'
-import { useEffect } from 'react'
-import { getCalApi } from '@calcom/embed-react'
-import { Mail, Calendar, MessageSquare, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+"use client"
 
-import mailIcon from '@/assets/icons/mail.svg'
-import mapPinIcon from '@/assets/icons/map-pin.svg'
-import githubIcon from '@/assets/icons/github.svg'
-import instagramIcon from '@/assets/icons/instagram.svg'
+import { Container } from "@/components/ui/Container"
+import { SectionTitle } from "@/components/sections/SectionTitle"
+import { siteConfig } from "@/data/site"
+import { useEffect } from "react"
+import { getCalApi } from "@calcom/embed-react"
+import { Mail, Calendar, MessageSquare, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
-export function Contacto() {
+const mailIcon = "/icons/mail.svg"
+const mapPinIcon = "/icons/map-pin.svg"
+const githubIcon = "/icons/github.svg"
+const instagramIcon = "/icons/instagram.svg"
+
+export default function Contacto() {
   useEffect(() => {
     (async function () {
-      const cal = await getCalApi({ namespace: 'reunion' })
-      cal('ui', {
+      const cal = await getCalApi({ namespace: "reunion" })
+      cal("ui", {
         hideEventTypeDetails: false,
-        layout: 'month_view',
+        layout: "month_view",
       })
     })()
   }, [])
 
   const contactItems = [
     {
-      label: 'Correo Electrónico',
-      value: 'Enviar mensaje directo',
+      label: "Correo Electrónico",
+      value: "Enviar mensaje directo",
       href: `mailto:${siteConfig.contactEmail}`,
       isLink: true,
       iconSrc: mailIcon,
     },
     {
-      label: 'Ubicación',
+      label: "Ubicación",
       value: siteConfig.location,
       isLink: false,
       iconSrc: mapPinIcon,
     },
     {
-      label: 'GitHub',
-      value: 'Ver repositorios y proyectos',
+      label: "GitHub",
+      value: "Ver repositorios y proyectos",
       href: `https://github.com/${siteConfig.socials.github}`,
       isLink: true,
       iconSrc: githubIcon,
     },
     {
-      label: 'Instagram',
-      value: 'Síguenos en redes',
+      label: "Instagram",
+      value: "Síguenos en redes",
       href: `https://instagram.com/${siteConfig.socials.instagram}`,
       isLink: true,
       iconSrc: instagramIcon,
@@ -85,7 +87,7 @@ export function Contacto() {
                   <ArrowRight className="size-4" />
                 </Button>
               </a>
-              <button
+              <span
                 data-cal-namespace="reunion"
                 data-cal-link="dozelix/reunion"
                 data-cal-config='{"layout":"month_view"}'
@@ -95,7 +97,7 @@ export function Contacto() {
                   <Calendar className="size-4 text-primary" />
                   Agendar llamada
                 </Button>
-              </button>
+              </span>
             </div>
 
             <div className="pt-6 border-t border-border/60">
@@ -118,17 +120,17 @@ export function Contacto() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {contactItems.map((item) => {
-              const Component = item.isLink ? 'a' : 'div'
+              const Component = item.isLink ? "a" : "div"
               return (
                 <Component
                   key={item.label}
                   href={item.href}
-                  target={item.isLink ? '_blank' : undefined}
-                  rel={item.isLink ? 'noopener noreferrer' : undefined}
+                  target={item.isLink ? "_blank" : undefined}
+                  rel={item.isLink ? "noopener noreferrer" : undefined}
                   className="bg-card border border-border/80 p-6 rounded-3xl hover:border-primary/60 transition-all duration-300 flex flex-col items-center text-center justify-center gap-4 group shadow-sm hover:-translate-y-1"
                 >
                   <div className="size-12 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm p-2.5">
-                    <img src={item.iconSrc} alt={item.label} className="size-full object-contain filter brightness-90 group-hover:brightness-200 transition-all" />
+                    <img src={item.iconSrc} alt={item.label} className="size-full object-contain dark:invert transition-all" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold uppercase tracking-wider text-foreground mb-1">{item.label}</h4>

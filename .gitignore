@@ -10,3 +10,5 @@ dist/
 .pnpm-debug.log*
 .vite/
 .vercel
+.next/
+next-env.d.ts

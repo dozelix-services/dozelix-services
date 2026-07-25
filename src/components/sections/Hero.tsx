@@ -1,14 +1,15 @@
-import { Badge } from '@/components/ui/Badge'
-import { Button } from '@/components/ui/button'
-import { Container } from '@/components/ui/Container'
-import { TypeWriter } from '@/components/ui/TypeWriter'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
+"use client"
+
+import { Badge } from "@/components/ui/Badge"
+import { Button } from "@/components/ui/button"
+import { Container } from "@/components/ui/Container"
+import { TypeWriter } from "@/components/ui/TypeWriter"
+import Link from "next/link"
+import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react"
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-background py-20 md:py-32">
-      {/* Background glow effects */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-primary/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow" />
 
       <Container className="relative z-10">
@@ -27,31 +28,31 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
-            <Link to="/servicios">
+            <Link href="/servicios">
               <Button size="lg" className="gap-2 group">
                 Explorar servicios
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Button>
             </Link>
-            <Link to="/contacto">
+            <Link href="/contacto">
               <Button size="lg" variant="outline" className="gap-2">
                 Agendar asesoría gratis
               </Button>
             </Link>
           </div>
 
-          <div className="pt-8 border-t border-border/60 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-medium text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="size-4 text-primary shrink-0" />
-              <span>Entrega rápida (5-10 días)</span>
+          <div className="pt-8 border-t border-border/60 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-muted-foreground">
+            <div className="flex items-start gap-2">
+              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <span><strong className="text-foreground">5-10 días hábiles</strong> — Resultados rápidos sin meses de espera</span>
             </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="size-4 text-primary shrink-0" />
-              <span>Optimizado para Google (Chile)</span>
+            <div className="flex items-start gap-2">
+              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <span><strong className="text-foreground">Aparece en Google Chile</strong> — SEO local incluido desde el día 1</span>
             </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="size-4 text-primary shrink-0" />
-              <span>Autoadministrable y seguro</span>
+            <div className="flex items-start gap-2">
+              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <span><strong className="text-foreground">Tú controlas todo</strong> — Panel simple, sin depender de un programador</span>
             </div>
           </div>
         </div>
