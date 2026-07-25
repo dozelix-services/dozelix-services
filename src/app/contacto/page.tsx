@@ -2,6 +2,7 @@
 
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
+import { CalEmbed } from "@/components/ui/CalEmbed"
 import { siteConfig } from "@/data/site"
 import { Mail, MessageSquare, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -84,12 +85,19 @@ export default function Contacto() {
               >
                 <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2">
                   <MessageSquare className="size-4 text-primary" />
-                  Agendar llamada
+                  Escribir por WhatsApp
                 </Button>
               </a>
             </div>
 
-            <div className="pt-6 border-t border-border/60">
+            <div className="space-y-6 pt-6 border-t border-border/60">
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-3">
+                  Agenda una reunión
+                </h3>
+                <CalEmbed />
+              </div>
+
               <a
                 href="https://wa.me/56946620933"
                 target="_blank"
