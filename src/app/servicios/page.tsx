@@ -1,11 +1,29 @@
+import type { Metadata } from "next"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
+import { ServiceCard } from "@/components/sections/ServiceCard"
 import { services } from "@/data/services"
-import { Globe, ShoppingCart, Code2, Zap, ArrowRight } from "lucide-react"
+import { Globe, ShoppingCart, Code2, Zap, CalendarCheck, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import { siteConfig } from "@/data/site"
 
-const icons = [Globe, ShoppingCart, Code2, Zap]
+export const metadata: Metadata = {
+  title: "Servicios de Desarrollo Web y E-Commerce",
+  description:
+    "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce, desarrollo a medida y optimización SEO en Chile. Sin cuotas abusivas ni intermediarios.",
+  openGraph: {
+    title: `Servicios de Desarrollo Web y E-Commerce | ${siteConfig.name}`,
+    description:
+      "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce y desarrollo a medida en Chile.",
+    url: `${siteConfig.url}/servicios`,
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/servicios`,
+  },
+}
+
+const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck]
 
 export default function Servicios() {
   return (
@@ -21,26 +39,17 @@ export default function Servicios() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16">
           {services.map((s, idx) => {
             const Icon = icons[idx % icons.length]
             return (
-              <div
+              <ServiceCard
                 key={s.title}
-                className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm hover:border-primary/60 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
-              >
-                <div>
-                  <div className="size-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-primary-foreground transition-colors shadow-sm">
-                    <Icon className="size-7" />
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-3">{s.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-6">{s.description}</p>
-                </div>
-                <div className="border-t border-border/60 pt-6 mt-4">
-                  <span className="text-xs uppercase tracking-wider text-primary font-bold block mb-1">Enfoque práctico</span>
-                  <p className="text-xs font-medium text-foreground">{s.example}</p>
-                </div>
-              </div>
+                title={s.title}
+                description={s.description}
+                example={s.example}
+                icon={Icon}
+              />
             )
           })}
         </div>

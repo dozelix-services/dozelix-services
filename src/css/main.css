@@ -61,10 +61,14 @@
     @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-weight: 400;
-    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { ProjectCard } from "@/components/sections/ProjectCard"
@@ -7,8 +8,25 @@ import { Button } from "@/components/ui/button"
 import { proyectos } from "@/data/portfolio/proyectos"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { siteConfig } from "@/data/site"
+
+export const metadata: Metadata = {
+  title: "Portafolio de Proyectos y Casos de Éxito",
+  description:
+    "Descubre los proyectos, páginas web, tiendas online y sistemas digitales desarrollados por Diavel Services en Chile. Soluciones reales de código limpio y pragmático.",
+  openGraph: {
+    title: `Portafolio de Proyectos | ${siteConfig.name}`,
+    description:
+      "Descubre los proyectos y sistemas digitales construidos por Diavel Services en Chile.",
+    url: `${siteConfig.url}/portafolio`,
+  },
+  alternates: {
+    canonical: `${siteConfig.url}/portafolio`,
+  },
+}
 
 export default function Portafolio() {
+
   return (
     <main>
       <section className="py-20 md:py-32 bg-background">

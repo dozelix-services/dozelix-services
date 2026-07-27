@@ -4,13 +4,12 @@ import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { CalPopup } from "@/components/ui/CalEmbed"
 import { siteConfig } from "@/data/site"
-import { Calendar, MessageSquare } from "lucide-react"
+import { Calendar } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const mailIcon = "/icons/mail.svg"
 const mapPinIcon = "/icons/map-pin.svg"
 const githubIcon = "/icons/github.svg"
-const instagramIcon = "/icons/instagram.svg"
 
 export default function Contacto() {
 
@@ -35,13 +34,6 @@ export default function Contacto() {
       isLink: true,
       iconSrc: githubIcon,
     },
-    {
-      label: "Instagram",
-      value: "Síguenos en redes",
-      href: `https://instagram.com/${siteConfig.socials.instagram}`,
-      isLink: true,
-      iconSrc: instagramIcon,
-    },
   ]
 
   return (
@@ -53,11 +45,11 @@ export default function Contacto() {
             Hablemos de tu próximo proyecto
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-            Sin formularios complejos ni esperas eternas. Escríbenos, agenda una llamada o contáctanos por WhatsApp.
+            Sin formularios complejos ni esperas eternas. Agenda una llamada o escríbenos directamente.
           </p>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-2 items-start mb-16">
+        <div className="grid gap-12 lg:grid-cols-2 items-start">
           <div className="bg-card border border-border/80 p-8 sm:p-10 rounded-3xl shadow-sm space-y-8">
             <div>
               <h2 className="text-2xl font-bold text-foreground mb-3">Canales oficiales</h2>
@@ -72,23 +64,6 @@ export default function Contacto() {
                 Agendar reunión
               </Button>
             </CalPopup>
-
-            <div className="pt-6 border-t border-border/60">
-              <a
-                href="https://wa.me/56946620933"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-4 rounded-2xl bg-primary/10 border border-primary/30 hover:bg-primary/15 transition-colors group"
-              >
-                <div className="size-12 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shrink-0 shadow-sm">
-                  <MessageSquare className="size-6" />
-                </div>
-                <div>
-                  <span className="text-xs uppercase tracking-wider text-primary font-bold block">WhatsApp directo</span>
-                  <p className="text-sm font-bold text-foreground group-hover:underline">Iniciar chat inmediato</p>
-                </div>
-              </a>
-            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

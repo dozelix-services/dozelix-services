@@ -1,21 +1,44 @@
 import { Card } from '@/components/ui/Card'
+import type { ComponentType } from 'react'
 
 type ServiceCardProps = {
   title: string;
   description: string;
   example: string;
-  icon?: React.ComponentType<{ className?: string }>;
+  icon?: ComponentType<{ className?: string }>;
+  label?: string;
 };
 
-export function ServiceCard({ title, description, example, icon: Icon }: ServiceCardProps) {
+export function ServiceCard({
+  title,
+  description,
+  example,
+  icon: Icon,
+  label = "Enfoque Práctico",
+}: ServiceCardProps) {
   return (
-    <Card>
-      <div className="flex items-center gap-3 mb-4">
-        {Icon && <Icon className="size-6 text-primary shrink-0" />}
-        <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary">{title}</h3>
+    <Card className="flex flex-col justify-between group h-full">
+      <div>
+        {Icon && (
+          <div className="mb-6 inline-flex size-12 sm:size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 shadow-sm">
+            <Icon className="size-6 sm:size-7" />
+          </div>
+        )}
+        <h3 className="mb-3 text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug">
+          {title}
+        </h3>
+        <p className="mb-6 text-sm sm:text-[15px] leading-relaxed text-muted-foreground font-normal">
+          {description}
+        </p>
       </div>
-      <p className="text-sm text-muted-foreground font-mono leading-relaxed">{description}</p>
-      <p className="mt-3 text-xs text-muted-foreground/70 font-mono leading-relaxed">{example}</p>
+      <div className="mt-auto border-t border-border/60 pt-5">
+        <span className="mb-2 inline-block rounded-md bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+          {label}
+        </span>
+        <p className="text-xs sm:text-sm leading-relaxed text-foreground/80 font-normal">
+          {example}
+        </p>
+      </div>
     </Card>
   );
 }

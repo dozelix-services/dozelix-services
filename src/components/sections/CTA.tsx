@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/Container"
-import Link from "next/link"
-import { Calendar, MessageSquare, ArrowRight } from "lucide-react"
+import { CalPopup } from "@/components/ui/CalEmbed"
+import { Calendar, ArrowRight } from "lucide-react"
 
 export function CTA() {
   return (
@@ -22,24 +22,13 @@ export function CTA() {
               Hablemos de tu proyecto sin compromiso. Diseñamos soluciones a la medida de tu negocio en Chile.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-              <Link href="/contacto" className="w-full sm:w-auto">
+              <CalPopup>
                 <Button size="lg" className="w-full sm:w-auto gap-2">
                   <Calendar className="size-4" />
                   Agendar llamada
                   <ArrowRight className="size-4" />
                 </Button>
-              </Link>
-              <a
-                href="https://wa.me/56946620933"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto"
-              >
-                <Button size="lg" variant="outline" className="w-full sm:w-auto gap-2">
-                  <MessageSquare className="size-4 text-emerald-500" />
-                  Escribir por WhatsApp
-                </Button>
-              </a>
+              </CalPopup>
             </div>
           </div>
         </div>

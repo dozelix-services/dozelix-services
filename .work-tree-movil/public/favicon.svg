@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- 
+    Documentación del SVG:
+    - Marco contenedor con doble borde sólido.
+    - Relación de aspecto 1x1 (cuadrado perfecto).
+    - Letra "D" central única en tono arena (#C2B980).
+    - Símbolo de terminal (>_) en tono complementario (#008B8B).
+    - Brillo ambiental atenuado exactamente un 33% para mayor sutilidad.
+  -->
+
+  <defs>
+    <!-- Filtro de brillo suave para la "D" (#C2B980) -->
+    <filter id="d-glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6.7" flood-color="#C2B980" flood-opacity="0.53" />
+      <feDropShadow dx="0" dy="0" stdDeviation="13.4" flood-color="#C2B980" flood-opacity="0.33" />
+    </filter>
+
+    <!-- Filtro de brillo suave para el símbolo de terminal (#008B8B) -->
+    <filter id="terminal-glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5.36" flood-color="#008B8B" flood-opacity="0.6" />
+      <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#008B8B" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- 1. Fondo del contenedor oscuro (Relación de aspecto 1x1) -->
+  <rect x="20" y="20" width="472" height="472" rx="90" fill="#121417" />
+
+  <!-- 2. Doble borde del marco contenedor -->
+  <rect x="20" y="20" width="472" height="472" rx="90" fill="none" stroke="#C2B980" stroke-width="12" />
+  <rect x="36" y="36" width="440" height="440" rx="74" fill="none" stroke="#008B8B" stroke-width="8" />
+
+  <!-- 3. Letra "D" central con brillo atenuado al 33% -->
+  <path 
+    filter="url(#d-glow-soft)"
+    fill="#C2B980" 
+    d="M 140 100 H 275 A 156 156 0 0 1 275 412 H 140 Z M 182 142 V 370 H 275 A 114 114 0 0 0 275 142 Z" 
+  />
+
+  <!-- 4. Símbolo del Prompt de Terminal (>_) con brillo atenuado al 33% -->
+  <g filter="url(#terminal-glow-soft)" stroke="#008B8B" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Flecha (>) -->
+    <path d="M 185 200 L 235 256 L 185 312" />
+    
+    <!-- Guion bajo (_) -->
+    <line x1="240" y1="312" x2="295" y2="312" />
+  </g>
+</svg>

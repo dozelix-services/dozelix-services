@@ -11,27 +11,27 @@ interface ProcessStep {
 const steps: ProcessStep[] = [
   {
     icon: <Search className="size-6 text-primary" />,
-    title: "Investigar",
+    title: "1. Análisis y Diagnóstico",
     description:
-      "Analizo el problema usando la DB vectorial y el cdigo existente para entender el contexto completo.",
+      "Evaluamos a fondo los requerimientos de tu negocio y tus objetivos comerciales para proponer la solución más directa, eficiente y rentable.",
   },
   {
     icon: <PenLine className="size-6 text-primary" />,
-    title: "Planificar",
+    title: "2. Planificación Pragmática",
     description:
-      "Defino el plan con AGENTS.md, branches de git, conventional commits y milestones claros.",
+      "Establecemos una hoja de ruta clara con etapas definidas, costos transparentes y fechas exactas de entrega, sin tecnicismos innecesarios.",
   },
   {
     icon: <Code2 className="size-6 text-primary" />,
-    title: "Implementar",
+    title: "3. Desarrollo Ágil",
     description:
-      "Ejecuto los cambios siguiendo las convenciones del proyecto y manteniendo la calidad del cdigo.",
+      "Construimos tu plataforma web o sistema con tecnología moderna y rápida, manteniendo comunicación constante sobre los avances del proyecto.",
   },
   {
     icon: <CheckCircle2 className="size-6 text-primary" />,
-    title: "Verificar",
+    title: "4. Pruebas y Lanzamiento",
     description:
-      "Ejecuto build, lint y tests. Si hay errores, itero hasta que todo pase a produccin.",
+      "Realizamos un control de calidad exhaustivo en velocidad, seguridad y compatibilidad móvil antes de publicar tu proyecto en producción.",
   },
 ]
 
@@ -44,15 +44,15 @@ export function ProcessSection() {
         <div className="grid gap-6 mt-8 md:grid-cols-2">
           {steps.map((step) => (
             <Card key={step.title} className="p-6 flex flex-col space-y-3">
-              <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
+              <div className="flex items-center gap-4">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 shrink-0 shadow-sm">
                   {step.icon}
                 </div>
-                <h3 className="font-mono text-sm uppercase tracking-[0.15em] text-foreground font-bold">
+                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
                   {step.title}
                 </h3>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed font-normal pt-1">
                 {step.description}
               </p>
             </Card>

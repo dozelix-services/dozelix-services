@@ -1,16 +1,9 @@
 "use client"
 
-import { Suspense, useEffect, useState, useCallback } from "react"
+import { Suspense, useEffect } from "react"
 import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
-import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat"
-
-function getInitialTheme(): boolean {
-  if (typeof window === "undefined") return true
-  const stored = localStorage.getItem("theme")
-  if (stored) return stored === "dark"
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-}
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav"
 
 function NavbarSkeleton() {
   return (
@@ -29,41 +22,29 @@ function NavbarSkeleton() {
 }
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
-  const [isDark, setIsDark] = useState(getInitialTheme)
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.classList.toggle("dark", isDark)
-    root.style.colorScheme = isDark ? "dark" : "light"
-    localStorage.setItem("theme", isDark ? "dark" : "light")
-  }, [isDark])
-
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
 
     const handleChange = (e: MediaQueryListEvent) => {
-      const stored = localStorage.getItem("theme")
-      if (!stored) {
-        setIsDark(e.matches)
-      }
+      const root = document.documentElement
+      root.classList.toggle("dark", e.matches)
+      root.style.colorScheme = e.matches ? "dark" : "light"
     }
 
     mediaQuery.addEventListener("change", handleChange)
     return () => mediaQuery.removeEventListener("change", handleChange)
   }, [])
 
-  const toggleTheme = useCallback(() => setIsDark((prev) => !prev), [])
-
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col pb-16 md:pb-0">
       <Suspense fallback={<NavbarSkeleton />}>
-        <Navbar isDark={isDark} toggleTheme={toggleTheme} />
+        <Navbar />
       </Suspense>
       <main id="main-content" className="flex-1">
         {children}
       </main>
       <Footer />
-      <WhatsAppFloat />
+      <MobileBottomNav />
     </div>
   )
 }
