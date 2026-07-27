@@ -4,7 +4,7 @@ export const siteConfig = {
   description: 'Desarrollo web y de software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.',
   url: 'https://web-services-orcin.vercel.app',
   ogImage: 'https://web-services-orcin.vercel.app/favicon.svg',
-  contactEmail: 'wsamuelixyw@gmail.com',
+  contactEmail: 'contacto@dozelix.cl',
   bio: 'Ayudo a personas y negocios a crear páginas web y sistemas digitales simples, rápidos y que funcionan de verdad, sin rodeos ni complicaciones tecnológicas.',
   location: 'Chile',
   role: 'Desarrollador de Páginas Web y Sistemas',
@@ -24,6 +24,6 @@ export const siteConfig = {
   ],
   socials: {
     github: 'dozelix',
-    email: 'wsamuelixyw@gmail.com',
+    email: 'contacto@dozelix.cl',
   },
 };

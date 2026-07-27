@@ -19,7 +19,7 @@ export function Footer() {
             <Link href="/contacto" className="hover:text-primary transition-colors">Contacto</Link>
             <span className="hidden sm:inline text-border">|</span>
             <span>Chile</span>
-            <a href="mailto:wsamuelixyw@gmail.com" className="hover:text-primary transition-colors">wsamuelixyw@gmail.com</a>
+            <a href="mailto:contacto@dozelix.cl" className="hover:text-primary transition-colors">contacto@dozelix.cl</a>
           </div>
         </div>
 
