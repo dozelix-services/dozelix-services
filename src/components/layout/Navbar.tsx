@@ -27,7 +27,7 @@ export function Navbar() {
             D
           </div>
           <span className="hidden sm:inline">
-            Diavel <span className="text-primary">Services</span>
+            dozelix <span className="text-primary">Services</span>
           </span>
         </Link>
 
