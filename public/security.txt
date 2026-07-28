@@ -1,0 +1,5 @@
+CONTACT=https://dozelix.cl/contacto
+Expires=2027-01-01T00:00:00.000Z
+Preferred-Languages=es,en
+Canonical=https://dozelix.cl/security.txt
+Policy=https://dozelix.cl
