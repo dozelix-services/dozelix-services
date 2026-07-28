@@ -58,11 +58,11 @@ export const proyectos: Proyecto[] = [
     link: "https://github.com/dozelix/notion-cloudflare-worker",
   },
   {
-    title: "diavel-services",
+    title: "dozelix-services",
     status: "ACTIVE",
     description:
       "Portafolio profesional con Next.js 16, React 19, TypeScript y Tailwind CSS. Diseno con tonos tierra calidos, animaciones y experiencia de usuario pulida.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    link: "https://github.com/dozelix/diavel-services",
+    link: "https://github.com/dozelix/dozelix-services",
   },
 ]

@@ -4,7 +4,7 @@ import { siteConfig } from "@/data/site"
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
-    short_name: "Diavel",
+    short_name: "dozelix",
     description: siteConfig.description,
     start_url: "/",
     display: "standalone",

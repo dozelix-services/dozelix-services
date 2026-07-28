@@ -1,4 +1,4 @@
-# Diavel Services
+# dozelix Services
 
 Portafolio profesional — Next.js 16 App Router + React 19 + TypeScript 5 + Tailwind CSS 3.4 + shadcn/ui (base-nova) + Base UI.
 
@@ -61,8 +61,8 @@ src/
 
 ## Vercel
 
-- Proyecto: `diavel-services` (`prj_aBsWbA8YBfreU5bYStlKfGy9uWtr`)
-- Team: `diavel` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
+- Proyecto: `dozelix-services` (`prj_aBsWbA8YBfreU5bYStlKfGy9uWtr`)
+- Team: `dozelix` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
 - Producción: https://web-services-orcin.vercel.app
 - CSP estricto en `vercel.json`
 
