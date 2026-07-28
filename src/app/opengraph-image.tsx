@@ -1,7 +1,7 @@
 import { ImageResponse } from "@vercel/og"
 
 export const runtime = "edge"
-export const alt = "Diavel Services — Desarrollo web para PyMEs en Chile"
+export const alt = "dozelix Services — Desarrollo web para PyMEs en Chile"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -75,7 +75,7 @@ export default function OGImage() {
             color: "#f5f2ed",
           }}
         >
-          <span>Diavel</span>
+          <span>dozelix</span>
           <span style={{ color: "#C2B980" }}>Services</span>
         </div>
         <div
