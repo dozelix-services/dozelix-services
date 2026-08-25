@@ -1,7 +1,13 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { Container } from "@/components/ui/Container"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Home, Search, Mail, FileQuestion } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "Página no encontrada",
+  robots: { index: false, follow: false },
+}
 
 export default function NotFound() {
   return (

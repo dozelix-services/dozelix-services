@@ -3,13 +3,13 @@ import { siteConfig } from "@/data/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url
-  const lastModified = new Date("2026-08-25")
+  const lastModified = new Date()
 
   return [
     {
       url: baseUrl,
       lastModified,
-      changeFrequency: "daily",
+      changeFrequency: "weekly",
       priority: 1,
     },
     {

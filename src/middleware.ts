@@ -9,7 +9,7 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value:
-      "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com https://vercel.live https://plausible.io; style-src 'self' 'unsafe-inline' https://app.cal.com; font-src 'self' data:; img-src 'self' data: https://app.cal.com https://plausible.io; connect-src 'self' https://app.cal.com https://vercel.live https://plausible.io; frame-src 'self' https://app.cal.com https://vercel.live; form-action 'none'; frame-ancestors 'none'; base-uri 'self'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com https://vercel.live https://plausible.io https://static.cloudflareinsights.com; script-src-elem 'self' 'unsafe-inline' https://app.cal.com https://vercel.live https://plausible.io https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://app.cal.com; font-src 'self' data:; img-src 'self' data: https://app.cal.com https://plausible.io; connect-src 'self' https://app.cal.com https://vercel.live https://plausible.io https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://app.cal.com https://vercel.live; form-action 'none'; frame-ancestors 'none'; base-uri 'self'",
   },
 ]
 

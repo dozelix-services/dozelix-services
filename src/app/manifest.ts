@@ -10,6 +10,11 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#faf7f3",
     theme_color: "#faf7f3",
+    lang: "es-CL",
+    dir: "ltr",
+    scope: "/",
+    orientation: "any",
+    categories: ["business", "productivity"],
     icons: [
       {
         src: "/favicon.svg",
@@ -40,6 +45,7 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/android-chrome-512x512.png",
         sizes: "512x512",
         type: "image/png",
+        purpose: "maskable",
       },
     ],
   }

@@ -41,9 +41,51 @@ export const metadata: Metadata = {
 
 const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck]
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${siteConfig.url}/#faq`,
+  inLanguage: "es-CL",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cuánto tiempo toma desarrollar una página web o sistema?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Una landing page o sitio corporativo suele estar listo entre 5 y 10 días hábiles. Proyectos más complejos o e-commerce varían entre 2 y 4 semanas, dependiendo de los requerimientos y entrega de contenidos.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Cuáles son las formas de pago disponibles?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). Por lo general se solicita un 50% al iniciar y 50% al finalizar el proyecto.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Tendré acceso para editar mi propia web o necesito programador?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Entregamos las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizamos actualizaciones directas. Te capacitamos para que tengas autonomía total sobre tu contenido.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "¿Incluyen hosting y dominio?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Te asesoramos en la compra de tu dominio (.cl o .com) y configuramos el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.",
+      },
+    },
+  ],
+}
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Hero />
 
       <section className="border-t border-white/10 bg-card/20 backdrop-blur-md py-20 md:py-28 dark:bg-card/10">

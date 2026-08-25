@@ -9,6 +9,7 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
+  preload: false,
 })
 
 export const viewport: Viewport = {
@@ -50,6 +51,10 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: siteConfig.url,
+    languages: {
+      "es-CL": siteConfig.url,
+      "x-default": siteConfig.url,
+    },
   },
   openGraph: {
     type: "website",
@@ -105,7 +110,7 @@ const jsonLd = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: siteConfig.ogImage,
+      logo: `${siteConfig.url}/android-chrome-512x512.png`,
       description: siteConfig.description,
       email: siteConfig.contactEmail,
       address: {
@@ -116,7 +121,8 @@ const jsonLd = {
       },
       geo: {
         "@type": "GeoCoordinates",
-        addressCountry: "CL",
+        latitude: -36.8201,
+        longitude: -73.0443,
       },
       areaServed: [
         {
@@ -139,75 +145,6 @@ const jsonLd = {
         jobTitle: siteConfig.role,
       },
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${siteConfig.url}/#faq`,
-      inLanguage: "es-CL",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "¿Cuánto tiempo toma desarrollar una página web o sistema?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Una landing page o sitio corporativo suele estar listo entre 5 y 10 días hábiles. Proyectos más complejos o e-commerce varían entre 2 y 4 semanas, dependiendo de los requerimientos y entrega de contenidos.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "¿Cuáles son las formas de pago disponibles?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). Por lo general se solicita un 50% al iniciar y 50% al finalizar el proyecto.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "¿Tendré acceso para editar mi propia web o necesito programador?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Entregamos las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizamos actualizaciones directas. Te capacitamos para que tengas autonomía total sobre tu contenido.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "¿Incluyen hosting y dominio?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Te asesoramos en la compra de tu dominio (.cl o .com) y configuramos el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.",
-          },
-        },
-      ],
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${siteConfig.url}/#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Inicio",
-          item: siteConfig.url,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Servicios",
-          item: `${siteConfig.url}/servicios`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Portafolio",
-          item: `${siteConfig.url}/portafolio`,
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
-          name: "Contacto",
-          item: `${siteConfig.url}/contacto`,
-        },
-      ],
-    },
   ],
 }
 
@@ -226,7 +163,7 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es-CL" dir="ltr" suppressHydrationWarning>
       <head>
         <script key="theme-script" dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
