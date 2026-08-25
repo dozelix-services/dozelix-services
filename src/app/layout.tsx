@@ -6,10 +6,9 @@ import { SkipLink } from "@/components/ui/SkipLink"
 import { siteConfig } from "@/data/site"
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-jetbrains-mono",
   display: "swap",
-  preload: false,
 })
 
 export const viewport: Viewport = {
@@ -235,7 +234,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <link key="preconnect-cal" rel="preconnect" href="https://app.cal.com" />
       </head>
       <body className={`${jetbrainsMono.variable} font-sans antialiased`}>
         <SkipLink />

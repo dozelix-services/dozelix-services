@@ -11,16 +11,27 @@ export function TypeWriter({ text, speed = 40, onDone }: Props) {
   const [done, setDone] = useState(false)
 
   useEffect(() => {
+    // Respetar reduced motion: mostrar texto completo sin animación
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayed(text)
+      setDone(true)
+      onDone?.()
+      return
+    }
     let i = 0
     setDisplayed('')
     setDone(false)
+    // Optimizado móvil: avanzar 2 chars por tick → mitad de re-renders
+    const step = 2
     const interval = setInterval(() => {
-      setDisplayed(text.slice(0, i + 1))
-      i++
+      i += step
       if (i >= text.length) {
+        setDisplayed(text)
         clearInterval(interval)
         setDone(true)
         onDone?.()
+      } else {
+        setDisplayed(text.slice(0, i))
       }
     }, speed)
     return () => clearInterval(interval)

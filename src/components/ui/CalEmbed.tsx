@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, useState, type ReactNode } from "react"
-import { getCalApi } from "@calcom/embed-react"
+import { useCallback, useRef, useState, type ReactNode } from "react"
 
 interface CalPopupProps {
   calLink?: string
@@ -14,43 +13,41 @@ export function CalPopup({
   namespace = "reunion",
   children,
 }: CalPopupProps) {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
+  const loadedRef = useRef(false)
 
-  useEffect(() => {
-    let mounted = true
-    ;(async function () {
-      try {
-        const cal = await getCalApi({ namespace })
-        cal("ui", {
-          cssVarsPerTheme: {
-            light: { "cal-brand": "#C4AC7E" },
-            dark: { "cal-brand": "#C4AC7E" },
-          },
-          hideEventTypeDetails: false,
-          layout: "month_view",
-        })
-        // Track Cal interactions via custom event when available
-        ;(cal as unknown as (a: string, b: unknown) => void)("on", {
-          action: "bookingSuccessful",
-          callback: () => {
-            try {
-              window.dispatchEvent(new CustomEvent("dozelix:bookingSuccessful"))
-              setTimeout(() => {
-                if (window.location.pathname !== "/gracias") {
-                  window.location.href = "/gracias"
-                }
-              }, 300)
-            } catch {}
-            const w = window as unknown as { plausible?: (event: string, opts?: unknown) => void }
-            w.plausible?.("conversion-cal-booking")
-          },
-        })
-      } finally {
-        if (mounted) setLoading(false)
-      }
-    })()
-    return () => {
-      mounted = false
+  const ensureCal = useCallback(async () => {
+    if (loadedRef.current) return
+    loadedRef.current = true
+    setLoading(true)
+    try {
+      const { getCalApi } = await import("@calcom/embed-react")
+      const cal = await getCalApi({ namespace })
+      cal("ui", {
+        cssVarsPerTheme: {
+          light: { "cal-brand": "#C4AC7E" },
+          dark: { "cal-brand": "#C4AC7E" },
+        },
+        hideEventTypeDetails: false,
+        layout: "month_view",
+      })
+      ;(cal as unknown as (a: string, b: unknown) => void)("on", {
+        action: "bookingSuccessful",
+        callback: () => {
+          try {
+            window.dispatchEvent(new CustomEvent("dozelix:bookingSuccessful"))
+            setTimeout(() => {
+              if (window.location.pathname !== "/gracias") {
+                window.location.href = "/gracias"
+              }
+            }, 300)
+          } catch {}
+          const w = window as unknown as { plausible?: (event: string, opts?: unknown) => void }
+          w.plausible?.("conversion-cal-booking")
+        },
+      })
+    } finally {
+      setLoading(false)
     }
   }, [namespace])
 
@@ -65,6 +62,9 @@ export function CalPopup({
       className="w-full sm:w-auto"
       aria-busy={loading}
       aria-live="polite"
+      onPointerEnter={ensureCal}
+      onFocusCapture={ensureCal}
+      onClickCapture={ensureCal}
     >
       {children}
     </span>

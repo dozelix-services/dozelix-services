@@ -70,19 +70,30 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-weight: 400;
     -webkit-tap-highlight-color: transparent;
-    /* Mesh gradient sutil para glassmorfismo — mantiene paleta tierra */
+    /* Mesh gradient sutil — optimizado móvil (sin fixed) */
     background-image:
-      radial-gradient(800px 600px at 15% -10%, hsl(var(--primary) / 0.18), transparent 60%),
-      radial-gradient(700px 500px at 85% 0%, hsl(var(--primary) / 0.12), transparent 60%),
-      radial-gradient(900px 600px at 50% 100%, hsl(var(--card) / 0.9), transparent 70%);
-    background-attachment: fixed;
+      radial-gradient(600px 400px at 15% -10%, hsl(var(--primary) / 0.12), transparent 60%),
+      radial-gradient(600px 400px at 85% 0%, hsl(var(--primary) / 0.08), transparent 60%);
   }
 
   :root.dark body {
     background-image:
-      radial-gradient(700px 500px at 15% -5%, hsl(var(--primary) / 0.14), transparent 60%),
-      radial-gradient(600px 400px at 85% 10%, hsl(var(--primary) / 0.08), transparent 60%),
-      radial-gradient(800px 600px at 50% 100%, hsl(var(--card) / 0.6), transparent 70%);
+      radial-gradient(600px 400px at 15% -5%, hsl(var(--primary) / 0.10), transparent 60%),
+      radial-gradient(600px 400px at 85% 10%, hsl(var(--primary) / 0.06), transparent 60%);
+  }
+
+  @media (max-width: 640px) {
+    body,
+    :root.dark body {
+      background-image: radial-gradient(500px 300px at 50% 0%, hsl(var(--primary) / 0.08), transparent 60%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse-glow,
+    .animate-glass-float {
+      animation: none;
+    }
   }
 
   ::selection {

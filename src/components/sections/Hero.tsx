@@ -12,9 +12,9 @@ import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react"
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-transparent py-16 md:py-24 lg:py-28">
-      {/* Glass orbs — paleta tierra con blur (reducido a 2 para perf) */}
-      <div className="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary/20 rounded-full blur-[100px] pointer-events-none animate-pulse-glow" />
-      <div className="absolute top-1/3 left-[-5%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[80px] pointer-events-none" />
+      {/* Glass orb — reducido para perf móvil (Nubia Neo 2) */}
+      <div className="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/15 rounded-full blur-[60px] pointer-events-none motion-safe:animate-pulse-glow max-sm:blur-[40px] max-sm:opacity-60" />
+      <div className="absolute top-1/3 left-[-5%] w-[320px] h-[320px] bg-primary/10 rounded-full blur-[50px] pointer-events-none max-sm:hidden" />
 
       <Container className="relative z-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 items-center max-w-full overflow-hidden">
         <div className="max-w-2xl space-y-8">
@@ -27,7 +27,7 @@ export function Hero() {
             Haz que tu negocio destaque y <span className="text-primary underline decoration-primary/40 decoration-wavy">venda más online</span>.
           </h1>
 
-          <p className="max-w-2xl text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
+          <p className="max-w-2xl min-h-[4.2rem] sm:min-h-[3.6rem] text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
             <TypeWriter text="Creamos páginas web profesionales, tiendas online y software a medida rápidos, modernos y adaptados a la realidad de tu PyME. Sin suscripciones abusivas ni dolores de cabeza." />
           </p>
 
