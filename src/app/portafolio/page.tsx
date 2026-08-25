@@ -19,6 +19,20 @@ export const metadata: Metadata = {
     description:
       "Descubre los proyectos y sistemas digitales construidos por dozelix Services en Chile.",
     url: `${siteConfig.url}/portafolio`,
+    images: [
+      {
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Portafolio — Proyectos dozelix Services en Chile",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Portafolio | ${siteConfig.name}`,
+    description: "Proyectos reales: landing, e-commerce y sistemas a medida.",
+    images: [`${siteConfig.url}/opengraph-image`],
   },
   alternates: {
     canonical: `${siteConfig.url}/portafolio`,
@@ -29,7 +43,7 @@ export default function Portafolio() {
 
   return (
     <main>
-      <section className="py-20 md:py-32 bg-background">
+      <section className="py-20 md:py-32 bg-transparent">
         <Container>
           <div className="max-w-3xl space-y-8">
             <SectionTitle>Portafolio</SectionTitle>
@@ -47,7 +61,7 @@ export default function Portafolio() {
         </Container>
       </section>
 
-      <section className="py-20 md:py-28 bg-card/50">
+      <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-y border-white/10 dark:bg-card/10">
         <Container>
           <SectionTitle>Proyectos Destacados</SectionTitle>
 
@@ -62,12 +76,12 @@ export default function Portafolio() {
       <SkillsGrid />
       <ProcessSection />
 
-      <section className="py-20 md:py-28 bg-background">
+      <section className="py-20 md:py-28 bg-transparent">
         <Container>
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <SectionTitle>Trabajemos Juntos</SectionTitle>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Tienes un proyecto en mente? Hablemos y descubramos cmo puedo
+              ¿Tienes un proyecto en mente? Hablemos y descubramos cómo puedo
               ayudarte a hacerlo realidad.
             </p>
             <Link href="/contacto">

@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "./",
+    canonical: siteConfig.url,
   },
   openGraph: {
     type: "website",
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     locale: "es_CL",
     images: [
       {
-        url: siteConfig.ogImage,
-        width: 800,
-        height: 600,
-        alt: siteConfig.name,
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "dozelix Services — Desarrollo web para PyMEs en Chile",
       },
     ],
   },
@@ -73,12 +73,17 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     creator: "@dozelix",
-    images: [siteConfig.ogImage],
+    images: [`${siteConfig.url}/opengraph-image`],
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 }
 
@@ -107,16 +112,23 @@ const jsonLd = {
       address: {
         "@type": "PostalAddress",
         addressCountry: "CL",
-        addressLocality: "Chile",
+        addressLocality: "Concepción",
+        addressRegion: "Biobío",
       },
       geo: {
         "@type": "GeoCoordinates",
         addressCountry: "CL",
       },
-      areaServed: {
-        "@type": "Country",
-        name: "Chile",
-      },
+      areaServed: [
+        {
+          "@type": "City",
+          name: "Concepción",
+        },
+        {
+          "@type": "Country",
+          name: "Chile",
+        },
+      ],
       priceRange: "$$",
       sameAs: [
         `https://github.com/${siteConfig.socials.github}`,
@@ -127,6 +139,75 @@ const jsonLd = {
         url: `https://github.com/${siteConfig.socials.github}`,
         jobTitle: siteConfig.role,
       },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${siteConfig.url}/#faq`,
+      inLanguage: "es-CL",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "¿Cuánto tiempo toma desarrollar una página web o sistema?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Una landing page o sitio corporativo suele estar listo entre 5 y 10 días hábiles. Proyectos más complejos o e-commerce varían entre 2 y 4 semanas, dependiendo de los requerimientos y entrega de contenidos.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "¿Cuáles son las formas de pago disponibles?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). Por lo general se solicita un 50% al iniciar y 50% al finalizar el proyecto.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "¿Tendré acceso para editar mi propia web o necesito programador?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Entregamos las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizamos actualizaciones directas. Te capacitamos para que tengas autonomía total sobre tu contenido.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "¿Incluyen hosting y dominio?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Te asesoramos en la compra de tu dominio (.cl o .com) y configuramos el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.",
+          },
+        },
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${siteConfig.url}/#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Inicio",
+          item: siteConfig.url,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Servicios",
+          item: `${siteConfig.url}/servicios`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Portafolio",
+          item: `${siteConfig.url}/portafolio`,
+        },
+        {
+          "@type": "ListItem",
+          position: 4,
+          name: "Contacto",
+          item: `${siteConfig.url}/contacto`,
+        },
+      ],
     },
   ],
 }

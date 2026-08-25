@@ -22,7 +22,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegación móvil inferior"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/90 backdrop-blur-lg border-t border-border/80 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.2)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-t border-white/15 px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:bg-background/30 dark:border-white/10"
     >
       {navItems.map((item) => {
         const Icon = item.icon
@@ -38,8 +38,8 @@ export function MobileBottomNav() {
             }`}
           >
             <div
-              className={`p-1 rounded-xl transition-colors ${
-                active ? "bg-primary/15 text-primary" : "bg-transparent"
+              className={`p-1 rounded-xl transition-colors backdrop-blur-sm ${
+                active ? "bg-primary/15 border border-primary/20 text-primary shadow-sm" : "bg-transparent"
               }`}
             >
               <Icon className="size-5" />

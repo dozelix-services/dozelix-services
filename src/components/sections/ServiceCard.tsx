@@ -20,7 +20,7 @@ export function ServiceCard({
     <Card className="flex flex-col justify-between group h-full">
       <div>
         {Icon && (
-          <div className="mb-6 inline-flex size-12 sm:size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 shadow-sm">
+          <div className="mb-6 inline-flex size-12 sm:size-14 items-center justify-center rounded-2xl bg-primary/10 backdrop-blur-md border border-primary/15 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary group-hover:scale-105 shadow-sm">
             <Icon className="size-6 sm:size-7" />
           </div>
         )}
@@ -31,8 +31,8 @@ export function ServiceCard({
           {description}
         </p>
       </div>
-      <div className="mt-auto border-t border-border/60 pt-5">
-        <span className="mb-2 inline-block rounded-md bg-primary/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
+      <div className="mt-auto border-t border-white/10 pt-5">
+        <span className="mb-2 inline-block rounded-md bg-primary/10 backdrop-blur-md border border-primary/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
           {label}
         </span>
         <p className="text-xs sm:text-sm leading-relaxed text-foreground/80 font-normal">

@@ -4,6 +4,9 @@ import { Suspense, useEffect } from "react"
 import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav"
+import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA"
+import { CookieBanner } from "@/components/ui/CookieBanner"
+import { Analytics } from "@/components/analytics/Analytics"
 
 function NavbarSkeleton() {
   return (
@@ -36,7 +39,8 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col pb-28 md:pb-0">
+      <Analytics />
       <Suspense fallback={<NavbarSkeleton />}>
         <Navbar />
       </Suspense>
@@ -44,7 +48,9 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <StickyMobileCTA />
       <MobileBottomNav />
+      <CookieBanner />
     </div>
   )
 }
