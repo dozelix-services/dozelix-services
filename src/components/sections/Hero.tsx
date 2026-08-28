@@ -12,9 +12,11 @@ import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react"
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-transparent py-16 md:py-24 lg:py-28">
-      {/* Glass orb — reducido para perf móvil (Nubia Neo 2) */}
-      <div className="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/15 rounded-full blur-[60px] pointer-events-none motion-safe:animate-pulse-glow max-sm:blur-[40px] max-sm:opacity-60" />
-      <div className="absolute top-1/3 left-[-5%] w-[320px] h-[320px] bg-primary/10 rounded-full blur-[50px] pointer-events-none max-sm:hidden" />
+      {/* Orbs: aislados en contenedor overflow-hidden para evitar CLS 0.303 — ver CHANGELOG 1.2.0 */}
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/15 rounded-full blur-[60px] motion-safe:animate-pulse-glow max-sm:blur-[40px] max-sm:opacity-60" />
+        <div className="absolute top-1/3 left-[-5%] w-[320px] h-[320px] bg-primary/10 rounded-full blur-[50px] max-sm:hidden" />
+      </div>
 
       <Container className="relative z-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 items-center max-w-full overflow-hidden">
         <div className="max-w-2xl space-y-8">
@@ -31,7 +33,7 @@ export function Hero() {
             <TypeWriter text="Creamos páginas web profesionales, tiendas online y software a medida rápidos, modernos y adaptados a la realidad de tu PyME. Sin suscripciones abusivas ni dolores de cabeza." />
           </p>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 min-h-[56px]">
             <Link href="/contacto" onClick={() => track("cta_agendar_asesoria")}>
               <Button size="lg" className="gap-2 group shadow-md shadow-primary/20 w-full sm:w-auto justify-center">
                 Agendar asesoría gratis

@@ -1,7 +1,6 @@
 "use client"
 
 import { Suspense, useEffect } from "react"
-import { Footer } from "@/components/layout/Footer"
 import { Navbar } from "@/components/layout/Navbar"
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav"
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA"
@@ -39,7 +38,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col pb-28 md:pb-0">
+    <>
       <Analytics />
       <Suspense fallback={<NavbarSkeleton />}>
         <Navbar />
@@ -47,10 +46,9 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <Footer />
       <StickyMobileCTA />
       <MobileBottomNav />
       <CookieBanner />
-    </div>
+    </>
   )
 }

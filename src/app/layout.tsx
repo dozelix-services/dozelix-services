@@ -3,13 +3,17 @@ import { JetBrains_Mono } from "next/font/google"
 import "@/css/main.css"
 import { ClientLayout } from "./ClientLayout"
 import { SkipLink } from "@/components/ui/SkipLink"
+import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-jetbrains-mono",
   display: "swap",
   preload: false,
+  adjustFontFallback: true,
+  fallback: ["system-ui", "monospace"],
 })
 
 export const viewport: Viewport = {
@@ -174,7 +178,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${jetbrainsMono.variable} font-sans antialiased`}>
         <SkipLink />
-        <ClientLayout>{children}</ClientLayout>
+        <div className="min-h-screen flex flex-col pb-28 md:pb-0">
+          <ClientLayout>{children}</ClientLayout>
+          <Footer />
+        </div>
       </body>
     </html>
   )
