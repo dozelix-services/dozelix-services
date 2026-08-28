@@ -3,13 +3,17 @@ import { JetBrains_Mono } from "next/font/google"
 import "@/css/main.css"
 import { ClientLayout } from "./ClientLayout"
 import { SkipLink } from "@/components/ui/SkipLink"
+import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-jetbrains-mono",
   display: "swap",
   preload: false,
+  adjustFontFallback: true,
+  fallback: ["system-ui", "monospace"],
 })
 
 export const viewport: Viewport = {
@@ -50,7 +54,11 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "./",
+    canonical: siteConfig.url,
+    languages: {
+      "es-CL": siteConfig.url,
+      "x-default": siteConfig.url,
+    },
   },
   openGraph: {
     type: "website",
@@ -61,10 +69,10 @@ export const metadata: Metadata = {
     locale: "es_CL",
     images: [
       {
-        url: siteConfig.ogImage,
-        width: 800,
-        height: 600,
-        alt: siteConfig.name,
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "dozelix Services — Desarrollo web para PyMEs en Chile",
       },
     ],
   },
@@ -73,12 +81,17 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     creator: "@dozelix",
-    images: [siteConfig.ogImage],
+    images: [`${siteConfig.url}/opengraph-image`],
   },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 }
 
@@ -101,22 +114,30 @@ const jsonLd = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: siteConfig.ogImage,
+      logo: `${siteConfig.url}/android-chrome-512x512.png`,
       description: siteConfig.description,
       email: siteConfig.contactEmail,
       address: {
         "@type": "PostalAddress",
         addressCountry: "CL",
-        addressLocality: "Chile",
+        addressLocality: "Concepción",
+        addressRegion: "Biobío",
       },
       geo: {
         "@type": "GeoCoordinates",
-        addressCountry: "CL",
+        latitude: -36.8201,
+        longitude: -73.0443,
       },
-      areaServed: {
-        "@type": "Country",
-        name: "Chile",
-      },
+      areaServed: [
+        {
+          "@type": "City",
+          name: "Concepción",
+        },
+        {
+          "@type": "Country",
+          name: "Chile",
+        },
+      ],
       priceRange: "$$",
       sameAs: [
         `https://github.com/${siteConfig.socials.github}`,
@@ -146,7 +167,7 @@ const themeScript = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es-CL" dir="ltr" suppressHydrationWarning>
       <head>
         <script key="theme-script" dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
@@ -154,11 +175,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <link key="preconnect-cal" rel="preconnect" href="https://app.cal.com" />
       </head>
       <body className={`${jetbrainsMono.variable} font-sans antialiased`}>
         <SkipLink />
-        <ClientLayout>{children}</ClientLayout>
+        <div className="min-h-screen flex flex-col pb-28 md:pb-0">
+          <ClientLayout>{children}</ClientLayout>
+          <Footer />
+        </div>
       </body>
     </html>
   )

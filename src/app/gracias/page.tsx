@@ -1,0 +1,90 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Container } from "@/components/ui/Container"
+import { Button } from "@/components/ui/button"
+import { CheckCircle2, ArrowRight, Calendar, Mail } from "lucide-react"
+import { siteConfig } from "@/data/site"
+
+export const metadata: Metadata = {
+  title: "¡Gracias! Reserva confirmada",
+  description:
+    "Tu solicitud fue recibida. Te contactaremos pronto desde Concepción, Chile para impulsar tu proyecto web. Revisa tu correo para la confirmación de Cal.com.",
+  robots: { index: false, follow: false },
+  alternates: { canonical: `${siteConfig.url}/gracias` },
+  openGraph: {
+    title: `¡Gracias! | ${siteConfig.name}`,
+    description: "Reserva recibida. Nos pondremos en contacto pronto.",
+    url: `${siteConfig.url}/gracias`,
+  },
+}
+
+export default function Gracias() {
+  return (
+    <section className="py-20 md:py-28 bg-transparent min-h-[70vh] flex items-center">
+      <Container>
+        <div className="max-w-2xl mx-auto text-center space-y-8">
+          <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-green-500/10 backdrop-blur-md border border-green-500/20 text-green-600 shadow-sm">
+            <CheckCircle2 className="size-10" />
+          </div>
+
+          <div className="space-y-3">
+            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
+              ¡Gracias por tu interés!
+            </h1>
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Hemos recibido tu solicitud. Si agendaste vía Cal.com, revisa tu correo para la confirmación. Te responderemos desde{" "}
+              <span className="font-semibold text-foreground">Concepción, Chile</span> en menos de 24h hábiles.
+            </p>
+          </div>
+
+          <div className="bg-card/40 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 text-left space-y-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:bg-card/30 dark:border-white/10">
+            <h2 className="font-bold text-foreground">Próximos pasos</h2>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              <li className="flex gap-3">
+                <Calendar className="size-4 text-primary mt-0.5 shrink-0" />
+                <span>Revisa tu bandeja (y spam) por el correo de Cal.com con el link de la reunión.</span>
+              </li>
+              <li className="flex gap-3">
+                <Mail className="size-4 text-primary mt-0.5 shrink-0" />
+                <span>
+                  ¿Prefieres escribir directo?{" "}
+                  <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline font-medium">
+                    {siteConfig.contactEmail}
+                  </a>
+                </span>
+              </li>
+              <li className="flex gap-3">
+                <CheckCircle2 className="size-4 text-primary mt-0.5 shrink-0" />
+                <span>Prepara 2-3 referencias de sitios que te gusten y objetivos de tu PyME.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link href="/">
+              <Button size="lg" className="gap-2 w-full sm:w-auto">
+                Volver al inicio
+                <ArrowRight className="size-4" />
+              </Button>
+            </Link>
+            <Link href="/servicios">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                Explorar servicios
+              </Button>
+            </Link>
+          </div>
+
+          <p className="text-xs text-muted-foreground">
+            Conversión registrada. Sede: Concepción, Biobío, Chile.
+          </p>
+        </div>
+      </Container>
+      {/* lightweight conversion ping for plausible */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `try{window.plausible&&window.plausible('conversion-gracias-view')}catch(e){}`,
+        }}
+      />
+    </section>
+  )
+}

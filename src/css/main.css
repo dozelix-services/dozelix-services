@@ -70,11 +70,58 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-weight: 400;
     -webkit-tap-highlight-color: transparent;
+    /* Mesh gradient sutil — optimizado móvil (sin fixed) */
+    background-image:
+      radial-gradient(600px 400px at 15% -10%, hsl(var(--primary) / 0.12), transparent 60%),
+      radial-gradient(600px 400px at 85% 0%, hsl(var(--primary) / 0.08), transparent 60%);
+  }
+
+  :root.dark body {
+    background-image:
+      radial-gradient(600px 400px at 15% -5%, hsl(var(--primary) / 0.10), transparent 60%),
+      radial-gradient(600px 400px at 85% 10%, hsl(var(--primary) / 0.06), transparent 60%);
+  }
+
+  @media (max-width: 640px) {
+    body,
+    :root.dark body {
+      background-image: radial-gradient(500px 300px at 50% 0%, hsl(var(--primary) / 0.08), transparent 60%);
+    }
+    /* perf: desactiva backdrop-filter en móvil — evita 13 capas blur en N4100/Mali-G57 — ver CHANGELOG 1.2.0 */
+    .glass,
+    .glass-strong,
+    .glass-subtle,
+    [class*="backdrop-blur"] {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .glass { background: hsl(var(--card) / 0.95) !important; }
+    .glass-strong { background: hsl(var(--card) / 0.98) !important; }
+    .glass-subtle { background: hsl(var(--card) / 0.9) !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse-glow,
+    .animate-glass-float {
+      animation: none;
+    }
   }
 
   ::selection {
     background-color: hsl(var(--primary) / 0.3);
     color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/40 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+  }
+  .glass-strong {
+    @apply bg-card/60 backdrop-blur-2xl border border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:bg-card/40 dark:border-white/10;
+  }
+  .glass-subtle {
+    @apply bg-card/30 backdrop-blur-md border border-white/15 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:bg-card/20 dark:border-white/10;
   }
 }
 

@@ -4,7 +4,7 @@ import { skills } from "@/data/portfolio/skills"
 
 export function SkillsGrid() {
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className="py-20 md:py-28 bg-transparent">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle>Habilidades</SectionTitle>
 

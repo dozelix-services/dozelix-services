@@ -9,7 +9,7 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value:
-      "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com https://vercel.live; style-src 'self' 'unsafe-inline' https://app.cal.com; font-src 'self' data:; img-src 'self' data: https://app.cal.com; connect-src 'self' https://app.cal.com https://vercel.live; frame-src 'self' https://app.cal.com https://vercel.live; form-action 'none'; frame-ancestors 'none'; base-uri 'self'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com https://vercel.live https://plausible.io https://static.cloudflareinsights.com; script-src-elem 'self' 'unsafe-inline' https://app.cal.com https://vercel.live https://plausible.io https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://app.cal.com; font-src 'self' data:; img-src 'self' data: https://app.cal.com https://plausible.io; connect-src 'self' https://app.cal.com https://vercel.live https://plausible.io https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self' https://app.cal.com https://vercel.live; form-action 'none'; frame-ancestors 'none'; base-uri 'self'",
   },
 ]
 
@@ -24,5 +24,5 @@ export function middleware(_request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.svg).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon|apple-touch|android-chrome).*)"],
 }

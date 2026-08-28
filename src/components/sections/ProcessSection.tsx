@@ -37,7 +37,7 @@ const steps: ProcessStep[] = [
 
 export function ProcessSection() {
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className="py-20 md:py-28 bg-transparent">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle>Procesos</SectionTitle>
 
@@ -45,7 +45,7 @@ export function ProcessSection() {
           {steps.map((step) => (
             <Card key={step.title} className="p-6 flex flex-col space-y-3">
               <div className="flex items-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 shrink-0 shadow-sm">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 backdrop-blur-md border border-primary/15 shrink-0 shadow-sm">
                   {step.icon}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">

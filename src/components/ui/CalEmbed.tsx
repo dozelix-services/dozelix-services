@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, type ReactNode } from "react"
-import { getCalApi } from "@calcom/embed-react"
+import { useCallback, useRef, useState, type ReactNode } from "react"
 
 interface CalPopupProps {
   calLink?: string
@@ -14,8 +13,15 @@ export function CalPopup({
   namespace = "reunion",
   children,
 }: CalPopupProps) {
-  useEffect(() => {
-    (async function () {
+  const [loading, setLoading] = useState(false)
+  const loadedRef = useRef(false)
+
+  const ensureCal = useCallback(async () => {
+    if (loadedRef.current) return
+    loadedRef.current = true
+    setLoading(true)
+    try {
+      const { getCalApi } = await import("@calcom/embed-react")
       const cal = await getCalApi({ namespace })
       cal("ui", {
         cssVarsPerTheme: {
@@ -25,7 +31,24 @@ export function CalPopup({
         hideEventTypeDetails: false,
         layout: "month_view",
       })
-    })()
+      ;(cal as unknown as (a: string, b: unknown) => void)("on", {
+        action: "bookingSuccessful",
+        callback: () => {
+          try {
+            window.dispatchEvent(new CustomEvent("dozelix:bookingSuccessful"))
+            setTimeout(() => {
+              if (window.location.pathname !== "/gracias") {
+                window.location.href = "/gracias"
+              }
+            }, 300)
+          } catch {}
+          const w = window as unknown as { plausible?: (event: string, opts?: unknown) => void }
+          w.plausible?.("conversion-cal-booking")
+        },
+      })
+    } finally {
+      setLoading(false)
+    }
   }, [namespace])
 
   return (
@@ -37,6 +60,11 @@ export function CalPopup({
         useSlotsViewOnSmallScreen: "true",
       })}
       className="w-full sm:w-auto"
+      aria-busy={loading}
+      aria-live="polite"
+      onPointerEnter={ensureCal}
+      onFocusCapture={ensureCal}
+      onClickCapture={ensureCal}
     >
       {children}
     </span>

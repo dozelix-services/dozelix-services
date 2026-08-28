@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+const config = {
   darkMode: ['class'],
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -62,12 +62,19 @@ export default {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0' },
         },
+        'glass-float': {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
       },
       animation: {
         'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
         blink: 'blink 1s step-end infinite',
+        'glass-float': 'glass-float 6s ease-in-out infinite',
       },
     },
   },
   plugins: [],
 }
+
+export default config

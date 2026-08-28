@@ -17,6 +17,20 @@ export const metadata: Metadata = {
     description:
       "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce y desarrollo a medida en Chile.",
     url: `${siteConfig.url}/servicios`,
+    images: [
+      {
+        url: `${siteConfig.url}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        alt: "Servicios — dozelix Services en Concepción, Chile",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Servicios de Desarrollo Web y E-Commerce | ${siteConfig.name}`,
+    description: "Páginas web, e-commerce y sistemas a medida sin suscripciones abusivas en Chile.",
+    images: [`${siteConfig.url}/opengraph-image`],
   },
   alternates: {
     canonical: `${siteConfig.url}/servicios`,
@@ -27,7 +41,7 @@ const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck]
 
 export default function Servicios() {
   return (
-    <section className="py-20 md:py-28 bg-background">
+    <section className="py-20 md:py-28 bg-transparent">
       <Container>
         <div className="max-w-3xl mb-16">
           <SectionTitle>Nuestros Servicios</SectionTitle>
@@ -54,7 +68,7 @@ export default function Servicios() {
           })}
         </div>
 
-        <div className="bg-card border border-border/80 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-md">
+        <div className="bg-card/40 backdrop-blur-xl border border-white/15 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas un proyecto a la medida?</h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
             Cuéntanos qué tienes en mente y te entregamos una propuesta clara y sin compromisos.

@@ -23,7 +23,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="py-20 md:py-28 bg-card/40 border-t border-border/60">
+    <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-t border-white/10 dark:bg-card/10">
       <Container>
         <div className="max-w-2xl mb-12">
           <SectionTitle>Preguntas Frecuentes</SectionTitle>
@@ -39,10 +39,10 @@ export function FAQ() {
           {faqs.map((faq, i) => (
             <article
               key={i}
-              className="bg-card border border-border/80 p-8 rounded-3xl shadow-sm hover:border-primary/50 transition-all duration-300 flex flex-col justify-between group"
+              className="bg-card/30 backdrop-blur-xl border border-white/15 p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-primary/20 hover:bg-card/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group dark:bg-card/20 dark:border-white/10"
             >
               <div>
-                <div className="size-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5 font-bold group-hover:scale-110 transition-transform">
+                <div className="size-10 rounded-2xl bg-primary/10 backdrop-blur-md border border-primary/15 text-primary flex items-center justify-center mb-5 font-bold group-hover:scale-110 transition-transform">
                   <HelpCircle className="size-5" />
                 </div>
                 <h3 className="text-lg font-bold text-foreground mb-3">{faq.question}</h3>
