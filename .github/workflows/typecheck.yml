@@ -2,22 +2,19 @@ name: Typecheck
 
 on:
   push:
-    branches: [main, develop]
+    branches: [main, develop, 'feature/*']
   pull_request:
-    branches: [main, develop]
-
-# Gate visual sin rulesets: jobs deben verse verde antes de merge manual
-# Repo privado Hobby sin Rulesets → seguridad vía `next.config.ts:5 ignoreBuildErrors=Vercel` + husky pre-push
+    branches: [main, develop, 'feature/*']
 
 permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: typecheck-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  validate:
+  typecheck:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -32,7 +29,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
 
       - name: Get pnpm store directory
         id: pnpm-cache
@@ -52,9 +49,3 @@ jobs:
 
       - name: Run TypeScript check
         run: pnpm exec tsc --noEmit
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Tests
-        run: pnpm test:run

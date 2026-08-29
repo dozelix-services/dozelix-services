@@ -1,16 +1,7 @@
 import { Badge } from "@/components/ui/Badge"
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
-
-type ProyectoStatus = "ACTIVE" | "ARCHIVED" | "WIP" | "PAUSED"
-
-interface ProjectCardProps {
-  title: string
-  status: ProyectoStatus
-  description: string
-  tags: string[]
-  link: string
-}
+import type { Proyecto, ProyectoStatus } from "@/types/portfolio"
 
 const statusColors: Record<ProyectoStatus, string> = {
   ACTIVE: "bg-green-500/10 backdrop-blur-md text-green-600 border-green-500/20",
@@ -19,43 +10,62 @@ const statusColors: Record<ProyectoStatus, string> = {
   PAUSED: "bg-red-500/10 backdrop-blur-md text-red-500 border-red-500/20",
 }
 
-export function ProjectCard({
-  title,
-  status,
-  description,
-  tags,
-  link,
-}: ProjectCardProps) {
+interface ProjectCardProps {
+  proyecto: Proyecto
+}
+
+export function ProjectCard({ proyecto }: ProjectCardProps) {
   return (
-    <div className="bg-card/30 backdrop-blur-xl border border-white/15 p-6 rounded-3xl hover:border-primary/20 hover:bg-card/40 transition-all duration-300 flex flex-col space-y-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 dark:bg-card/20 dark:border-white/10">
+    <div className="bg-card/30 backdrop-blur-xl border border-white/15 p-6 sm:p-8 rounded-3xl hover:border-primary/20 hover:bg-card/40 transition-all duration-300 flex flex-col space-y-5 shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1 dark:bg-card/20 dark:border-white/10">
       <div className="flex items-center justify-between">
         <h3 className="font-mono text-sm uppercase tracking-[0.15em] text-foreground">
-          {title}
+          {proyecto.title}
         </h3>
-        <Badge className={statusColors[status]}>{status}</Badge>
+        <Badge className={statusColors[proyecto.status]}>{proyecto.status}</Badge>
       </div>
 
-      <p className="text-sm text-muted-foreground leading-relaxed">
-        {description}
-      </p>
+      <p className="text-sm text-muted-foreground leading-relaxed">{proyecto.description}</p>
+
+      <div className="space-y-2">
+        <h4 className="text-xs font-mono uppercase tracking-wider text-primary/80">Problema</h4>
+        <p className="text-sm text-muted-foreground/80 leading-relaxed">{proyecto.problem}</p>
+      </div>
+
+      <div className="space-y-2">
+        <h4 className="text-xs font-mono uppercase tracking-wider text-primary/80">Resultado</h4>
+        <p className="text-sm text-muted-foreground/80 leading-relaxed">{proyecto.result}</p>
+      </div>
 
       <div className="flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <Badge key={tag} className="text-xs font-mono">
-            {tag}
+        {proyecto.stack.map((tech) => (
+          <Badge key={tech} className="text-xs font-mono">
+            {tech}
           </Badge>
         ))}
       </div>
 
-      <Link
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 text-sm font-medium text-primary hover:underline"
-      >
-        Ver repositorio
-        <ExternalLink className="size-3.5" />
-      </Link>
+      <div className="flex items-center gap-4 pt-2">
+        <Link
+          href={proyecto.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+        >
+          Repositorio
+          <ExternalLink className="size-3.5" />
+        </Link>
+        {proyecto.demoUrl && (
+          <Link
+            href={proyecto.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            Demo
+            <ExternalLink className="size-3.5" />
+          </Link>
+        )}
+      </div>
     </div>
   )
 }

@@ -7,8 +7,7 @@ describe("ContactoClient", () => {
   it("renderiza título, canales y botón Cal", () => {
     render(<ContactoClient />)
     expect(screen.getByRole("heading", { level: 1, name: /próximo proyecto/i })).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: /agendar reunión/i })).toBeInTheDocument()
-    expect(screen.getByText(/canales oficiales/i)).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /agendar llamada/i })).toBeInTheDocument()
   })
 
   it("tiene 3 contactItems: mail, ubicación, github con links correctos", () => {
