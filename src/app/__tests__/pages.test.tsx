@@ -48,7 +48,7 @@ describe("Portafolio page", () => {
     expect(screen.getByRole("heading", { level: 1, name: /proyectos/i })).toBeInTheDocument()
     expect(screen.getByText("Proyectos Destacados")).toBeInTheDocument()
     // al menos un proyecto conocido
-    expect(screen.getByText("dozelix-services")).toBeInTheDocument()
+    expect(screen.getByText("dozelix Services")).toBeInTheDocument()
   })
 
   it("metadata canonical /portafolio", () => {

@@ -40,6 +40,7 @@ export const metadata: Metadata = {
 }
 
 export default function Portafolio() {
+  const destacados = proyectos.filter((p) => p.featured)
 
   return (
     <main>
@@ -48,14 +49,14 @@ export default function Portafolio() {
           <div className="max-w-3xl space-y-8">
             <SectionTitle>Portafolio</SectionTitle>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-              Proyectos y{" "}
+              Proyectos que{" "}
               <span className="text-primary underline decoration-primary/40 decoration-wavy">
-                desarrollo
+                resuelven problemas
               </span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Proyectos personales y open source que reflejan mi enfoque en
-              soluciones practicas, modernas y sin complicaciones.
+              Cada proyecto nace de una necesidad real. No se trata de agregar por agregar, sino
+              de construir soluciones que funcionan.
             </p>
           </div>
         </Container>
@@ -65,9 +66,9 @@ export default function Portafolio() {
         <Container>
           <SectionTitle>Proyectos Destacados</SectionTitle>
 
-          <div className="grid gap-6 mt-8 md:grid-cols-2 lg:grid-cols-3">
-            {proyectos.map((proyecto) => (
-              <ProjectCard key={proyecto.title} {...proyecto} />
+          <div className="grid gap-6 mt-8 md:grid-cols-2">
+            {destacados.map((proyecto) => (
+              <ProjectCard key={proyecto.slug} proyecto={proyecto} />
             ))}
           </div>
         </Container>
@@ -81,8 +82,8 @@ export default function Portafolio() {
           <div className="max-w-3xl mx-auto text-center space-y-8">
             <SectionTitle>Trabajemos Juntos</SectionTitle>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              ¿Tienes un proyecto en mente? Hablemos y descubramos cómo puedo
-              ayudarte a hacerlo realidad.
+              ¿Tienes un problema similar? Hablemos y descubramos cómo puedo ayudarte a
+              resolverlo.
             </p>
             <Link href="/contacto">
               <Button size="lg" className="gap-2 mx-auto">
