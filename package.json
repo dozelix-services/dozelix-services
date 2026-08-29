@@ -1,6 +1,7 @@
 {
   "name": "dozelix",
   "version": "1.0.0",
+  "packageManager": "pnpm@9.15.9",
   "description": "dozelix — Desarrollo web pragmático para PyMEs",
   "type": "module",
   "scripts": {
