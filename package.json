@@ -18,14 +18,14 @@
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
-    "@vercel/og": "^0.11.1",
+    "@vercel/og": "^1.0.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.23.0",
-    "next": "^16.2.11",
+    "next": "^16.3.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "sharp": "^0.35.3",
+    "sharp": "^0.35.4",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
@@ -42,7 +42,7 @@
     "autoprefixer": "^10.4.18",
     "axe-core": "^4.12.1",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.2.11",
+    "eslint-config-next": "^16.3.3",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
@@ -57,8 +57,23 @@
     "tailwindcss": "^3.4.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0",
-    "vercel": "^58.9.2",
+    "vercel": "^59.10.0",
     "vitest": "^4.1.11",
     "vitest-axe": "^0.1.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "tar@7.x": "7.5.22",
+      "undici@5.x": "6.28.0",
+      "path-to-regexp@6.x": "6.3.0",
+      "path-to-regexp@8.x": "8.4.0",
+      "minimatch@10.x": "10.2.3",
+      "js-yaml@4.x": "4.3.1",
+      "brace-expansion@1.x": "1.1.18",
+      "brace-expansion@5.x": "5.0.9",
+      "smol-toml": "1.6.1",
+      "ajv@8.x": "8.18.0",
+      "@tootallnate/once": "2.0.1"
+    }
   }
 }
