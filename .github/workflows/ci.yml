@@ -21,6 +21,9 @@ jobs:
       matrix:
         task: [build, lint, test, typecheck]
     steps:
+      - name: Checkout repo
+        uses: actions/checkout@v5
+
       - uses: ./.github/actions/setup
 
       - name: Run build
