@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, develop]
 
+# Gate visual sin rulesets: jobs deben verse verde antes de merge manual
+# Repo privado Hobby sin Rulesets → seguridad vía `next.config.ts:5 ignoreBuildErrors=Vercel` + husky pre-push
+
 jobs:
   validate:
     runs-on: ubuntu-latest

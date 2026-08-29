@@ -2,8 +2,9 @@ import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
   typescript: {
-    // perf: flujo 1.md — delega tsc a GitHub Actions, Vercel no bloquea (branch protection valida)
-    ignoreBuildErrors: true,
+    // perf: flujo 1.md — sin rulesets en privado: solo Vercel salta tsc, local sigue validando
+    // Vercel setea VERCEL=1, local pnpm build mantiene typecheck (seguridad sin branch protection)
+    ignoreBuildErrors: !!process.env.VERCEL,
   },
   images: {
     formats: ["image/avif", "image/webp"],
