@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, 'feature/*']
+  pull_request:
+    branches: [main, develop, 'feature/*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [build, lint, test, typecheck]
+    steps:
+      - uses: ./.github/actions/setup
+
+      - name: Run build
+        if: ${{ matrix.task == 'build' }}
+        run: pnpm build
+
+      - name: Run ESLint
+        if: ${{ matrix.task == 'lint' }}
+        run: pnpm lint
+
+      - name: Run tests
+        if: ${{ matrix.task == 'test' }}
+        run: pnpm test:run
+
+      - name: Run coverage
+        if: ${{ matrix.task == 'test' }}
+        run: pnpm test:coverage
+
+      - name: Upload coverage artifact
+        if: ${{ matrix.task == 'test' && always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 7
+
+      - name: Run TypeScript check
+        if: ${{ matrix.task == 'typecheck' }}
+        run: pnpm exec tsc --noEmit
