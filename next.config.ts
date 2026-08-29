@@ -1,11 +1,15 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  typescript: {
+    // perf: flujo 1.md — delega tsc a GitHub Actions, Vercel no bloquea (branch protection valida)
+    ignoreBuildErrors: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
   experimental: {
-    optimizePackageImports: ["lucide-react"],
+    optimizePackageImports: ["lucide-react", "clsx", "tailwind-merge"],
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
