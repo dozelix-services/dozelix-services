@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/Badge"
 import { SectionTitle } from "@/components/sections/SectionTitle"
+import { SkillBadge } from "@/components/ui/SkillBadge"
 import { skills } from "@/data/portfolio/skills"
 
 export function SkillsGrid() {
@@ -9,41 +9,35 @@ export function SkillsGrid() {
         <SectionTitle>Habilidades</SectionTitle>
 
         <div className="grid gap-8 md:grid-cols-3 mt-8">
-          <div className="space-y-3">
+          <div className="space-y-4">
             <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary font-bold">
               Lenguajes
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.languages.map((lang) => (
-                <Badge key={lang} className="text-xs font-mono">
-                  {lang}
-                </Badge>
+            <div className="flex flex-col gap-3">
+              {skills.languages.map((skill) => (
+                <SkillBadge key={skill.name} skill={skill} />
               ))}
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary font-bold">
               Herramientas
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.tools.map((tool) => (
-                <Badge key={tool} className="text-xs font-mono">
-                  {tool}
-                </Badge>
+            <div className="flex flex-col gap-3">
+              {skills.tools.map((skill) => (
+                <SkillBadge key={skill.name} skill={skill} />
               ))}
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary font-bold">
               Bases de Datos
             </h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.databases.map((db) => (
-                <Badge key={db} className="text-xs font-mono">
-                  {db}
-                </Badge>
+            <div className="flex flex-col gap-3">
+              {skills.databases.map((skill) => (
+                <SkillBadge key={skill.name} skill={skill} />
               ))}
             </div>
           </div>

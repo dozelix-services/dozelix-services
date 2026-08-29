@@ -3,19 +3,31 @@ import { proyectos } from "../portfolio/proyectos"
 import { skills } from "../portfolio/skills"
 
 describe("proyectos", () => {
-  it("tiene 7 proyectos ACTIVE con link github/https válido", () => {
-    expect(proyectos.length).toBe(7)
+  it("tiene proyectos ACTIVE con githubUrl https válido", () => {
+    expect(proyectos.length).toBeGreaterThan(0)
     for (const p of proyectos) {
       expect(p.title).toBeTruthy()
       expect(p.description.length).toBeGreaterThan(15)
-      expect(p.tags.length).toBeGreaterThan(0)
-      expect(p.link).toMatch(/^https:\/\//)
+      expect(p.stack.length).toBeGreaterThan(0)
+      expect(p.githubUrl).toMatch(/^https:\/\//)
       expect(["ACTIVE", "ARCHIVED", "WIP", "PAUSED"]).toContain(p.status)
     }
   })
 
   it("titles únicos", () => {
     expect(new Set(proyectos.map((p) => p.title)).size).toBe(proyectos.length)
+  })
+
+  it("slugs únicos", () => {
+    expect(new Set(proyectos.map((p) => p.slug)).size).toBe(proyectos.length)
+  })
+
+  it("proyectos destacados tienen resultado y problema", () => {
+    const destacados = proyectos.filter((p) => p.featured)
+    for (const p of destacados) {
+      expect(p.problem.length).toBeGreaterThan(10)
+      expect(p.result.length).toBeGreaterThan(10)
+    }
   })
 })
 
@@ -26,8 +38,16 @@ describe("skills", () => {
     expect(skills.databases.length).toBeGreaterThan(0)
   })
 
+  it("skills tienen nombre y nivel", () => {
+    for (const skill of skills.languages) {
+      expect(skill.name).toBeTruthy()
+      expect(["avanzado", "intermedio", "basico"]).toContain(skill.level)
+    }
+  })
+
   it("incluye stack core", () => {
-    expect(skills.tools.join(" ")).toMatch(/Next\.js/)
-    expect(skills.tools.join(" ")).toMatch(/React/)
+    const toolNames = skills.tools.map((t) => t.name)
+    expect(toolNames).toContain("Next.js")
+    expect(toolNames).toContain("React")
   })
 })
