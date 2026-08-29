@@ -14,3 +14,5 @@ dist/
 next-env.d.ts
 .env*
 coverage/
+*.tsbuildinfo
+.husky/_/

@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+echo "→ typecheck + tests pre-push (sin rulesets)..."
+pnpm exec tsc --noEmit || exit 1
+pnpm test:run || exit 1
