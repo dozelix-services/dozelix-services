@@ -1,0 +1,45 @@
+# dozelix Services
+
+> Desarrollo web y software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
+
+Última actualización: 2026-08-31
+
+## Sitio
+- Nombre: dozelix Services
+- URL: https://www.dozelix.cl
+- Descripción: Desarrollo web y de software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
+- Contacto: contacto@dozelix.cl
+- Ubicación: Concepción, Chile
+- Rol: Desarrollador de Páginas Web y Sistemas
+- GitHub: https://github.com/dozelix
+
+## Servicios
+- Landing Pages & Sitios Corporativos: Sitios web modernos, ultrarrápidos y optimizados para convertir visitantes en clientes para tu negocio en Chile. Ideal para: Clínicas, constructoras, servicios profesionales, transportes y PyMEs en crecimiento.
+- E-commerce & Catálogos Online: Tiendas virtuales autoadministrables con pasarelas de pago integradas (WebPay, Mercado Pago) y diseño móvil impecable. Ideal para: Retail local, comida, indumentaria, distribución y venta de productos.
+- Sistemas de Gestión a Medida: Software web y de escritorio para automatizar procesos internos, inventarios, reservas y facturación. Ideal para: Empresas con flujos de trabajo específicos que necesitan soluciones sin suscripciones mensuales abusivas.
+- Optimización SEO & Velocidad: Mejora radical en el rendimiento de tu sitio web actual y posicionamiento en Google local (Chile). Ideal para: Negocios que ya tienen web pero no reciben suficientes cotizaciones o llamadas.
+- Sistema de Agendamiento Online: Plataforma de reservas para consultas, servicios o reuniones con integración de calendario y recordatorios automáticos. Ideal para: Consultores, abogados, centros de salud, academias y profesionales con agenda.
+
+## Páginas
+- Inicio: https://www.dozelix.cl/
+- Servicios: https://www.dozelix.cl/servicios
+- Portafolio: https://www.dozelix.cl/portafolio
+- Sobre mí: https://www.dozelix.cl/sobre-mi
+- Contacto: https://www.dozelix.cl/contacto
+- Privacidad: https://www.dozelix.cl/privacidad
+- Términos: https://www.dozelix.cl/terminos
+- Gracias: https://www.dozelix.cl/gracias
+
+## Stack
+- Framework: Next.js 16 App Router
+- UI: React 19, TypeScript 5, Tailwind CSS 3.4, shadcn/ui (base-nova), lucide-react
+- Fuente: JetBrains Mono (sans principal)
+- Agendamiento: Cal.com (@calcom/embed-react)
+- Analytics: Plausible (cookieless, con consentimiento)
+
+## Keywords
+- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, programador freelance, next.js, react, tailwind css, desarrollo pragmático, dozelix services, diseño web profesional
+
+## Sitemap
+- https://www.dozelix.cl/sitemap.xml
+- https://www.dozelix.cl/robots.txt
