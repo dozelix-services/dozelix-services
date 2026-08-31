@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     description: "Condiciones de uso y contratación de servicios web para PyMEs en Chile.",
     url: `${siteConfig.url}/terminos`,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Términos y Condiciones | ${siteConfig.name}`,
+    description: "Condiciones de uso y contratación de servicios web para PyMEs en Chile.",
+  },
 }
 
 export default function Terminos() {

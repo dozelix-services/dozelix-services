@@ -16,6 +16,11 @@ export const metadata: Metadata = {
     description: "Reserva recibida. Nos pondremos en contacto pronto.",
     url: `${siteConfig.url}/gracias`,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `¡Gracias! | ${siteConfig.name}`,
+    description: "Reserva recibida. Nos pondremos en contacto pronto.",
+  },
 }
 
 export default function Gracias() {
