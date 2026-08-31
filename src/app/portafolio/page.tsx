@@ -50,9 +50,7 @@ export default function Portafolio() {
             <SectionTitle>Portafolio</SectionTitle>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
               Proyectos que{" "}
-              <span className="text-primary underline decoration-primary/40 decoration-wavy">
-                resuelven problemas
-              </span>
+              <span className="text-primary">resuelven problemas</span>
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               Cada proyecto nace de una necesidad real. No se trata de agregar por agregar, sino
@@ -62,7 +60,7 @@ export default function Portafolio() {
         </Container>
       </section>
 
-      <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-y border-white/10 dark:bg-card/10">
+      <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-y border-border dark:bg-card/10 dark:border-white/10">
         <Container>
           <SectionTitle>Proyectos Destacados</SectionTitle>
 

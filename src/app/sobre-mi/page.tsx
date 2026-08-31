@@ -48,10 +48,10 @@ export default function SobreMi() {
         </div>
 
         <div className="grid gap-12 md:grid-cols-2 items-start">
-          <div className="bg-card/40 backdrop-blur-xl border border-white/15 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6 dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6 dark:bg-card/30 dark:border-white/10">
             <h2 className="text-2xl font-bold text-foreground">Filosofía de trabajo</h2>
             <p className="text-base text-muted-foreground leading-relaxed">{siteConfig.bio}</p>
-            <div className="space-y-3 pt-4 border-t border-white/10">
+            <div className="space-y-3 pt-4 border-t border-border dark:border-white/10">
               <div className="flex items-center gap-3 text-sm text-foreground font-medium">
                 <CheckCircle2 className="size-5 text-primary shrink-0" />
                 <span>Código limpio, mantenible y de alto rendimiento</span>
@@ -67,10 +67,10 @@ export default function SobreMi() {
             </div>
           </div>
 
-          <div className="bg-card/40 backdrop-blur-xl border border-white/15 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6 dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6 dark:bg-card/30 dark:border-white/10">
             <h2 className="text-2xl font-bold text-foreground">Información general</h2>
             <div className="space-y-6">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-white/10">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-border dark:border-white/10">
                 <div className="size-10 rounded-xl bg-primary/10 backdrop-blur-md border border-primary/15 text-primary flex items-center justify-center shrink-0">
                   <MapPin className="size-5" />
                 </div>
@@ -80,7 +80,7 @@ export default function SobreMi() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-white/10">
+              <div className="flex items-center gap-4 p-4 rounded-2xl bg-card/30 backdrop-blur-md border border-border dark:border-white/10">
                 <div className="size-10 rounded-xl bg-primary/10 backdrop-blur-md border border-primary/15 text-primary flex items-center justify-center shrink-0">
                   <Briefcase className="size-5" />
                 </div>

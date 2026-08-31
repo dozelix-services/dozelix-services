@@ -88,7 +88,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Hero />
 
-      <section className="border-t border-white/10 bg-card/20 backdrop-blur-md py-20 md:py-28 dark:bg-card/10">
+      <section className="border-t border-border bg-card/20 backdrop-blur-md py-20 md:py-28 dark:bg-card/10 dark:border-white/10">
         <Container>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div className="max-w-2xl">
@@ -102,14 +102,14 @@ export default function Home() {
             </div>
             <Link
               href="/servicios"
-              className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-xl bg-card/40 backdrop-blur-md border border-white/20 px-5 py-3 text-sm font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0 dark:bg-card/20 dark:border-white/10"
+              className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-xl bg-card/40 backdrop-blur-md border border-border px-5 py-3 text-sm font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0 dark:bg-card/20 dark:border-white/10"
             >
               Ver todos los servicios{" "}
               <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {services.map((s, idx) => {
               const Icon = icons[idx % icons.length]
               return (
