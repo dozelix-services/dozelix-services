@@ -25,9 +25,9 @@ export function Hero() {
             Desarrollo web & sistemas para PyMEs en Chile
           </Badge>
 
-          <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-            Haz que tu negocio destaque y <span className="text-primary underline decoration-primary/40 decoration-wavy">venda más online</span>.
-          </h1>
+            <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
+              Haz que tu negocio destaque y <span className="text-primary">venda más online</span>.
+            </h1>
 
           <p className="max-w-2xl min-h-[4.2rem] sm:min-h-[3.6rem] text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
             <TypeWriter text="Creamos páginas web profesionales, tiendas online y software a medida rápidos, modernos y adaptados a la realidad de tu PyME. Sin suscripciones abusivas ni dolores de cabeza." />
@@ -49,7 +49,7 @@ export function Hero() {
           </div>
           <p className="text-xs text-muted-foreground -mt-2">Respuesta en &lt;24h hábiles · Sin compromiso</p>
 
-          <div className="pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-muted-foreground">
+          <div className="pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-muted-foreground">
             <div className="flex items-start gap-2">
               <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
               <span><strong className="text-foreground">5-10 días hábiles</strong> — Resultados rápidos sin meses de espera</span>
@@ -68,6 +68,7 @@ export function Hero() {
           <HeroDecor />
         </div>
       </Container>
+      <div id="hero-sentinel" aria-hidden="true" className="h-px" />
     </section>
   )
 }

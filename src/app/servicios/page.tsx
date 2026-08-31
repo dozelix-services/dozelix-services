@@ -53,7 +53,7 @@ export default function Servicios() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-16">
           {services.map((s, idx) => {
             const Icon = icons[idx % icons.length]
             return (
@@ -68,7 +68,7 @@ export default function Servicios() {
           })}
         </div>
 
-        <div className="bg-card/40 backdrop-blur-xl border border-white/15 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10">
+        <div className="bg-card/40 backdrop-blur-xl border border-border p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas un proyecto a la medida?</h2>
           <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
             Cuéntanos qué tienes en mente y te entregamos una propuesta clara y sin compromisos.

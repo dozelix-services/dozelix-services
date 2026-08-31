@@ -115,13 +115,13 @@
 
 @layer utilities {
   .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+    @apply bg-card/40 backdrop-blur-xl border border-border shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)];
   }
   .glass-strong {
-    @apply bg-card/60 backdrop-blur-2xl border border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:bg-card/40 dark:border-white/10;
+    @apply bg-card/60 backdrop-blur-2xl border border-border shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:bg-card/40 dark:border-white/10;
   }
   .glass-subtle {
-    @apply bg-card/30 backdrop-blur-md border border-white/15 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:bg-card/20 dark:border-white/10;
+    @apply bg-card/30 backdrop-blur-md border border-border shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:bg-card/20 dark:border-white/10;
   }
 }
 

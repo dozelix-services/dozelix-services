@@ -10,7 +10,7 @@ export function CTA() {
   return (
     <section className="py-20 bg-transparent">
       <Container>
-        <div className="relative overflow-hidden bg-card/40 backdrop-blur-2xl border border-white/20 rounded-3xl p-8 sm:p-12 md:p-16 text-center shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
+        <div className="relative overflow-hidden bg-card/40 backdrop-blur-2xl border border-border rounded-3xl p-8 sm:p-12 md:p-16 text-center shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
           <div className="absolute -top-24 -right-24 w-56 h-56 bg-primary/15 rounded-full blur-3xl pointer-events-none motion-safe:animate-pulse-glow max-sm:hidden" />
           <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-primary/10 rounded-full blur-3xl pointer-events-none max-sm:hidden" />
 
