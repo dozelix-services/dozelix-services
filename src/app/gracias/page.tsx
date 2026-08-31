@@ -42,7 +42,7 @@ export default function Gracias() {
             </p>
           </div>
 
-          <div className="bg-card/40 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 text-left space-y-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-8 text-left space-y-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:bg-card/30 dark:border-white/10">
             <h2 className="font-bold text-foreground">Próximos pasos</h2>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">

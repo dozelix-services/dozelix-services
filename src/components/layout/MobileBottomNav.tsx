@@ -22,7 +22,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navegación móvil inferior"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-t border-border px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:bg-background/30 dark:border-white/10"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-t border-border/40 px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:bg-background/30 dark:border-white/10"
     >
       {navItems.map((item) => {
         const Icon = item.icon

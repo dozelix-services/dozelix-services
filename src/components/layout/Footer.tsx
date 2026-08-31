@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container"
 
 export function Footer() {
   return (
-    <footer className="bg-card/30 backdrop-blur-xl border-t border-border mt-16 dark:bg-card/20 dark:border-white/10">
+    <footer className="bg-card/30 backdrop-blur-xl border-t border-border/40 mt-16 dark:bg-card/20 dark:border-white/10">
       <Container className="py-8 md:py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-2">
@@ -26,7 +26,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted-foreground dark:border-white/10">
+        <div className="border-t border-border/20 mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted-foreground">
           <p>© {new Date().getFullYear()} dozelix Services. Todos los derechos reservados.</p>
           <p className="text-primary font-medium">Hecho para PyMEs que quieren destacar.</p>
         </div>
