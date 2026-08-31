@@ -8,7 +8,7 @@ Portafolio profesional — Next.js 16 App Router + React 19 + TypeScript 5 + Tai
 - **UI**: `lucide-react` iconos, `Button` nativo (`cva` + `cn`), sin `@base-ui/react` (removido 1.3.0)
 - **Estilo**: Tailwind 3.4 + PostCSS, `--radius: 1.25rem`, sombras activas
 - **Paleta**: Tonos tierra cálidos — primario `hsl(40 37% 63%)` (oro/beige), fondos neutros
-- **Fuente**: JetBrains Mono vía `next/font/google`
+- **Fuente**: JetBrains Mono vía `next/font/google` — `sans` principal (2026-08-31), variante light + toggle oscuro/claro activo
 - **Tests**: Vitest 4 + happy-dom 20 + Testing Library + coverage v8 (89 tests, 92% stmts, threshold 70%) — ver `vitest.config.ts:15`, `pnpm test:run` / `pnpm test:coverage`
 - **Analytics consent**: `src/lib/consent.ts:1` centraliza `localStorage dozelix:consent` + evento `dozelix:consent`
 - **Sin Playwright**: E2E solo en CI si se habilita
@@ -20,7 +20,6 @@ Portafolio profesional — Next.js 16 App Router + React 19 + TypeScript 5 + Tai
 | Cal.com | Agendamiento (`@calcom/embed-react` lazy en `CalEmbed.tsx:24` + `app.cal.com` preconnect) |
 | Plausible | Analytics cookieless (`Analytics.tsx:48` `afterInteractive`, gate consent) |
 | WhatsApp | Botón flotante + CTA (`wa.me/56946620933`) — deshabilitado en `components/_disabled` |
-| EmailJS | Formulario de contacto (futuro) |
 
 ## Comandos
 
@@ -42,7 +41,7 @@ pnpm deploy         # npm run build && vercel --prod (usa npm internamente)
 | `/` | Home (Hero, FAQ, CTA) |
 | `/servicios` | Servicios |
 | `/sobre-mi` | Sobre mí |
-| `/contacto` | Contacto (EmailJS + Cal.com + WhatsApp) |
+| `/contacto` | Contacto (Cal.com + WhatsApp) |
 | `/portafolio` | Portafolio |
 | `/privacidad` `/terminos` `/gracias` | Legales + conversión |
 
@@ -136,7 +135,8 @@ Formato: `tipo: mensaje descriptivo en imperativo`
 
 ## Vercel
 
-- Proyecto: `dozelix-services` (`prj_aBsWbA8YBfreU5bYStlKfGy9uWtr`)
+- Repo GitHub: `dozelix/dozelix-services` — nombre único, sin referencias a `diavel` a futuro
+- Proyecto: `dozelix-services` (`prj_PwazpBC4RBH527MpbRG43KZq1ung`)
 - Team: `dozelix` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
 - Producción: https://web-services-orcin.vercel.app → https://www.dozelix.cl
 - Dominio final: `dozelix.cl` (canon `www.dozelix.cl`)

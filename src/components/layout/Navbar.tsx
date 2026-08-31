@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Container } from "@/components/ui/Container"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 const links = [
   { href: "/portafolio", label: "Portafolio" },
@@ -31,22 +32,25 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1" aria-label="Navegación principal">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={isActive(link.href) ? "page" : undefined}
-              className={`px-3.5 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
-                isActive(link.href)
-                  ? "bg-card/60 backdrop-blur-md border border-white/20 text-foreground shadow-sm dark:bg-card/40"
-                  : "text-muted-foreground hover:text-foreground hover:bg-card/30 hover:backdrop-blur-md"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="flex items-center gap-3">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`px-3.5 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
+                  isActive(link.href)
+                    ? "bg-card/60 backdrop-blur-md border border-white/20 text-foreground shadow-sm dark:bg-card/40"
+                    : "text-muted-foreground hover:text-foreground hover:bg-card/30 hover:backdrop-blur-md"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
       </Container>
     </header>
   )

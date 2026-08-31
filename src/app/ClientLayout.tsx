@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useEffect } from "react"
+import { Suspense } from "react"
 import { Navbar } from "@/components/layout/Navbar"
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav"
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA"
@@ -24,19 +24,6 @@ function NavbarSkeleton() {
 }
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
-
-    const handleChange = (e: MediaQueryListEvent) => {
-      const root = document.documentElement
-      root.classList.toggle("dark", e.matches)
-      root.style.colorScheme = e.matches ? "dark" : "light"
-    }
-
-    mediaQuery.addEventListener("change", handleChange)
-    return () => mediaQuery.removeEventListener("change", handleChange)
-  }, [])
-
   return (
     <>
       <Analytics />

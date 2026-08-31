@@ -155,12 +155,19 @@ const jsonLd = {
 const themeScript = `
   (function() {
     try {
-      var theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      var stored = localStorage.getItem('dozelix:theme')
+      var theme = stored === 'light' || stored === 'dark' ? stored : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       document.documentElement.classList.toggle('dark', theme === 'dark')
       document.documentElement.style.colorScheme = theme
     } catch (e) {
-      document.documentElement.classList.add('light')
-      document.documentElement.style.colorScheme = 'light'
+      try {
+        var fallback = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.classList.toggle('dark', fallback === 'dark')
+        document.documentElement.style.colorScheme = fallback
+      } catch (_) {
+        document.documentElement.classList.add('light')
+        document.documentElement.style.colorScheme = 'light'
+      }
     }
   })()
 `
