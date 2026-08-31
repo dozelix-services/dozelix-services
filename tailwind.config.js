@@ -41,10 +41,10 @@ const config = {
           foreground: "hsl(var(--card-foreground))",
         },
       },
-       fontFamily: {
-         sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-         mono: ['"JetBrains Mono"', 'monospace'],
-       },
+        fontFamily: {
+          sans: ['"JetBrains Mono"', 'monospace', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
       maxWidth: {
         container: '1200px',
       },

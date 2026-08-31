@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     description: "Transparencia sobre datos personales, cookies y derechos ARCO en dozelix Services SpA.",
     url: `${siteConfig.url}/privacidad`,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Política de Privacidad | ${siteConfig.name}`,
+    description: "Transparencia sobre datos personales, cookies y derechos ARCO en dozelix Services SpA.",
+  },
 }
 
 export default function Privacidad() {
@@ -197,6 +202,12 @@ export default function Privacidad() {
                       <td className="p-3">Necesaria (localStorage)</td>
                       <td className="p-3">1 año</td>
                       <td className="p-3">Guardar tu elección de cookies</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-medium">dozelix:theme</td>
+                      <td className="p-3">Funcional (localStorage)</td>
+                      <td className="p-3">Persistente</td>
+                      <td className="p-3">Recordar preferencia de tema (light/dark)</td>
                     </tr>
                     <tr>
                       <td className="p-3 font-medium">Cal.com embed</td>
