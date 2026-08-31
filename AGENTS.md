@@ -66,6 +66,7 @@ src/
 - Código en español
 - Diagramas en Mermaid
 - TypeScript strict: `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`
+- **Comunicación**: entregar información como listas y tablas (fácil de leer) — preferencia del usuario persistida 2026-08-31
 
 ### Ramas
 
