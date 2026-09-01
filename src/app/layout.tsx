@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf7f3" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f1ea" },
     { media: "(prefers-color-scheme: dark)", color: "#12100e" },
   ],
   colorScheme: "light dark",

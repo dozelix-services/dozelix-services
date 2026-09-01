@@ -41,7 +41,7 @@ export default function Terminos() {
         </div>
 
         <article className="max-w-3xl">
-          <div className="bg-card/40 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-10 space-y-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-10 space-y-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:bg-card/30 dark:border-white/10">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Objeto</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">

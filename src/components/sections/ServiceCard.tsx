@@ -31,7 +31,7 @@ export function ServiceCard({
           {description}
         </p>
       </div>
-      <div className="mt-auto border-t border-white/10 pt-5">
+      <div className="mt-auto border-t border-border/20 pt-5">
         <span className="mb-2 inline-block rounded-md bg-primary/10 backdrop-blur-md border border-primary/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary">
           {label}
         </span>

@@ -5,25 +5,25 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    --background: 40 33% 98%;
+    --background: 45 35% 94%;
     --foreground: 24 15% 15%;
-    --card: 36 25% 95%;
+    --card: 45 25% 91%;
     --card-foreground: 24 15% 15%;
-    --popover: 36 25% 95%;
+    --popover: 45 25% 91%;
     --popover-foreground: 24 15% 15%;
-    --primary: 40 37% 63%;
+    --primary: 45 35% 63%;
     --primary-foreground: 24 15% 10%;
-    --secondary: 35 20% 88%;
-    --secondary-foreground: 24 15% 15%;
-    --muted: 36 15% 90%;
-    --muted-foreground: 25 15% 30%;
-    --accent: 40 37% 63%;
-    --accent-foreground: 24 15% 10%;
+    --secondary: 263 20% 44%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 45 18% 88%;
+    --muted-foreground: 52 20% 44%;
+    --accent: 264 35% 63%;
+    --accent-foreground: 263 20% 20%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 36 18% 85%;
-    --input: 36 18% 85%;
-    --ring: 40 37% 63%;
+    --border: 52 12% 82%;
+    --input: 52 12% 82%;
+    --ring: 45 35% 63%;
     --radius: 1.25rem;
     --z-header: 50;
     --z-overlay: 60;
@@ -105,6 +105,11 @@
     .animate-glass-float {
       animation: none;
     }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
   }
 
   ::selection {
@@ -115,13 +120,32 @@
 
 @layer utilities {
   .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-border shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+    @apply bg-card/40 backdrop-blur-xl border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)];
   }
   .glass-strong {
-    @apply bg-card/60 backdrop-blur-2xl border border-border shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:bg-card/40 dark:border-white/10;
+    @apply bg-card/60 backdrop-blur-2xl border border-border/60 shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:bg-card/40 dark:border-white/10;
   }
   .glass-subtle {
-    @apply bg-card/30 backdrop-blur-md border border-border shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:bg-card/20 dark:border-white/10;
+    @apply bg-card/30 backdrop-blur-md border border-border/40 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:bg-card/20 dark:border-white/10;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+  @media (max-width: 640px) {
+    .reveal {
+      transform: translateY(8px);
+      transition-duration: 400ms;
+    }
   }
 }
 
