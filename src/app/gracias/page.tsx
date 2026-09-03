@@ -25,10 +25,10 @@ export const metadata: Metadata = {
 
 export default function Gracias() {
   return (
-    <section className="py-20 md:py-28 bg-transparent min-h-[70vh] flex items-center">
+    <section className="py-20 md:py-28 bg-transparent min-h-[70vh] min-h-[70dvh] flex items-center">
       <Container>
         <div className="max-w-2xl mx-auto text-center space-y-8">
-          <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-green-500/10 backdrop-blur-md border border-green-500/20 text-green-600 shadow-sm">
+          <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-green-500/10 backdrop-blur-md border border-green-500/20 text-green-700 dark:text-green-400 shadow-sm">
             <CheckCircle2 className="size-10" />
           </div>
 
@@ -42,7 +42,7 @@ export default function Gracias() {
             </p>
           </div>
 
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-8 text-left space-y-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-8 text-left space-y-4 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
             <h2 className="font-bold text-foreground">Próximos pasos</h2>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">

@@ -11,7 +11,7 @@ export function ThemeToggle() {
     const stored = readStoredTheme()
     const initial = stored ?? getSystemTheme()
     setTheme(initial)
-    applyTheme(initial)
+    applyTheme(initial, false)
     setMounted(true)
 
     const media = window.matchMedia("(prefers-color-scheme: dark)")

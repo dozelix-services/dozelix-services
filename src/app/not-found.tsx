@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Container } from "@/components/ui/Container"
 import { Button } from "@/components/ui/button"
+import { IconBox } from "@/components/ui/IconBox"
 import { ArrowRight, Home, Search, Mail, FileQuestion } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -11,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="py-20 md:py-28 bg-transparent min-h-[70vh] flex items-center">
+    <section className="py-20 md:py-28 bg-transparent min-h-[70vh] min-h-[70dvh] flex items-center">
       <Container>
         <div className="max-w-2xl mx-auto text-center space-y-8">
-          <div className="mx-auto flex size-20 items-center justify-center rounded-3xl bg-primary/10 backdrop-blur-md border border-primary/15 text-primary shadow-sm">
+          <IconBox className="mx-auto size-20 rounded-3xl">
             <FileQuestion className="size-10" />
-          </div>
+          </IconBox>
 
           <div className="space-y-3">
             <p className="text-sm font-bold uppercase tracking-widest text-primary">Error 404</p>

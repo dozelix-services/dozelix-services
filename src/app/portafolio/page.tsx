@@ -60,7 +60,7 @@ export default function Portafolio() {
         </Container>
       </section>
 
-      <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-y border-border dark:bg-card/10 dark:border-white/10">
+      <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-y border-border">
         <Container>
           <SectionTitle>Proyectos Destacados</SectionTitle>
 

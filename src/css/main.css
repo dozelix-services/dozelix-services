@@ -50,7 +50,6 @@
     --border: 24 10% 20%;
     --input: 24 10% 20%;
     --ring: 40 37% 63%;
-    --radius: 1.25rem;
   }
 
   * {
@@ -59,6 +58,38 @@
 
   *:focus-visible {
     @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
+  }
+
+  /* Transición fluida claro ↔ oscuro — solo durante el cambio (clase theme-anim de lib/theme.ts) */
+  html.theme-anim,
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after {
+    transition:
+      background-color 450ms ease,
+      border-color 450ms ease,
+      color 300ms ease,
+      fill 450ms ease,
+      stroke 450ms ease !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.theme-anim,
+    html.theme-anim *,
+    html.theme-anim *::before,
+    html.theme-anim *::after {
+      transition: none !important;
+    }
+  }
+
+  /* En móvil la transición de tema es más corta (perf gama baja) */
+  @media (max-width: 640px) {
+    html.theme-anim,
+    html.theme-anim *,
+    html.theme-anim *::before,
+    html.theme-anim *::after {
+      transition-duration: 200ms !important;
+    }
   }
 
   html {
@@ -119,14 +150,15 @@
 }
 
 @layer utilities {
+  /* Glassmorfismo: cristal translúcido con brillo superior — la paleta la aportan los tokens */
   .glass {
-    @apply bg-card/40 backdrop-blur-xl border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)];
+    @apply bg-card/40 backdrop-blur-xl border border-border/50 shadow-[0_8px_32px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.12)];
   }
   .glass-strong {
-    @apply bg-card/60 backdrop-blur-2xl border border-border/60 shadow-[0_8px_32px_rgba(0,0,0,0.12)] dark:bg-card/40 dark:border-white/10;
+    @apply bg-card/60 backdrop-blur-2xl border border-border/60 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.14)];
   }
   .glass-subtle {
-    @apply bg-card/30 backdrop-blur-md border border-border/40 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:bg-card/20 dark:border-white/10;
+    @apply bg-card/30 backdrop-blur-md border border-border/40 shadow-[0_4px_24px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.10)];
   }
   .reveal {
     opacity: 0;

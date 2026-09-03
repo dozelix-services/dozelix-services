@@ -1,5 +1,6 @@
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { Card } from "@/components/ui/Card"
+import { IconBox } from "@/components/ui/IconBox"
 import { Search, PenLine, Code2, CheckCircle2 } from "lucide-react"
 
 interface ProcessStep {
@@ -45,9 +46,9 @@ export function ProcessSection() {
           {steps.map((step) => (
             <Card key={step.title} className="p-6 flex flex-col space-y-3">
               <div className="flex items-center gap-4">
-                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 backdrop-blur-md border border-primary/15 shrink-0 shadow-sm">
+                <IconBox className="rounded-xl">
                   {step.icon}
-                </div>
+                </IconBox>
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
                   {step.title}
                 </h3>

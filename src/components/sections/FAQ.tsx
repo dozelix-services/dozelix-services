@@ -1,6 +1,7 @@
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/sections/SectionTitle'
 import { Reveal } from '@/components/ui/Reveal'
+import { IconBox } from '@/components/ui/IconBox'
 import { HelpCircle } from 'lucide-react'
 
 const faqs = [
@@ -24,7 +25,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="relative py-20 md:py-28 bg-card/20 backdrop-blur-md dark:bg-card/10">
+    <section className="relative py-20 md:py-28 bg-card/20 backdrop-blur-md">
       <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent" />
       <Container>
         <Reveal>
@@ -43,12 +44,12 @@ export function FAQ() {
           {faqs.map((faq, i) => (
             <Reveal key={i} delay={i * 80}>
               <article
-                className="bg-card/30 backdrop-blur-xl border border-border/40 p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-primary/20 hover:bg-card/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group dark:bg-card/20 dark:border-white/10 h-full"
+                className="bg-card/30 backdrop-blur-xl border border-border/40 p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-primary/20 hover:bg-card/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group h-full"
               >
                 <div>
-                  <div className="size-10 rounded-2xl bg-primary/10 backdrop-blur-md border border-primary/15 text-primary flex items-center justify-center mb-5 font-bold group-hover:scale-110 transition-transform">
+                  <IconBox className="size-10 mb-5 font-bold group-hover:scale-110">
                     <HelpCircle className="size-5" />
-                  </div>
+                  </IconBox>
                   <h3 className="text-lg font-bold text-foreground mb-3">{faq.question}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
                 </div>

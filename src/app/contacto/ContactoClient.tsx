@@ -51,7 +51,7 @@ export function ContactoClient() {
             />
           </div>
 
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6 dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border/40 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6">
             <div className="space-y-2">
               <h2 className="text-xl font-bold text-foreground">Agenda una reunión</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">

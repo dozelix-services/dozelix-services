@@ -35,7 +35,7 @@ export function Hero() {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 min-h-[56px]">
             <Link href="/contacto" onClick={() => track("cta_agendar_asesoria")}>
-              <Button size="lg" className="gap-2 group shadow-md shadow-primary/20 w-full sm:w-auto justify-center">
+              <Button size="lg" className="gap-2 group w-full sm:w-auto justify-center">
                 Agendar asesoría gratis
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Button>
@@ -64,7 +64,7 @@ export function Hero() {
             </div>
           </div>
         </div>
-        <div className="hidden lg:flex justify-center items-center">
+        <div className="flex justify-center items-center lg:justify-center">
           <HeroDecor />
         </div>
       </Container>

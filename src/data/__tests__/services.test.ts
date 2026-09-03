@@ -2,8 +2,8 @@ import { describe, it, expect } from "vitest"
 import { services } from "../services"
 
 describe("services", () => {
-  it("es array de 5 servicios", () => {
-    expect(services).toHaveLength(5)
+  it("es array de 6 servicios", () => {
+    expect(services).toHaveLength(6)
   })
 
   it("cada servicio tiene title, description, example no vacíos", () => {

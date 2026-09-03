@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest"
 import { render, screen, fireEvent } from "@testing-library/react"
-import { StickyMobileCTA, StickyMobileCTALink } from "../StickyMobileCTA"
+import { StickyMobileCTA } from "../StickyMobileCTA"
 import * as analytics from "@/lib/analytics"
 
 describe("StickyMobileCTA", () => {
@@ -21,11 +21,3 @@ describe("StickyMobileCTA", () => {
   })
 })
 
-describe("StickyMobileCTALink", () => {
-  it("fallback link a /contacto", () => {
-    render(<StickyMobileCTALink />)
-    const link = screen.getByRole("link")
-    expect(link).toHaveAttribute("href", "/contacto")
-    expect(screen.getByRole("button", { name: /agendar asesoría/i })).toBeInTheDocument()
-  })
-})

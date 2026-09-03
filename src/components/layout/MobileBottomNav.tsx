@@ -21,8 +21,9 @@ export function MobileBottomNav() {
 
   return (
     <nav
+      id="mobile-nav"
       aria-label="Navegación móvil inferior"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-t border-border/40 px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_32px_rgba(0,0,0,0.08)] dark:bg-background/30 dark:border-white/10"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background/60 backdrop-blur-xl border-t border-border/40 px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] flex items-center justify-around shadow-[0_-8px_32px_rgba(0,0,0,0.08)]"
     >
       {navItems.map((item) => {
         const Icon = item.icon
@@ -31,14 +32,15 @@ export function MobileBottomNav() {
           <Link
             key={item.label}
             href={item.href}
-            className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] rounded-xl transition-all duration-200 ${
+            aria-current={active ? "page" : undefined}
+            className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] min-h-[48px] rounded-xl transition-all duration-200 active:scale-95 ${
               active
                 ? "text-primary scale-105 font-bold"
                 : "text-muted-foreground hover:text-foreground active:scale-95"
             }`}
           >
             <div
-              className={`p-1 rounded-xl transition-colors backdrop-blur-sm ${
+              className={`p-1 rounded-xl transition-colors ${
                 active ? "bg-primary/15 border border-primary/20 text-primary shadow-sm" : "bg-transparent"
               }`}
             >
