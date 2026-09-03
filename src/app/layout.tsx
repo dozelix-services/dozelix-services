@@ -185,7 +185,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${jetbrainsMono.variable} font-sans antialiased`}>
         <SkipLink />
-        <div className="min-h-screen flex flex-col pb-28 md:pb-0">
+        {/* Compensa barras fijas móviles (CTA + nav + safe-area iPhone) */}
+        <div className="min-h-screen flex flex-col pb-[calc(10rem+env(safe-area-inset-bottom))] md:pb-0">
           <ClientLayout>{children}</ClientLayout>
           <Footer />
         </div>

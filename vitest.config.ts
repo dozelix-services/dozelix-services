@@ -28,7 +28,6 @@ export default defineConfig({
         "src/**/*.d.ts",
         "src/types/**",
         "src/assets/**",
-        "src/components/_disabled/**",
       ],
       thresholds: {
         lines: 70,

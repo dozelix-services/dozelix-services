@@ -45,7 +45,7 @@ export const proyectos: Proyecto[] = [
     status: "ACTIVE",
     category: "cli",
     description:
-      "Framework educativo de emulación de malware con interfaz visual interactiva (TUI) en Python.",
+      "Framework educativo de emulación de malware con interfaz visual interactiva (GUI) en Python.",
     problem:
       "Faltaba una herramienta práctica para enseñar ciberseguridad de forma interactiva, simulando amenazas reales en un entorno controlado.",
     context:

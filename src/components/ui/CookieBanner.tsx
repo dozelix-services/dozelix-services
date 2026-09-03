@@ -4,30 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { X } from "lucide-react"
-
-type Consent = {
-  necessary: true
-  analytics: boolean
-  decided: boolean
-}
-
-const STORAGE_KEY = "dozelix:consent"
-
-function readConsent(): Consent | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-    return JSON.parse(raw) as Consent
-  } catch {
-    return null
-  }
-}
-
-function writeConsent(c: Consent) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(c))
-  // dispatch event for Analytics listener
-  window.dispatchEvent(new CustomEvent("dozelix:consent", { detail: c }))
-}
+import { STORAGE_KEY, readConsent, writeConsent, type Consent } from "@/lib/consent"
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false)
@@ -68,7 +45,7 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Aviso de cookies"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-[0_-8px_30px_rgba(0,0,0,0.12)] md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded-3xl md:border"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-[0_-8px_30px_rgba(0,0,0,0.12)] pb-[env(safe-area-inset-bottom)] max-h-[85dvh] overflow-y-auto overscroll-contain md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded-3xl md:border md:pb-0 md:max-h-none"
     >
       <div className="p-5 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-4">
@@ -76,7 +53,7 @@ export function CookieBanner() {
           <button
             onClick={rejectAll}
             aria-label="Cerrar aviso de cookies"
-            className="rounded-full p-1.5 hover:bg-muted text-muted-foreground"
+            className="flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-muted text-muted-foreground active:scale-95"
           >
             <X className="size-4" />
           </button>

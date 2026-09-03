@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal"
 import { services } from "@/data/services"
 import { siteConfig } from "@/data/site"
 import Link from "next/link"
-import { ArrowRight, Globe, ShoppingCart, Code2, Zap, CalendarCheck } from "lucide-react"
+import { ArrowRight, Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Desarrollo Web y Software para PyMEs en Chile",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
 }
 
-const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck]
+const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck]
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -89,7 +89,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Hero />
 
-      <section className="relative bg-card/20 backdrop-blur-md py-20 md:py-28 dark:bg-card/10">
+      <section className="relative bg-card/20 backdrop-blur-md py-20 md:py-28">
         <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent" />
         <Container>
           <Reveal>
@@ -105,7 +105,7 @@ export default function Home() {
               </div>
               <Link
                 href="/servicios"
-                className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-xl bg-card/40 backdrop-blur-md border border-border/50 px-5 py-3 text-sm font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0 dark:bg-card/20 dark:border-white/10"
+                className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-full bg-card/40 backdrop-blur-md border border-border/50 px-5 py-3 text-sm font-semibold text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0"
               >
                 Ver todos los servicios{" "}
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />

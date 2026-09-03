@@ -4,7 +4,7 @@ import { SectionTitle } from "@/components/sections/SectionTitle"
 import { ServiceCard } from "@/components/sections/ServiceCard"
 import { Reveal } from "@/components/ui/Reveal"
 import { services } from "@/data/services"
-import { Globe, ShoppingCart, Code2, Zap, CalendarCheck, ArrowRight } from "lucide-react"
+import { Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { siteConfig } from "@/data/site"
@@ -12,7 +12,7 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Servicios de Desarrollo Web y E-Commerce",
   description:
-    "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce, desarrollo a medida y optimización SEO en Chile. Sin cuotas abusivas ni intermediarios.",
+    "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce, desarrollo a medida, pentesting y optimización SEO en Chile. Sin cuotas abusivas ni intermediarios.",
   openGraph: {
     title: `Servicios de Desarrollo Web y E-Commerce | ${siteConfig.name}`,
     description:
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
 }
 
-const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck]
+const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck]
 
 export default function Servicios() {
   return (
@@ -73,7 +73,7 @@ export default function Servicios() {
         </div>
 
         <Reveal delay={120}>
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:bg-card/30 dark:border-white/10">
+          <div className="bg-card/40 backdrop-blur-xl border border-border/40 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas un proyecto a la medida?</h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
               Cuéntanos qué tienes en mente y te entregamos una propuesta clara y sin compromisos.
