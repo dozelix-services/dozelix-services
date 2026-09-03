@@ -2,27 +2,15 @@
 
 import Script from "next/script"
 import { useEffect, useState } from "react"
-
-const STORAGE_KEY = "dozelix:consent"
-
-type Consent = { analytics: boolean; decided: boolean }
+import { STORAGE_KEY, readConsent } from "@/lib/consent"
 
 export function Analytics() {
   const [enabled, setEnabled] = useState(false)
 
   useEffect(() => {
     const check = () => {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY)
-        if (!raw) {
-          setEnabled(false)
-          return
-        }
-        const c = JSON.parse(raw) as Consent
-        setEnabled(!!c.analytics && !!c.decided)
-      } catch {
-        setEnabled(false)
-      }
+      const c = readConsent()
+      setEnabled(!!c?.analytics && !!c?.decided)
     }
     check()
     const onConsent = () => check()

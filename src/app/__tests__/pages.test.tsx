@@ -28,12 +28,13 @@ describe("Home page", () => {
 })
 
 describe("Servicios page", () => {
-  it("renderiza H1 y 5 ServiceCard", () => {
+  it("renderiza H1 y 6 ServiceCard", () => {
     render(<Servicios />)
     expect(screen.getByRole("heading", { level: 1, name: /soluciones web/i })).toBeInTheDocument()
-    // 5 cards por que 5 services
+    // 6 cards por que 6 services
     // Cada card tiene "Enfoque Práctico" label
-    expect(screen.getAllByText("Enfoque Práctico").length).toBe(5)
+    expect(screen.getAllByText("Enfoque Práctico").length).toBe(6)
+    expect(screen.getByText(/pentesting/i)).toBeInTheDocument()
   })
 
   it("metadata canonical /servicios", () => {

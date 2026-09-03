@@ -7,7 +7,7 @@ const eslintConfig = [
       "react-hooks/set-state-in-effect": "off",
     },
   },
-  { ignores: ["dist", "build", ".next", "src/components/_disabled/**"] },
+  { ignores: ["dist", "build", ".next"] },
 ]
 
 export default eslintConfig

@@ -24,4 +24,9 @@ export const services = [
     'description': 'Plataforma de reservas para consultas, servicios o reuniones con integración de calendario y recordatorios automáticos.',
     'example': 'Ideal para: Consultores, abogados, centros de salud, academias y profesionales con agenda.',
   },
+  {
+    'title': 'Pentesting & Hackeo Ético',
+    'description': 'Auditorías de seguridad y test de penetración en tus sitios web, tiendas online y sistemas para detectar vulnerabilidades antes que los atacantes.',
+    'example': 'Ideal para: E-commerce, sistemas con datos de clientes y negocios que necesitan operar con confianza y cumplir buenas prácticas de seguridad.',
+  },
 ];

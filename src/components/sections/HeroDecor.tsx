@@ -9,7 +9,7 @@ export function HeroDecor() {
       {/* SVG pattern backdrop — dots + blob en paleta tierra */}
       <svg
         viewBox="0 0 460 380"
-        className="absolute inset-0 h-full w-full text-primary/25 dark:text-primary/10"
+        className="absolute inset-0 h-full w-full text-primary/25"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -41,36 +41,36 @@ export function HeroDecor() {
       </svg>
 
       {/* Card glass principal — simula browser mock */}
-      <div className="relative glass-strong rounded-3xl p-3 shadow-[0_12px_40px_rgba(0,0,0,0.10)] animate-glass-float dark:shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
+      <div className="relative glass-strong rounded-3xl p-3 animate-glass-float">
         {/* Browser header */}
-        <div className="flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5 dark:bg-card/40 dark:border-white/15">
+        <div className="flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-red-400/80" />
             <span className="size-2.5 rounded-full bg-yellow-400/80" />
             <span className="size-2.5 rounded-full bg-green-400/80" />
           </div>
-          <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">dozelix.cl — Preview</span>
+          <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">tudominio.cl — Preview</span>
           <span className="size-6 rounded-lg bg-primary/15 border border-primary/20" />
         </div>
 
         {/* Icon rows + skeleton */}
         <div className="mt-3 grid grid-cols-3 gap-3">
           <div className="flex flex-col items-center gap-2 rounded-2xl bg-primary/10 border border-primary/15 p-4">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary shadow-sm dark:border-white/20">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary shadow-sm">
               <Globe className="size-5" />
             </div>
             <span className="text-[11px] font-bold text-foreground">Landing</span>
             <span className="h-1.5 w-10 rounded-full bg-foreground/15" />
           </div>
-          <div className="flex flex-col items-center gap-2 rounded-2xl bg-card/50 border border-border dark:border-white/15 p-4">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary shadow-sm dark:border-white/20">
+          <div className="flex flex-col items-center gap-2 rounded-2xl bg-card/50 border border-border p-4">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary shadow-sm">
               <ShoppingCart className="size-5" />
             </div>
             <span className="text-[11px] font-bold text-foreground">E-commerce</span>
             <span className="h-1.5 w-10 rounded-full bg-muted" />
           </div>
-          <div className="flex flex-col items-center gap-2 rounded-2xl bg-card/50 border border-border dark:border-white/15 p-4">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary shadow-sm dark:border-white/20">
+          <div className="flex flex-col items-center gap-2 rounded-2xl bg-card/50 border border-border p-4">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary shadow-sm">
               <Code2 className="size-5" />
             </div>
             <span className="text-[11px] font-bold text-foreground">Sistema</span>
@@ -79,11 +79,11 @@ export function HeroDecor() {
         </div>
 
         {/* Skeleton bars */}
-        <div className="mt-3 space-y-2 rounded-2xl bg-card border border-border p-4 dark:bg-card/30 dark:border-white/15">
+        <div className="mt-3 space-y-2 rounded-2xl bg-card border border-border p-4">
           <div className="flex items-center gap-2">
             <Zap className="size-3.5 text-foreground" />
             <span className="h-2 w-24 rounded-full bg-foreground/10" />
-            <span className="ml-auto flex items-center gap-1 text-[10px] font-bold text-green-700 dark:text-green-600">
+            <span className="ml-auto flex items-center gap-1 text-[10px] font-bold text-green-700 dark:text-green-400">
               <Check className="size-3" /> SEO ok
             </span>
           </div>
@@ -91,12 +91,12 @@ export function HeroDecor() {
           <div className="h-2 w-3/4 rounded-full bg-muted/70" />
           <div className="flex gap-1.5 pt-1">
             <span className="h-6 w-20 rounded-full bg-primary/20 border border-primary/20" />
-            <span className="h-6 w-16 rounded-full bg-card border border-border dark:border-white/20" />
+            <span className="h-6 w-16 rounded-full bg-card border border-border" />
           </div>
         </div>
 
         {/* Footer mini */}
-        <div className="mt-3 flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5 dark:bg-card/30 dark:border-white/10">
+        <div className="mt-3 flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <CalendarCheck className="size-3.5 text-primary" /> 5-10 días hábiles
           </span>
@@ -107,7 +107,7 @@ export function HeroDecor() {
       </div>
 
       {/* Badge flotante secundario */}
-      <div className="absolute -bottom-3 -left-2 flex items-center gap-2 rounded-2xl bg-card border border-border px-3 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:bg-card/50 dark:border-white/20">
+      <div className="absolute -bottom-3 -left-2 flex items-center gap-2 rounded-2xl bg-card border border-border px-3 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
         <span className="size-2 rounded-full bg-green-500 animate-pulse" />
         <span className="text-xs font-semibold text-foreground">Tú controlas todo</span>
       </div>
