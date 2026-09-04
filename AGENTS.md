@@ -135,8 +135,7 @@ Formato: `tipo: mensaje descriptivo en imperativo`
 
 ## Vercel
 
-- Repo GitHub: `dozelix/dozelix-services` — nombre único, sin referencias a `diavel` a futuro
-  - **Nota**: remote local apunta a `https://github.com/dozelix/diavel-services.git` (pendiente rename en GitHub). El nombre canónico del proyecto es `dozelix-services`.
+  - **Nota**: remote local apunta a `https://github.com/dozelix/dozelix-services.git`
 - Proyecto: `dozelix-services` (`prj_PwazpBC4RBH527MpbRG43KZq1ung`)
 - Team: `dozelix` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
 - Producción: https://web-services-orcin.vercel.app → https://www.dozelix.cl
