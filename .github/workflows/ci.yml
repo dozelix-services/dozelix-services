@@ -38,9 +38,9 @@ jobs:
         if: ${{ matrix.task == 'test' }}
         run: pnpm test:run
 
-      - name: Run coverage
+      - name: Generar bitácora ISO/IEC 29119 (junit + json + coverage)
         if: ${{ matrix.task == 'test' }}
-        run: pnpm test:coverage
+        run: pnpm test:ci
 
       - name: Upload coverage artifact
         if: ${{ matrix.task == 'test' && always() }}

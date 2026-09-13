@@ -33,3 +33,11 @@ Un solo contenedor de icono para 7 usos. Consecuencia: cambios de estilo en un l
 ## ADR-08 — Depuración de huérfanos (2026-09)
 
 Eliminados `StickyMobileCTALink` (solo lo usaba su test, fallback nunca activado) y la lógica de consentimiento duplicada: `CookieBanner` y `Analytics` ahora usan `lib/consent.ts` (antes cada uno redefinía `STORAGE_KEY` + lectura). Consecuencia: una sola fuente para `dozelix:consent`.
+
+## ADR-09 — Estandarización de pruebas ISO/IEC 29119-3 (2026-09-12)
+
+**Contexto:** la documentación de pruebas era implícita (suites Vitest sin plan, sin casos ni resúmenes). Se pidió estandarizar bajo "ISO/IEC 829", norma ya obsoleta.
+
+**Decisión:** adoptar la norma **vigente** `ISO/IEC/IEEE 29119-3:2021` (Test documentation), guardando alias de los 8 documentos **IEEE 829-2008**. La documentación de testing vive en `docs/testing/` (paralela a 4+1, sin mezclar). Los logs reales se generan en CI (`pnpm test:ci` → junit/json/coverage) y **no se versionan**; incidentes en `07-incidentes.md` (híbrido ligero, 1 persona dev+QA).
+
+**Consecuencia:** 8 documentos + trazabilidad con `REQ-001..010` y `E1-E4`; regla de mantenimiento en `docs/README.md` (todo PR que toque `src/` actualiza casos/trazabilidad). Se rechazó Playwright/E2E por hardware N4100 y solo-1-rol.

@@ -12,6 +12,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "test:ci": "vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=coverage/junit.xml --reporter=json --outputFile.json=coverage/test-results.json",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "deploy": "vercel --prod"
