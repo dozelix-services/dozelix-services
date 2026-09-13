@@ -3,15 +3,23 @@
 > Índice central. Cada módulo es dueño de su tema; este README solo enlaza y fija el estado global.
 > Código en español. Diagramas en Mermaid.
 
-## Estado (2026-09-03)
+## Estado (2026-09-12)
 
 | Dato | Valor |
 |---|---|
 | Stack | Next.js 16 App Router + React 19 + TS 5 + Tailwind 3.4 + `cva`/`cn` + Cal.com + Plausible |
 | Servicios | 6 (incluye Pentesting & Hackeo Ético) |
-| Tests | 92 (Vitest, threshold 70%) |
+| Tests | 91 (24 suites Vitest, threshold 70%), cobertura stmts 86.73% |
+| Testing ISO | [docs/testing/](testing/README.md) — ISO/IEC/IEEE 29119-3 (compat. 829), 8 docs |
 | Temas | Claro/oscuro idénticos en estructura, transición animada 450ms |
-| Rama trabajo | `feature/hero-identico` |
+| Rama trabajo | `feature/docs-iso829` |
+
+## Documentación
+
+| Área | Contenido |
+|---|---|
+| [Modelamiento 4+1](modelamiento-4plus1.md) | Arquitectura y diseño (módulos 00-10) |
+| [Testing ISO/IEC 29119-3](testing/README.md) | Proceso de pruebas estándar (8 documentos) |
 
 ## Módulos
 
@@ -33,4 +41,5 @@
 
 - Un dato vive en un solo módulo. Los demás enlazan.
 - Al cambiar código, actualizar el módulo dueño en el mismo PR.
+- Al cambiar `src/`, actualizar [testing/03-casos-prueba.md](testing/03-casos-prueba.md) o [testing/trazabilidad.md](testing/trazabilidad.md) en el mismo PR.
 - `modelamiento-4plus1.md` (raíz de `docs/`) es hub histórico: resume y enlaza a los módulos.
