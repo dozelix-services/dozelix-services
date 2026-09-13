@@ -18,5 +18,6 @@
 | Cal.com | `src/components/ui/CalEmbed.tsx` |
 | Legales | `src/app/privacidad/page.tsx`, `src/app/terminos/page.tsx` |
 | SEO | `sitemap.ts`, `robots.ts`, `llms.txt/route.ts`, `opengraph-image.tsx` |
-| Tests | `vitest.config.ts`, `**/__tests__/` (92 tests) |
+| Tests | `vitest.config.ts`, `**/__tests__/` (24 suites, 91 tests) |
+| Testing ISO 29119-3 | [`docs/testing/`](../testing/README.md) — 8 documentos + trazabilidad |
 | Ops | `AGENTS.md`, `vercel.json`, `package.json` |
