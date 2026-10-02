@@ -23,8 +23,8 @@ vi.mock("@vercel/og", () => ({
 import OGImage, { runtime, alt, size, contentType } from "../opengraph-image"
 
 describe("opengraph-image", () => {
-  it("exporta config edge y size correcto", () => {
-    expect(runtime).toBe("edge")
+  it("exporta config nodejs y size correcto", () => {
+    expect(runtime).toBe("nodejs")
     expect(alt).toMatch(/dozelix/i)
     expect(size).toEqual({ width: 1200, height: 630 })
     expect(contentType).toBe("image/png")

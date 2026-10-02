@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { middleware, config } from "@/middleware"
+import { proxy, config } from "@/proxy"
 import { NextRequest } from "next/server"
 
 function makeReq(url = "https://www.dozelix.cl/") {
@@ -9,7 +9,7 @@ function makeReq(url = "https://www.dozelix.cl/") {
 describe("middleware", () => {
   it("añade headers de seguridad", () => {
     const req = makeReq()
-    const res = middleware(req)
+    const res = proxy(req)
     expect(res.headers.get("X-Content-Type-Options")).toBe("nosniff")
     expect(res.headers.get("X-Frame-Options")).toBe("DENY")
     expect(res.headers.get("Referrer-Policy")).toBe("strict-origin-when-cross-origin")
@@ -21,7 +21,7 @@ describe("middleware", () => {
 
   it("mantiene next() sin redirect", () => {
     const req = makeReq("https://www.dozelix.cl/servicios")
-    const res = middleware(req)
+    const res = proxy(req)
     // NextResponse.next() → status 200 implícito
     expect(res.status).toBe(200)
   })

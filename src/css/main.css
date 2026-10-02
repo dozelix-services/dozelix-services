@@ -114,10 +114,7 @@
   }
 
   /* Transición fluida claro ↔ oscuro — solo durante el cambio (clase theme-anim de lib/theme.ts) */
-  html.theme-anim,
-  html.theme-anim *,
-  html.theme-anim *::before,
-  html.theme-anim *::after {
+  html.theme-anim :where(*, *::before, *::after) {
     transition:
       background-color 450ms ease,
       border-color 450ms ease,
@@ -127,20 +124,14 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html.theme-anim,
-    html.theme-anim *,
-    html.theme-anim *::before,
-    html.theme-anim *::after {
+    html.theme-anim :where(*, *::before, *::after) {
       transition: none !important;
     }
   }
 
   /* En móvil la transición de tema es más corta (perf gama baja) */
   @media (max-width: 640px) {
-    html.theme-anim,
-    html.theme-anim *,
-    html.theme-anim *::before,
-    html.theme-anim *::after {
+    html.theme-anim :where(*, *::before, *::after) {
       transition-duration: 200ms !important;
     }
   }
@@ -160,32 +151,35 @@
     -webkit-tap-highlight-color: transparent;
     /* Mesh gradient sutil — optimizado móvil (sin fixed) */
     background-image:
-      radial-gradient(600px 400px at 15% -10%, hsl(var(--color-primary) / 0.12), transparent 60%),
-      radial-gradient(600px 400px at 85% 0%, hsl(var(--color-primary) / 0.08), transparent 60%);
+      radial-gradient(600px 400px at 15% -10%, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 60%),
+      radial-gradient(600px 400px at 85% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 60%);
   }
 
   .dark body {
     background-image:
-      radial-gradient(600px 400px at 15% -5%, hsl(var(--color-primary) / 0.10), transparent 60%),
-      radial-gradient(600px 400px at 85% 10%, hsl(var(--color-primary) / 0.06), transparent 60%);
+      radial-gradient(600px 400px at 15% -5%, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 60%),
+      radial-gradient(600px 400px at 85% 10%, color-mix(in oklab, var(--color-primary) 6%, transparent), transparent 60%);
   }
 
   @media (max-width: 640px) {
     body,
     .dark body {
-      background-image: radial-gradient(500px 300px at 50% 0%, hsl(var(--color-primary) / 0.08), transparent 60%);
+      background-image: radial-gradient(500px 300px at 50% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 60%);
     }
     /* perf: desactiva backdrop-filter en móvil — evita 13 capas blur en N4100/Mali-G57 — ver CHANGELOG 1.2.0 */
     .glass,
     .glass-strong,
     .glass-subtle,
-    [class*="backdrop-blur"] {
+    .backdrop-blur,
+    .backdrop-blur-md,
+    .backdrop-blur-xl,
+    .backdrop-blur-2xl {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    .glass { background: hsl(var(--color-card) / 0.95) !important; }
-    .glass-strong { background: hsl(var(--color-card) / 0.98) !important; }
-    .glass-subtle { background: hsl(var(--color-card) / 0.9) !important; }
+    .glass { background: color-mix(in oklab, var(--color-card) 95%, transparent) !important; }
+    .glass-strong { background: color-mix(in oklab, var(--color-card) 98%, transparent) !important; }
+    .glass-subtle { background: color-mix(in oklab, var(--color-card) 90%, transparent) !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -201,7 +195,7 @@
   }
 
   ::selection {
-    background-color: hsl(var(--color-primary) / 0.3);
+    background-color: color-mix(in oklab, var(--color-primary) 30%, transparent);
     color: var(--color-foreground);
   }
 }
@@ -209,27 +203,27 @@
 @layer utilities {
   /* Glassmorfismo: cristal translúcido con brillo superior — la paleta la aportan los tokens */
   .glass {
-    background-color: hsl(var(--color-card) / 0.4);
+    background-color: color-mix(in oklab, var(--color-card) 40%, transparent);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     border-width: 1px;
-    border-color: hsl(var(--color-border) / 0.5);
+    border-color: color-mix(in oklab, var(--color-border) 50%, transparent);
     box-shadow: var(--shadow-glass);
   }
   .glass-strong {
-    background-color: hsl(var(--color-card) / 0.6);
+    background-color: color-mix(in oklab, var(--color-card) 60%, transparent);
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
     border-width: 1px;
-    border-color: hsl(var(--color-border) / 0.6);
+    border-color: color-mix(in oklab, var(--color-border) 60%, transparent);
     box-shadow: var(--shadow-glass-strong);
   }
   .glass-subtle {
-    background-color: hsl(var(--color-card) / 0.3);
+    background-color: color-mix(in oklab, var(--color-card) 30%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-width: 1px;
-    border-color: hsl(var(--color-border) / 0.4);
+    border-color: color-mix(in oklab, var(--color-border) 40%, transparent);
     box-shadow: var(--shadow-glass-subtle);
   }
   .reveal {
