@@ -8,26 +8,26 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Colores base (modo claro por defecto) — valores HSL completos */
-  --color-background: hsl(45 35% 94%);
-  --color-foreground: hsl(24 15% 15%);
-  --color-card: hsl(45 25% 91%);
-  --color-card-foreground: hsl(24 15% 15%);
-  --color-popover: hsl(45 25% 91%);
-  --color-popover-foreground: hsl(24 15% 15%);
-  --color-primary: hsl(45 35% 63%);
-  --color-primary-foreground: hsl(24 15% 10%);
-  --color-secondary: hsl(263 20% 44%);
-  --color-secondary-foreground: hsl(0 0% 98%);
-  --color-muted: hsl(45 18% 88%);
-  --color-muted-foreground: hsl(52 20% 44%);
-  --color-accent: hsl(264 35% 63%);
-  --color-accent-foreground: hsl(263 20% 20%);
+  /* Paleta monocromática cálida H45 — solo varía luz/saturación */
+  --color-background: hsl(45 20% 94%);
+  --color-foreground: hsl(45 14% 15%);
+  --color-card: hsl(45 18% 91%);
+  --color-card-foreground: hsl(45 14% 15%);
+  --color-popover: hsl(45 18% 91%);
+  --color-popover-foreground: hsl(45 14% 15%);
+  --color-primary: hsl(45 30% 60%);
+  --color-primary-foreground: hsl(45 14% 10%);
+  --color-secondary: hsl(45 12% 32%);
+  --color-secondary-foreground: hsl(45 15% 97%);
+  --color-muted: hsl(45 14% 88%);
+  --color-muted-foreground: hsl(45 12% 38%);
+  --color-accent: hsl(45 16% 72%);
+  --color-accent-foreground: hsl(45 14% 16%);
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-foreground: hsl(0 0% 100%);
-  --color-border: hsl(52 12% 82%);
-  --color-input: hsl(52 12% 82%);
-  --color-ring: hsl(45 35% 63%);
+  --color-border: hsl(45 12% 82%);
+  --color-input: hsl(45 12% 82%);
+  --color-ring: hsl(45 30% 60%);
 
   /* Radius */
   --radius: 1.25rem;
@@ -68,40 +68,40 @@
 /* Modo oscuro: única clase .dark en <html> — la ausencia de .dark significa claro */
 .dark {
   color-scheme: dark;
-  --color-background: hsl(24 12% 8%);
-  --color-foreground: hsl(40 20% 92%);
-  --color-card: hsl(24 12% 12%);
-  --color-card-foreground: hsl(40 20% 92%);
-  --color-popover: hsl(24 12% 12%);
-  --color-popover-foreground: hsl(40 20% 92%);
-  --color-primary: hsl(40 37% 63%);
-  --color-primary-foreground: hsl(24 12% 8%);
-  --color-secondary: hsl(24 10% 18%);
-  --color-secondary-foreground: hsl(40 20% 92%);
-  --color-muted: hsl(24 10% 18%);
-  --color-muted-foreground: hsl(40 10% 65%);
-  --color-accent: hsl(40 37% 63%);
-  --color-accent-foreground: hsl(24 12% 8%);
+  --color-background: hsl(45 10% 8%);
+  --color-foreground: hsl(45 12% 92%);
+  --color-card: hsl(45 10% 12%);
+  --color-card-foreground: hsl(45 12% 92%);
+  --color-popover: hsl(45 10% 12%);
+  --color-popover-foreground: hsl(45 12% 92%);
+  --color-primary: hsl(45 28% 62%);
+  --color-primary-foreground: hsl(45 10% 8%);
+  --color-secondary: hsl(45 10% 20%);
+  --color-secondary-foreground: hsl(45 12% 92%);
+  --color-muted: hsl(45 10% 18%);
+  --color-muted-foreground: hsl(45 10% 68%);
+  --color-accent: hsl(45 14% 42%);
+  --color-accent-foreground: hsl(45 12% 92%);
   --color-destructive: hsl(0 62% 30%);
-  --color-destructive-foreground: hsl(40 20% 92%);
-  --color-border: hsl(24 10% 20%);
-  --color-input: hsl(24 10% 20%);
-  --color-ring: hsl(40 37% 63%);
+  --color-destructive-foreground: hsl(45 12% 92%);
+  --color-border: hsl(45 10% 20%);
+  --color-input: hsl(45 10% 20%);
+  --color-ring: hsl(45 28% 62%);
 }
 
 @layer base {
   :root {
     color-scheme: light;
     /* Alias HSL desnudo — usados en atributos SVG inline (HeroDecor.tsx) */
-    --primary: 45 35% 63%;
-    --card: 45 25% 91%;
-    --border: 52 12% 82%;
+    --primary: 45 30% 60%;
+    --card: 45 18% 91%;
+    --border: 45 12% 82%;
   }
 
   .dark {
-    --primary: 40 37% 63%;
-    --card: 24 12% 12%;
-    --border: 24 10% 20%;
+    --primary: 45 28% 62%;
+    --card: 45 10% 12%;
+    --border: 45 10% 20%;
   }
 
   * {
