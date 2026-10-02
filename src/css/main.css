@@ -4,118 +4,113 @@
 @source "./src/components";
 @source "./src/lib";
 
+/* Modo oscuro por clase en <html> — única clase, ausencia = claro */
+@custom-variant dark (&:is(.dark *));
+
 @theme {
-  --color-background: 45 35% 94%;
-  --color-foreground: 24 15% 15%;
-  --color-card: 45 25% 91%;
-  --color-card-foreground: 24 15% 15%;
-  --color-popover: 45 25% 91%;
-  --color-popover-foreground: 24 15% 15%;
-  --color-primary: 45 35% 63%;
-  --color-primary-foreground: 24 15% 10%;
-  --color-secondary: 263 20% 44%;
-  --color-secondary-foreground: 0 0% 98%;
-  --color-muted: 45 18% 88%;
-  --color-muted-foreground: 52 20% 44%;
-  --color-accent: 264 35% 63%;
-  --color-accent-foreground: 263 20% 20%;
-  --color-destructive: 0 84% 60%;
-  --color-destructive-foreground: 0 0% 100%;
-  --color-border: 52 12% 82%;
-  --color-input: 52 12% 82%;
-  --color-ring: 45 35% 63%;
+  /* Colores base (modo claro por defecto) — valores HSL completos */
+  --color-background: hsl(45 35% 94%);
+  --color-foreground: hsl(24 15% 15%);
+  --color-card: hsl(45 25% 91%);
+  --color-card-foreground: hsl(24 15% 15%);
+  --color-popover: hsl(45 25% 91%);
+  --color-popover-foreground: hsl(24 15% 15%);
+  --color-primary: hsl(45 35% 63%);
+  --color-primary-foreground: hsl(24 15% 10%);
+  --color-secondary: hsl(263 20% 44%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+  --color-muted: hsl(45 18% 88%);
+  --color-muted-foreground: hsl(52 20% 44%);
+  --color-accent: hsl(264 35% 63%);
+  --color-accent-foreground: hsl(263 20% 20%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(52 12% 82%);
+  --color-input: hsl(52 12% 82%);
+  --color-ring: hsl(45 35% 63%);
+
+  /* Radius */
   --radius: 1.25rem;
+
+  /* Z-index */
   --z-header: 50;
   --z-overlay: 60;
   --z-menu: 70;
 
-  --color-background-dark: 24 12% 8%;
-  --color-foreground-dark: 40 20% 92%;
-  --color-card-dark: 24 12% 12%;
-  --color-card-foreground-dark: 40 20% 92%;
-  --color-popover-dark: 24 12% 12%;
-  --color-popover-foreground-dark: 40 20% 92%;
-  --color-primary-dark: 40 37% 63%;
-  --color-primary-foreground-dark: 24 12% 8%;
-  --color-secondary-dark: 24 10% 18%;
-  --color-secondary-foreground-dark: 40 20% 92%;
-  --color-muted-dark: 24 10% 18%;
-  --color-muted-foreground-dark: 40 10% 65%;
-  --color-accent-dark: 40 37% 63%;
-  --color-accent-foreground-dark: 24 12% 8%;
-  --color-destructive-dark: 0 62% 30%;
-  --color-destructive-foreground-dark: 40 20% 92%;
-  --color-border-dark: 24 10% 20%;
-  --color-input-dark: 24 10% 20%;
-  --color-ring-dark: 40 37% 63%;
-
+  /* Fonts */
   --font-sans: "JetBrains Mono", monospace, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
+  /* Animaciones */
   --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
   --animate-glass-float: glass-float 6s ease-in-out infinite;
 
+  /* Shadows */
   --shadow-glass: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.12);
   --shadow-glass-strong: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.14);
   --shadow-glass-subtle: 0 4px 24px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.10);
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  @keyframes glass-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Modo oscuro: única clase .dark en <html> — la ausencia de .dark significa claro */
+.dark {
+  color-scheme: dark;
+  --color-background: hsl(24 12% 8%);
+  --color-foreground: hsl(40 20% 92%);
+  --color-card: hsl(24 12% 12%);
+  --color-card-foreground: hsl(40 20% 92%);
+  --color-popover: hsl(24 12% 12%);
+  --color-popover-foreground: hsl(40 20% 92%);
+  --color-primary: hsl(40 37% 63%);
+  --color-primary-foreground: hsl(24 12% 8%);
+  --color-secondary: hsl(24 10% 18%);
+  --color-secondary-foreground: hsl(40 20% 92%);
+  --color-muted: hsl(24 10% 18%);
+  --color-muted-foreground: hsl(40 10% 65%);
+  --color-accent: hsl(40 37% 63%);
+  --color-accent-foreground: hsl(24 12% 8%);
+  --color-destructive: hsl(0 62% 30%);
+  --color-destructive-foreground: hsl(40 20% 92%);
+  --color-border: hsl(24 10% 20%);
+  --color-input: hsl(24 10% 20%);
+  --color-ring: hsl(40 37% 63%);
 }
 
 @layer base {
   :root {
-    color-scheme: light dark;
-    --background: hsl(var(--color-background));
-    --foreground: hsl(var(--color-foreground));
-    --card: hsl(var(--color-card));
-    --card-foreground: hsl(var(--color-card-foreground));
-    --popover: hsl(var(--color-popover));
-    --popover-foreground: hsl(var(--color-popover-foreground));
-    --primary: hsl(var(--color-primary));
-    --primary-foreground: hsl(var(--color-primary-foreground));
-    --secondary: hsl(var(--color-secondary));
-    --secondary-foreground: hsl(var(--color-secondary-foreground));
-    --muted: hsl(var(--color-muted));
-    --muted-foreground: hsl(var(--color-muted-foreground));
-    --accent: hsl(var(--color-accent));
-    --accent-foreground: hsl(var(--color-accent-foreground));
-    --destructive: hsl(var(--color-destructive));
-    --destructive-foreground: hsl(var(--color-destructive-foreground));
-    --border: hsl(var(--color-border));
-    --input: hsl(var(--color-input));
-    --ring: hsl(var(--color-ring));
-    --radius: var(--radius);
+    color-scheme: light;
+    /* Alias HSL desnudo — usados en atributos SVG inline (HeroDecor.tsx) */
+    --primary: 45 35% 63%;
+    --card: 45 25% 91%;
+    --border: 52 12% 82%;
   }
 
-  :root.dark {
-    --background: hsl(var(--color-background-dark));
-    --foreground: hsl(var(--color-foreground-dark));
-    --card: hsl(var(--color-card-dark));
-    --card-foreground: hsl(var(--color-card-foreground-dark));
-    --popover: hsl(var(--color-popover-dark));
-    --popover-foreground: hsl(var(--color-popover-foreground-dark));
-    --primary: hsl(var(--color-primary-dark));
-    --primary-foreground: hsl(var(--color-primary-foreground-dark));
-    --secondary: hsl(var(--color-secondary-dark));
-    --secondary-foreground: hsl(var(--color-secondary-foreground-dark));
-    --muted: hsl(var(--color-muted-dark));
-    --muted-foreground: hsl(var(--color-muted-foreground-dark));
-    --accent: hsl(var(--color-accent-dark));
-    --accent-foreground: hsl(var(--color-accent-foreground-dark));
-    --destructive: hsl(var(--color-destructive-dark));
-    --destructive-foreground: hsl(var(--color-destructive-foreground-dark));
-    --border: hsl(var(--color-border-dark));
-    --input: hsl(var(--color-input-dark));
-    --ring: hsl(var(--color-ring-dark));
+  .dark {
+    --primary: 40 37% 63%;
+    --card: 24 12% 12%;
+    --border: 24 10% 20%;
   }
 
   * {
-    border-color: var(--border);
+    border-color: var(--color-border);
   }
 
   *:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--ring);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 60%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ring) 60%, transparent);
   }
 
   /* Transición fluida claro ↔ oscuro — solo durante el cambio (clase theme-anim de lib/theme.ts) */
@@ -156,29 +151,29 @@
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-weight: 400;
     -webkit-tap-highlight-color: transparent;
     /* Mesh gradient sutil — optimizado móvil (sin fixed) */
     background-image:
-      radial-gradient(600px 400px at 15% -10%, hsl(var(--primary) / 0.12), transparent 60%),
-      radial-gradient(600px 400px at 85% 0%, hsl(var(--primary) / 0.08), transparent 60%);
+      radial-gradient(600px 400px at 15% -10%, hsl(var(--color-primary) / 0.12), transparent 60%),
+      radial-gradient(600px 400px at 85% 0%, hsl(var(--color-primary) / 0.08), transparent 60%);
   }
 
-  :root.dark body {
+  .dark body {
     background-image:
-      radial-gradient(600px 400px at 15% -5%, hsl(var(--primary) / 0.10), transparent 60%),
-      radial-gradient(600px 400px at 85% 10%, hsl(var(--primary) / 0.06), transparent 60%);
+      radial-gradient(600px 400px at 15% -5%, hsl(var(--color-primary) / 0.10), transparent 60%),
+      radial-gradient(600px 400px at 85% 10%, hsl(var(--color-primary) / 0.06), transparent 60%);
   }
 
   @media (max-width: 640px) {
     body,
-    :root.dark body {
-      background-image: radial-gradient(500px 300px at 50% 0%, hsl(var(--primary) / 0.08), transparent 60%);
+    .dark body {
+      background-image: radial-gradient(500px 300px at 50% 0%, hsl(var(--color-primary) / 0.08), transparent 60%);
     }
     /* perf: desactiva backdrop-filter en móvil — evita 13 capas blur en N4100/Mali-G57 — ver CHANGELOG 1.2.0 */
     .glass,
@@ -188,9 +183,9 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    .glass { background: hsl(var(--card) / 0.95) !important; }
-    .glass-strong { background: hsl(var(--card) / 0.98) !important; }
-    .glass-subtle { background: hsl(var(--card) / 0.9) !important; }
+    .glass { background: hsl(var(--color-card) / 0.95) !important; }
+    .glass-strong { background: hsl(var(--color-card) / 0.98) !important; }
+    .glass-subtle { background: hsl(var(--color-card) / 0.9) !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -206,32 +201,35 @@
   }
 
   ::selection {
-    background-color: hsl(var(--primary) / 0.3);
-    color: hsl(var(--foreground));
+    background-color: hsl(var(--color-primary) / 0.3);
+    color: var(--color-foreground);
   }
 }
 
 @layer utilities {
   /* Glassmorfismo: cristal translúcido con brillo superior — la paleta la aportan los tokens */
   .glass {
-    background-color: hsl(var(--card) / 0.4);
+    background-color: hsl(var(--color-card) / 0.4);
     backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border-width: 1px;
-    border-color: hsl(var(--border) / 0.5);
+    border-color: hsl(var(--color-border) / 0.5);
     box-shadow: var(--shadow-glass);
   }
   .glass-strong {
-    background-color: hsl(var(--card) / 0.6);
+    background-color: hsl(var(--color-card) / 0.6);
     backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
     border-width: 1px;
-    border-color: hsl(var(--border) / 0.6);
+    border-color: hsl(var(--color-border) / 0.6);
     box-shadow: var(--shadow-glass-strong);
   }
   .glass-subtle {
-    background-color: hsl(var(--card) / 0.3);
+    background-color: hsl(var(--color-card) / 0.3);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-width: 1px;
-    border-color: hsl(var(--border) / 0.4);
+    border-color: hsl(var(--color-border) / 0.4);
     box-shadow: var(--shadow-glass-subtle);
   }
   .reveal {
