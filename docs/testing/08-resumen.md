@@ -18,7 +18,7 @@ Estado actual de la rama `develop` medido el 2026-09-12. Torre de pruebas en ver
 
 | Nivel | Resultado |
 |---|---|
-| Unit | 24 suites / 91 tests PASS |
+| Unit | 24 suites / 103 tests PASS |
 | Integración | incluida en las 24 (Testing Library) |
 | Sistema | build OK + rutas prerenderizadas (`pnpm build`) |
 | Rendimiento | línea base documentada en `CHANGELOG.md` (perf 0.6-0.7); seguimiento manual |

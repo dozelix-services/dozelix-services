@@ -15,11 +15,11 @@ fecha: 2026-09-12
 
 1. `git checkout develop && git pull`.
 2. `pnpm install` si cambió `pnpm-lock.yaml`.
-3. `pnpm test:run` — verifica 24 suites / 91 tests.
+3. `pnpm test:run` — verifica 24 suites / 103 tests.
 4. Si hay fallos: crear/actualizar incidente en [07](07-incidentes.md) antes de corregir.
-5. `pnpm lint` — ESLint + `jsx-a11y`.
+5. `pnpm lint` — Oxlint (vía Vite+).
 
-**Entorno:** Node ≥ 20, `happy-dom 20`, `pool:forks maxConcurrency:2` (`vitest.config.ts:12`).
+**Entorno:** Node ≥ 20, `happy-dom 20`, `pool:forks maxConcurrency:2` (`vite.config.ts:12`).
 
 **Criterio de salida:** 100% PASS + lint limpio.
 
@@ -32,7 +32,7 @@ fecha: 2026-09-12
 
 **Entorno:** `ubuntu-latest`.
 
-**Criterio de salida:** thresholds `vitest.config.ts:32` cumplidos (70/70/65/70); si `typecheck` o `build` fallan, PR bloqueado.
+**Criterio de salida:** thresholds `vite.config.ts:32` cumplidos (70/70/65/70); si `typecheck` o `build` fallan, PR bloqueado.
 
 ## P-03 — Verificación de nivel sistema (manual)
 

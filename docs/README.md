@@ -7,7 +7,7 @@
 
 | Dato | Valor |
 |---|---|
-| Stack | Next.js 16 App Router + React 19 + TS 5 + Tailwind 3.4 + `cva`/`cn` + Cal.com + Plausible |
+| Stack | Next.js 16 App Router + React 19 + TS 5 + Tailwind 4 + `cva`/`cn` + Cal.com + Plausible |
 | Servicios | 6 (incluye Pentesting & Hackeo Ético) |
 | Tests | 91 (24 suites Vitest, threshold 70%), cobertura stmts 86.73% |
 | Testing ISO | [docs/testing/](testing/README.md) — ISO/IEC/IEEE 29119-3 (compat. 829), 8 docs |

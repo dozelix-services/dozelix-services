@@ -20,7 +20,7 @@ Solo marca tipográfica, siempre visible (antes oculta en móvil). Consecuencia:
 
 ## ADR-05 — `_disabled/` y `ProjectCardCompact` eliminados (2026-09)
 
-Código muerto (0 imports). Consecuencia: limpieza de ignores en ESLint/Vitest.
+Código muerto (0 imports). Consecuencia: limpieza de ignores en Oxlint/Vitest.
 
 ## ADR-06 — `IconBox` unificado (2026-09)
 

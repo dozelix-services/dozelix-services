@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect } from "vite-plus/test"
 import { proxy, config } from "@/proxy"
 import { NextRequest } from "next/server"
 

@@ -23,7 +23,7 @@ src/
 
 ## Dependencias (`package.json`)
 
-Next 16, React 19, Tailwind 3.4, `lucide-react`, `@calcom/embed-react`, `@vercel/og`, `class-variance-authority`, `clsx` + `tailwind-merge`. Tests: Vitest 4 + happy-dom + Testing Library (92 tests, threshold 70%). Sin `@base-ui/react` (removido), sin Playwright.
+Next 16, React 19, Tailwind 4, `lucide-react`, `@calcom/embed-react`, `@vercel/og`, `class-variance-authority`, `clsx` + `tailwind-merge`. Tests: Vitest 5 + happy-dom + Testing Library (103 tests, threshold 70%). Sin `@base-ui/react` (removido), sin Playwright.
 
 ## Principios
 

@@ -30,7 +30,7 @@ jobs:
         if: ${{ matrix.task == 'build' }}
         run: pnpm build
 
-      - name: Run ESLint
+      - name: Run Oxlint
         if: ${{ matrix.task == 'lint' }}
         run: pnpm lint
 

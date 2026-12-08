@@ -20,7 +20,7 @@ Verificar la **unidad mínima en aislamiento**: funciones de `src/lib/`, datos d
 
 **Herramientas/entorno:**
 
-- Vitest 4 (`vitest.config.ts:5`), entorno `happy-dom 20`, `globals: true`.
+- Vitest 5 (`vite.config.ts:5`), entorno `happy-dom 20`, `globals: true`.
 - Mocks globales en `vitest.setup.ts:1`: `next/font`, `next/image`, `next/link`, `next/navigation`, `@vercel/og`, `@calcom/embed-react`, `matchMedia`, `IntersectionObserver`, `ResizeObserver`, `localStorage`.
 
 **Agrupación por módulo (data del glob `src/**/__tests__/*.{test,spec}.{ts,tsx}`):**
@@ -42,7 +42,7 @@ Verificar la **unidad mínima en aislamiento**: funciones de `src/lib/`, datos d
 ## 4. Criterios específicos
 
 - **Entrada:** sin state global roto; mock de `next/*` presente en setup.
-- **Salida:** coverage ≥ 70% global (`vitest.config.ts:32`); 100% PASS de suites de nivel.
+- **Salida:** coverage ≥ 70% global (`vite.config.ts:32`); 100% PASS de suites de nivel.
 
 ## 5. Casos aplicables (usar índice en [03](03-casos-prueba.md))
 

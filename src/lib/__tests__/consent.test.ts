@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from "vitest"
+import { describe, it, expect, beforeEach, vi } from "vite-plus/test"
 import { readConsent, writeConsent, STORAGE_KEY, type Consent } from "../consent"
 
 describe("consent lib", () => {

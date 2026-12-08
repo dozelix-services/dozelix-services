@@ -28,7 +28,7 @@ Gama cubierta por el plan, alineada a los niveles de `docs/modulos/00-resumen.md
 
 - `AGENTS.md` — convenciones, ramas, comandos.
 - `docs/README.md`, `docs/modulos/02-escenarios.md` (E1–E4), `docs/modulos/06-fisica.md` (CSP/deploy).
-- `package.json` scripts, `vitest.config.ts`, `vitest.setup.ts`, `.github/workflows/ci.yml`.
+- `package.json` scripts, `vite.config.ts`, `vitest.setup.ts`, `.github/workflows/ci.yml`.
 - Norma ISO/IEC/IEEE 29119-3:2021 (compat. IEEE 829-2008).
 
 ## 4. Objetivos de calidad (Quality Objective)
@@ -42,7 +42,7 @@ Gama cubierta por el plan, alineada a los niveles de `docs/modulos/00-resumen.md
 | Compilación TypeScript | `pnpm build` | OK sin errores |
 | Lint | `pnpm lint` | OK sin errores |
 
-Umbrales definidos en `vitest.config.ts:32`. Estado actual supera el objetivo (ver [08](08-resumen.md)).
+Umbrales definidos en `vite.config.ts:32`. Estado actual supera el objetivo (ver [08](08-resumen.md)).
 
 ## 5. Estrategia de prueba (Test Strategy)
 
@@ -63,7 +63,7 @@ Tres niveles, detallados cada uno en su `Level Test Plan`:
 **Salida (Exit) de un nivel:**
 
 - 100% de casos del nivel ejecutados con `PASS` (o `FAIL` con `INC` registrado).
-- Cobertura ≥ threshold de `vitest.config.ts:32`.
+- Cobertura ≥ threshold de `vite.config.ts:32`.
 - Sin incidentes `bloqueante` abiertos.
 
 ## 7. Recursos (Resources)
@@ -79,7 +79,7 @@ Tres niveles, detallados cada uno en su `Level Test Plan`:
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| N4100 4GB → runs lentos | Tiempo CI/local | `pool:forks maxConcurrency:2` (`vitest.config.ts:12`) |
+| N4100 4GB → runs lentos | Tiempo CI/local | `pool:forks maxConcurrency:2` (`vite.config.ts:12`) |
 | Docs desincronizadas con código | Trazabilidad inválida | Regla: PR con `src/` actualiza `03`/`trazabilidad` |
 | Dependencia de Cal.com/Plausible | Smoke en rojo sin culpa propia | Separar mocks (`vitest.setup.ts:61`) y marcar como integración externa |
 | Norma obsoleta 829 | Confusión académica | Alias 829 ↔ 29119-3 en este plan |

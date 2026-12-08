@@ -16,4 +16,4 @@ Landing (`/`) = Hero + Servicios + FAQ + CTA. Foco: **conversión a citas Cal.co
 
 ## Stack
 
-Next.js 16 + React 19 + TS 5 + Tailwind 3.4 + `cva`/`cn` + `lucide-react` + `@calcom/embed-react` + Plausible + Vercel. Sin `@base-ui/react`. Tests: Vitest 92, threshold 70%.
+Next.js 16 + React 19 + TS 5 + Tailwind 4 + `cva`/`cn` + `lucide-react` + `@calcom/embed-react` + Plausible + Vercel. Sin `@base-ui/react`. Tests: Vitest 103, threshold 70%.

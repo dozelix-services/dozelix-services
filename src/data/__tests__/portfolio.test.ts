@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect } from "vite-plus/test"
 import { proyectos } from "../portfolio/proyectos"
 import { skills } from "../portfolio/skills"
 
@@ -27,6 +27,16 @@ describe("proyectos", () => {
     for (const p of destacados) {
       expect(p.problem.length).toBeGreaterThan(10)
       expect(p.result.length).toBeGreaterThan(10)
+    }
+  })
+
+  it("tiene orden único y categoría válida", () => {
+    const categorias = ["web", "cli", "infra", "servicios"]
+    expect(new Set(proyectos.map((p) => p.order)).size).toBe(proyectos.length)
+    for (const p of proyectos) {
+      expect(categorias).toContain(p.category)
+      expect(p.role).toBeTruthy()
+      expect(p.context).toBeTruthy()
     }
   })
 })

@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
-import { Container } from "@/components/ui/Container"
-import { SectionTitle } from "@/components/sections/SectionTitle"
-import { ProjectCard } from "@/components/sections/ProjectCard"
-import { SkillsGrid } from "@/components/sections/SkillsGrid"
-import { ProcessSection } from "@/components/sections/ProcessSection"
-import { Button } from "@/components/ui/button"
-import { proyectos } from "@/data/portfolio/proyectos"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { Container } from "@/components/ui/Container"
+import { Button } from "@/components/ui/button"
+import { SectionTitle } from "@/components/sections/SectionTitle"
+import { SkillsGrid } from "@/components/sections/SkillsGrid"
+import { ProcessSection } from "@/components/sections/ProcessSection"
+import { ProjectGrid } from "@/components/portfolio/ProjectGrid"
+import { proyectos } from "@/data/portfolio/proyectos"
 import { siteConfig } from "@/data/site"
 
 export const metadata: Metadata = {
@@ -39,35 +39,60 @@ export const metadata: Metadata = {
   },
 }
 
-export default function Portafolio() {
-  const destacados = proyectos.filter((p) => p.featured)
+const stats = [
+  { value: proyectos.length, label: "Proyectos" },
+  { value: proyectos.filter((p) => p.status === "ACTIVE").length, label: "En producción" },
+  { value: new Set(proyectos.map((p) => p.category)).size, label: "Categorías" },
+]
 
+export default function Portafolio() {
   return (
     <main>
-      <section className="py-20 md:py-32 bg-transparent">
+      <section className="py-20 md:py-32">
         <Container>
           <div className="max-w-3xl space-y-8">
             <SectionTitle>Portafolio</SectionTitle>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-              Proyectos que{" "}
-              <span className="text-primary">resuelven problemas</span>
+            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+              Proyectos que <span className="text-primary">resuelven problemas</span>
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               Cada proyecto nace de una necesidad real. No se trata de agregar por agregar, sino
-              de construir soluciones que funcionan.
+              de construir soluciones que funcionan y se sostienen en el tiempo.
             </p>
+
+            <dl className="grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3">
+              {stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-border/40 bg-card/30 px-4 py-3 backdrop-blur-md"
+                >
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {stat.label}
+                  </dt>
+                  <dd className="mt-1 text-2xl font-bold tabular-nums text-foreground">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </Container>
       </section>
 
-      <section className="py-20 md:py-28 bg-card/20 backdrop-blur-md border-y border-border">
+      <section className="border-y border-border bg-card/20 py-20 backdrop-blur-md md:py-28">
         <Container>
-          <SectionTitle>Proyectos Destacados</SectionTitle>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <SectionTitle>Proyectos</SectionTitle>
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Los destacados aparecen primero. Filtra por tipo de solución para ver solo lo que
+                te interesa.
+              </p>
+            </div>
+          </div>
 
-          <div className="grid gap-6 mt-8 md:grid-cols-2">
-            {destacados.map((proyecto) => (
-              <ProjectCard key={proyecto.slug} proyecto={proyecto} />
-            ))}
+          <div className="mt-8">
+            <ProjectGrid proyectos={proyectos} />
           </div>
         </Container>
       </section>
@@ -75,16 +100,16 @@ export default function Portafolio() {
       <SkillsGrid />
       <ProcessSection />
 
-      <section className="py-20 md:py-28 bg-transparent">
+      <section className="bg-transparent py-20 md:py-28">
         <Container>
-          <div className="max-w-3xl mx-auto text-center space-y-8">
+          <div className="mx-auto max-w-3xl space-y-8 text-center">
             <SectionTitle>Trabajemos Juntos</SectionTitle>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               ¿Tienes un problema similar? Hablemos y descubramos cómo puedo ayudarte a
               resolverlo.
             </p>
             <Link href="/contacto">
-              <Button size="lg" className="gap-2 mx-auto">
+              <Button size="lg" className="mx-auto gap-2">
                 Contactarme
                 <ArrowRight className="size-4" />
               </Button>

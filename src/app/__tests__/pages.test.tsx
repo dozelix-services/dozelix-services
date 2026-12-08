@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect } from "vite-plus/test"
 import { render, screen } from "@testing-library/react"
 import Home from "../page"
 import Servicios from "../servicios/page"
@@ -47,9 +47,10 @@ describe("Portafolio page", () => {
   it("renderiza portafolio H1 y proyectos", () => {
     render(<Portafolio />)
     expect(screen.getByRole("heading", { level: 1, name: /proyectos/i })).toBeInTheDocument()
-    expect(screen.getByText("Proyectos Destacados")).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 2, name: "Proyectos" })).toBeInTheDocument()
+    expect(screen.getByRole("group", { name: /filtrar proyectos/i })).toBeInTheDocument()
     // al menos un proyecto conocido
-    expect(screen.getByText("dozelix Services")).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 3, name: "dozelix Services" })).toBeInTheDocument()
   })
 
   it("metadata canonical /portafolio", () => {
