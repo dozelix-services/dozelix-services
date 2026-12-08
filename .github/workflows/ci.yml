@@ -22,7 +22,7 @@ jobs:
         task: [build, lint, test, typecheck]
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - uses: ./.github/actions/setup
 
@@ -44,7 +44,7 @@ jobs:
 
       - name: Upload coverage artifact
         if: ${{ matrix.task == 'test' && always() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-report
           path: coverage/
