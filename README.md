@@ -16,8 +16,8 @@ Desarrollo web y de software pragmático, rápido y sin complicaciones. Next.js 
 - **Framework**: Next.js 16 (App Router)
 - **UI**: React 19, shadcn/ui, Tailwind CSS 4
 - **Language**: TypeScript 5 (strict)
-- **Toolchain**: Vite+ (Vitest 5, Oxlint, Oxfmt)
-- **Testing**: Vitest 5 + Testing Library
+- **Toolchain**: Vitest 4 + Vite + ESLint
+- **Testing**: Vitest 4 + Testing Library
 - **Deploy**: Vercel
 - **Package Manager**: pnpm 9
 
@@ -26,12 +26,11 @@ Desarrollo web y de software pragmático, rápido y sin complicaciones. Next.js 
 ```bash
 pnpm dev            # Desarrollo local (http://localhost:3000)
 pnpm build          # Build de producción
-pnpm lint           # Oxlint (vía Vite+)
-pnpm test           # Vitest watch (vía Vite+)
+pnpm lint           # ESLint
+pnpm test           # Vitest watch
 pnpm test:run       # Vitest run
 pnpm test:coverage  # Coverage con thresholds
-pnpm check          # Formato + lint + tipos (requiere CPU con AVX)
-pnpm format         # Oxfmt (requiere CPU con AVX)
+pnpm typecheck      # TypeScript
 ```
 
 ## Estructura

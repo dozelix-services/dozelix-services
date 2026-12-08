@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vite-plus/test"
+import { describe, it, expect, vi } from "vitest"
 import { render, screen } from "@testing-library/react"
 import { MobileBottomNav } from "../MobileBottomNav"
 import * as nav from "next/navigation"

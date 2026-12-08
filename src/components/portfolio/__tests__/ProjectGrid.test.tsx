@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vite-plus/test"
+import { describe, it, expect } from "vitest"
 import { render, screen, fireEvent, within } from "@testing-library/react"
 import { ProjectGrid } from "../ProjectGrid"
 import { proyectos } from "@/data/portfolio/proyectos"

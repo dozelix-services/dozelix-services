@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vite-plus/test"
+import { describe, it, expect, beforeEach } from "vitest"
 import { render, waitFor } from "@testing-library/react"
 import { Analytics } from "../Analytics"
 import { STORAGE_KEY } from "@/lib/consent"

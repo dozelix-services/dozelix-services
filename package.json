@@ -8,14 +8,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "vp lint",
-    "test": "vp test",
-    "test:run": "vp test run",
-    "test:coverage": "vp test run --coverage",
-    "test:ci": "vp test run --coverage --reporter=default --reporter=junit --outputFile.junit=coverage/junit.xml --reporter=json --outputFile.json=coverage/test-results.json",
+    "lint": "eslint .",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:ci": "vitest run --coverage --reporter=default --reporter=junit --outputFile.junit=coverage/junit.xml --reporter=json --outputFile.json=coverage/test-results.json",
     "typecheck": "tsc --noEmit",
-    "check": "vp check",
-    "format": "vp fmt",
     "prepare": "husky",
     "deploy": "pnpm dlx vercel --prod"
   },
@@ -32,6 +30,8 @@
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.6",
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -39,9 +39,18 @@
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
-    "@vitest/coverage-v8": "catalog:",
+    "@typescript-eslint/parser": "^8.67.0",
+    "@vitest/coverage-v8": "^4.1.11",
     "autoprefixer": "^10.4.18",
     "axe-core": "^4.12.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.4",
+    "globals": "^17.9.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "jsdom": "^27.4.0",
@@ -49,9 +58,8 @@
     "postcss": "^8.5.23",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.9.3",
-    "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:",
+    "typescript-eslint": "^8.67.0",
+    "vitest": "^4.1.11",
     "vitest-axe": "^0.1.0"
   },
   "pnpm": {
@@ -71,19 +79,7 @@
       "browserslist@<4.28.7": "4.29.6",
       "baseline-browser-mapping@<2.11.0": "2.11.43",
       "ws@<8.23.0": "8.23.1",
-      "fflate@<0.7.5": "0.7.5",
-      "vite@*": "npm:@voidzero-dev/vite-plus-core@8.4.0",
-      "vitest@*": "5.1.2"
-    },
-    "peerDependencyRules": {
-      "allowAny": [
-        "vite",
-        "vitest"
-      ],
-      "allowedVersions": {
-        "vite": "*",
-        "vitest": "*"
-      }
+      "fflate@<0.7.5": "0.7.5"
     }
   }
 }

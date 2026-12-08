@@ -17,9 +17,9 @@ fecha: 2026-09-12
 2. `pnpm install` si cambió `pnpm-lock.yaml`.
 3. `pnpm test:run` — verifica 24 suites / 103 tests.
 4. Si hay fallos: crear/actualizar incidente en [07](07-incidentes.md) antes de corregir.
-5. `pnpm lint` — Oxlint (vía Vite+).
+5. `pnpm lint` — ESLint.
 
-**Entorno:** Node ≥ 20, `happy-dom 20`, `pool:forks maxConcurrency:2` (`vite.config.ts:12`).
+**Entorno:** Node ≥ 20, `happy-dom`, `pool:forks maxConcurrency:2` (`vitest.config.ts`).
 
 **Criterio de salida:** 100% PASS + lint limpio.
 

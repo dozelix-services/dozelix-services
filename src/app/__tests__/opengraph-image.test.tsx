@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vite-plus/test"
+import { describe, it, expect, vi } from "vitest"
 
 // before importing, mock @vercel/og to capture args
 const mockImageResponse = vi.fn((element: unknown, options: unknown) => ({

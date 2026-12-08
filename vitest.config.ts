@@ -1,4 +1,4 @@
-import { defineConfig } from "vite-plus"
+import { defineConfig } from "vitest/config"
 import path from "node:path"
 
 export default defineConfig({
@@ -24,7 +24,11 @@ export default defineConfig({
         "src/app/contacto/ContactoClient.tsx",
         "src/app/opengraph-image.tsx",
       ],
-      exclude: ["src/**/*.d.ts", "src/types/**", "src/assets/**"],
+      exclude: [
+        "src/**/*.d.ts",
+        "src/types/**",
+        "src/assets/**",
+      ],
       thresholds: {
         lines: 70,
         functions: 70,
@@ -37,12 +41,5 @@ export default defineConfig({
     alias: {
       "@": path.resolve(import.meta.dirname, "./src"),
     },
-  },
-  lint: {
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    // typeAware/typeCheck requieren tsgo (AVX); este equipo no lo soporta.
-    // Los tipos se validan con `pnpm typecheck` (tsc). Activar en CI si se desea.
-    options: { typeAware: false, typeCheck: false },
   },
 })
