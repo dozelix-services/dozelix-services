@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Container } from "@/components/ui/Container"
-import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 const links = [
   { href: "/portafolio", label: "Portafolio" },
@@ -46,7 +45,6 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-          <ThemeToggle />
         </div>
       </Container>
     </header>

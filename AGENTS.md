@@ -28,8 +28,8 @@ pnpm deploy        # pnpm dlx vercel --prod (solo con pedido explícito)
 - Rutas: `/`, `/servicios`, `/sobre-mi`, `/portafolio`, `/contacto`, `/privacidad`, `/terminos`, `/gracias`; más archivos especiales de Next (`manifest.ts`, `robots.ts`, `sitemap.ts`, `opengraph-image.tsx`, `llms.txt/route.ts`).
 - Contenido estático tipado en `src/data/` (`site.ts` es la fuente de URL/título/email/social del metadata); labels y orden del portafolio en `src/lib/portfolio.ts`. Alias `@/*` → `src/*` (en `tsconfig.json` y `vitest.config.ts`).
 - UI propia en `src/components/ui/` (`button.tsx` en minúscula, `cva` + `cn()` de `src/lib/utils.ts`, iconos `lucide-react`). No hay `@radix`/`@base-ui`; `components.json` y el README dicen «shadcn/ui» pero no instales esa stack ni confíes en su `rsc: false`: hay Server Components reales.
-- Estilos: Tailwind 4 CSS-first en `src/css/main.css` (sin `tailwind.config.js`). Tokens HSL cálidos H45 en `@theme`; tema oscuro = única clase `.dark` en `<html>` (ausencia = claro) vía `@custom-variant`. Usar tokens (`bg-background`, `text-primary`, …), no hex sueltos. En móvil (≤640px) el CSS desactiva `backdrop-filter`/glass por perf: no reintroducir blur en móvil.
-- Tema: el script inline de `layout.tsx` lee `dozelix:theme` antes del primer paint (con `suppressHydrationWarning` en `<html>`); la lógica interactiva vive en `src/lib/theme.ts`. Tocar uno sin el otro rompe FOUC/hidratación.
+- Estilos: Tailwind 4 CSS-first en `src/css/main.css` (sin `tailwind.config.js`). Paleta única experimental azul rey + verde jade en `@theme` (sin modo oscuro). Usar tokens (`bg-background`, `text-primary-strong` para texto, …), no hex sueltos. En móvil (≤640px) el CSS desactiva `backdrop-filter`/glass por perf: no reintroducir blur en móvil.
+- Tema: único y fijo (sin toggle). La paleta vive solo en los tokens de `@theme` en `src/css/main.css`; el sistema claro/oscuro se desactivó del código el 2026-12-11 — si vuelve, hacerlo como bloque completo (tokens `.dark` + script inline en `layout.tsx` + toggle).
 
 ## Servicios externos
 

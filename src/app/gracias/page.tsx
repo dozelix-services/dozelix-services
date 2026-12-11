@@ -29,7 +29,7 @@ export default function Gracias() {
     <section className="py-20 md:py-28 bg-transparent min-h-[70vh] min-h-[70dvh] flex items-center">
       <Container>
         <div className="max-w-2xl mx-auto text-center space-y-8">
-          <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-green-500/15 border border-green-500/20 text-green-700 dark:text-green-400 shadow-sm">
+          <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-green-500/15 border border-green-500/20 text-green-700 shadow-sm">
             <CheckCircle2 className="size-10" />
           </div>
 

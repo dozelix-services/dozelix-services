@@ -8,16 +8,11 @@ const css = readFileSync(join(process.cwd(), "src/css/main.css"), "utf8")
 
 type HSL = [number, number, number]
 
-function tokens(name: string): HSL[] {
-  const re = new RegExp(`--color-${name}:\\s*hsl\\((\\d+)\\s+(\\d+)%\\s+(\\d+)%\\)`, "g")
-  return [...css.matchAll(re)].map((m) => [Number(m[1]), Number(m[2]), Number(m[3])])
-}
-
-function token(name: string, modeIndex: number): HSL {
-  const found = tokens(name)
-  const value = found[modeIndex] ?? found[0]
-  if (!value) throw new Error(`Token --color-${name} no encontrado en main.css`)
-  return value
+function token(name: string): HSL {
+  const re = new RegExp(`--color-${name}:\\s*hsl\\((\\d+)\\s+(\\d+)%\\s+(\\d+)%\\)`)
+  const match = css.match(re)
+  if (!match) throw new Error(`Token --color-${name} no encontrado en main.css`)
+  return [Number(match[1]), Number(match[2]), Number(match[3])]
 }
 
 function luminance([h, s, l]: HSL): number {
@@ -45,20 +40,23 @@ function contrast(a: HSL, b: HSL): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
 }
 
-const TEXT_TOKENS = ["foreground", "muted-foreground", "primary-strong", "destructive-strong"]
+const TEXT_TOKENS = [
+  "foreground",
+  "muted-foreground",
+  "primary-strong",
+  "secondary-strong",
+  "destructive-strong",
+]
 const SURFACES = ["background", "card"]
 
-describe.each([
-  { mode: "claro", modeIndex: 0 },
-  { mode: "oscuro", modeIndex: 1 },
-])("contraste AA en modo $mode", ({ modeIndex }) => {
+describe("contraste AA de la paleta única", () => {
   it.each(TEXT_TOKENS)("%s sobre background y card ≥ 4.5:1", (name) => {
     for (const surface of SURFACES) {
-      expect(contrast(token(name, modeIndex), token(surface, modeIndex))).toBeGreaterThanOrEqual(4.5)
+      expect(contrast(token(name), token(surface))).toBeGreaterThanOrEqual(4.5)
     }
   })
 
   it("ring sobre background ≥ 3:1 (indicador no-texto)", () => {
-    expect(contrast(token("ring", modeIndex), token("background", modeIndex))).toBeGreaterThanOrEqual(3)
+    expect(contrast(token("ring"), token("background"))).toBeGreaterThanOrEqual(3)
   })
 })

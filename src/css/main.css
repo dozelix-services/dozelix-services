@@ -4,33 +4,31 @@
 @source "../components";
 @source "../lib";
 
-/* Modo oscuro por clase en <html> — única clase, ausencia = claro */
-@custom-variant dark (&:is(.dark *));
-
 @theme {
-  /* Paleta monocromática cálida H45 — solo varía luz/saturación */
-  --color-background: hsl(45 20% 94%);
-  --color-foreground: hsl(45 14% 15%);
-  --color-card: hsl(45 18% 91%);
-  --color-card-foreground: hsl(45 14% 15%);
-  --color-popover: hsl(45 18% 91%);
-  --color-popover-foreground: hsl(45 14% 15%);
-  --color-primary: hsl(45 30% 60%);
-  /* Tinta legible sobre fondos claros (AA ≥4.5:1): el primary 60% solo sirve como relleno */
-  --color-primary-strong: hsl(45 30% 35%);
-  --color-primary-foreground: hsl(45 14% 10%);
-  --color-secondary: hsl(45 12% 32%);
-  --color-secondary-foreground: hsl(45 15% 97%);
-  --color-muted: hsl(45 14% 88%);
-  --color-muted-foreground: hsl(45 12% 38%);
-  --color-accent: hsl(45 16% 72%);
-  --color-accent-foreground: hsl(45 14% 16%);
+  /* Paleta experimental: azul rey (H224) + verde jade (H164), neutros azulados */
+  --color-background: hsl(222 32% 96%);
+  --color-foreground: hsl(222 24% 13%);
+  --color-card: hsl(222 30% 93%);
+  --color-card-foreground: hsl(222 24% 13%);
+  --color-popover: hsl(222 30% 93%);
+  --color-popover-foreground: hsl(222 24% 13%);
+  --color-primary: hsl(224 72% 50%);
+  /* Tinta legible sobre fondos claros (AA ≥4.5:1): el primary solo relleno/blanco encima */
+  --color-primary-strong: hsl(224 72% 37%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(164 40% 34%);
+  --color-secondary-strong: hsl(164 38% 30%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  --color-muted: hsl(222 18% 89%);
+  --color-muted-foreground: hsl(222 14% 40%);
+  --color-accent: hsl(164 38% 83%);
+  --color-accent-foreground: hsl(164 45% 22%);
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-strong: hsl(0 84% 40%);
   --color-destructive-foreground: hsl(0 0% 100%);
-  --color-border: hsl(45 12% 82%);
-  --color-input: hsl(45 12% 82%);
-  --color-ring: hsl(45 30% 35%);
+  --color-border: hsl(222 16% 84%);
+  --color-input: hsl(222 16% 84%);
+  --color-ring: hsl(224 72% 37%);
 
   /* Radius */
   --radius: 1.25rem;
@@ -61,45 +59,13 @@
   }
 }
 
-/* Modo oscuro: única clase .dark en <html> — la ausencia de .dark significa claro */
-.dark {
-  color-scheme: dark;
-  --color-background: hsl(45 10% 8%);
-  --color-foreground: hsl(45 12% 92%);
-  --color-card: hsl(45 10% 12%);
-  --color-card-foreground: hsl(45 12% 92%);
-  --color-popover: hsl(45 10% 12%);
-  --color-popover-foreground: hsl(45 12% 92%);
-  --color-primary: hsl(45 28% 62%);
-  --color-primary-strong: hsl(45 28% 62%);
-  --color-primary-foreground: hsl(45 10% 8%);
-  --color-secondary: hsl(45 10% 20%);
-  --color-secondary-foreground: hsl(45 12% 92%);
-  --color-muted: hsl(45 10% 18%);
-  --color-muted-foreground: hsl(45 10% 68%);
-  --color-accent: hsl(45 14% 42%);
-  --color-accent-foreground: hsl(45 12% 92%);
-  --color-destructive: hsl(0 62% 30%);
-  --color-destructive-strong: hsl(0 72% 70%);
-  --color-destructive-foreground: hsl(45 12% 92%);
-  --color-border: hsl(45 10% 20%);
-  --color-input: hsl(45 10% 20%);
-  --color-ring: hsl(45 28% 62%);
-}
-
 @layer base {
   :root {
     color-scheme: light;
     /* Alias HSL desnudo — usados en atributos SVG inline (HeroDecor.tsx) */
-    --primary: 45 30% 60%;
-    --card: 45 18% 91%;
-    --border: 45 12% 82%;
-  }
-
-  .dark {
-    --primary: 45 28% 62%;
-    --card: 45 10% 12%;
-    --border: 45 10% 20%;
+    --primary: 224 72% 50%;
+    --card: 222 30% 93%;
+    --border: 222 16% 84%;
   }
 
   * {
@@ -109,29 +75,6 @@
   *:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ring) 85%, transparent);
-  }
-
-  /* Transición fluida claro ↔ oscuro — solo durante el cambio (clase theme-anim de lib/theme.ts) */
-  html.theme-anim :where(*, *::before, *::after) {
-    transition:
-      background-color 450ms ease,
-      border-color 450ms ease,
-      color 300ms ease,
-      fill 450ms ease,
-      stroke 450ms ease !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html.theme-anim :where(*, *::before, *::after) {
-      transition: none !important;
-    }
-  }
-
-  /* En móvil la transición de tema es más corta (perf gama baja) */
-  @media (max-width: 640px) {
-    html.theme-anim :where(*, *::before, *::after) {
-      transition-duration: 200ms !important;
-    }
   }
 
   html {
@@ -153,15 +96,8 @@
       radial-gradient(600px 400px at 85% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 60%);
   }
 
-  .dark body {
-    background-image:
-      radial-gradient(600px 400px at 15% -5%, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 60%),
-      radial-gradient(600px 400px at 85% 10%, color-mix(in oklab, var(--color-primary) 6%, transparent), transparent 60%);
-  }
-
   @media (max-width: 640px) {
-    body,
-    .dark body {
+    body {
       background-image: radial-gradient(500px 300px at 50% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 60%);
     }
     /* perf: desactiva backdrop-filter en móvil — evita capas blur en N4100/Mali-G57 — ver CHANGELOG 1.2.0 */
@@ -177,9 +113,6 @@
   @media (prefers-reduced-motion: reduce) {
     .animate-pulse-glow {
       animation: none;
-    }
-    .theme-toggle-icon {
-      transition: none !important;
     }
     .reveal {
       opacity: 1 !important;

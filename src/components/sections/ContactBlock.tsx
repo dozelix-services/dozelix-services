@@ -28,7 +28,7 @@ export function ContactBlock({ icon, title, value, href, isLink = false }: Conta
           height={24}
           loading="lazy"
           decoding="async"
-          className="size-6 object-contain dark:invert"
+          className="size-6 object-contain"
         />
       </IconBox>
       <div>

@@ -6,11 +6,8 @@ import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f1ed" },
-    { media: "(prefers-color-scheme: dark)", color: "#161512" },
-  ],
-  colorScheme: "light dark",
+  themeColor: [{ color: "#f2f3f8" }],
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 }
@@ -141,40 +138,10 @@ const jsonLd = {
   ],
 }
 
-const themeScript = `
-  (function() {
-    var root = document.documentElement
-    var theme = 'light'
-    try {
-      var stored = localStorage.getItem('dozelix:theme')
-      theme = stored === 'light' || stored === 'dark'
-        ? stored
-        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    } catch (_) {
-      // Sin storage (bloqueado/privado): manda el sistema, no claro fijo
-      try {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-      } catch (__) {
-        theme = 'light'
-      }
-    }
-    root.classList.toggle('dark', theme === 'dark')
-    root.style.colorScheme = theme
-    try {
-      var meta = document.querySelector('meta[name="theme-color"]')
-      if (meta) {
-        meta.removeAttribute('media')
-        meta.content = theme === 'dark' ? '#161512' : '#f3f1ed'
-      }
-    } catch (_) {}
-  })()
-`
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" dir="ltr" suppressHydrationWarning>
+    <html lang="es-CL" dir="ltr">
       <head>
-        <script key="theme-script" dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           key="jsonld-script"
           type="application/ld+json"

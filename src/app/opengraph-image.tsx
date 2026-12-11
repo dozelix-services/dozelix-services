@@ -16,7 +16,7 @@ export default function OGImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#12100e",
+          background: "#12151c",
           position: "relative",
           overflow: "hidden",
         }}
@@ -29,7 +29,7 @@ export default function OGImage() {
             width: 500,
             height: 500,
             borderRadius: "50%",
-            background: "rgba(194, 185, 128, 0.08)",
+            background: "rgba(101, 137, 236, 0.10)",
             filter: "blur(80px)",
           }}
         />
@@ -41,7 +41,7 @@ export default function OGImage() {
             width: 400,
             height: 400,
             borderRadius: "50%",
-            background: "rgba(0, 139, 139, 0.06)",
+            background: "rgba(110, 207, 181, 0.08)",
             filter: "blur(80px)",
           }}
         />
@@ -53,12 +53,12 @@ export default function OGImage() {
             width: 100,
             height: 100,
             borderRadius: 24,
-            background: "#C2B980",
-            color: "#12100e",
+            background: "#2455db",
+            color: "#ffffff",
             fontSize: 48,
             fontWeight: 900,
             marginBottom: 24,
-            boxShadow: "0 0 40px rgba(194, 185, 128, 0.3)",
+            boxShadow: "0 0 40px rgba(36, 85, 219, 0.35)",
           }}
         >
           D
@@ -71,16 +71,16 @@ export default function OGImage() {
             fontSize: 60,
             fontWeight: 800,
             letterSpacing: "-0.02em",
-            color: "#f5f2ed",
+            color: "#eef1f8",
           }}
         >
           <span>dozelix</span>
-          <span style={{ color: "#C2B980" }}>Services</span>
+          <span style={{ color: "#6ecfb5" }}>Services</span>
         </div>
         <div
           style={{
             fontSize: 22,
-            color: "#a8a29e",
+            color: "#9aa5b8",
             marginTop: 16,
             letterSpacing: "0.15em",
             textTransform: "uppercase",
@@ -102,15 +102,15 @@ export default function OGImage() {
               display: "flex",
               gap: 16,
               alignItems: "center",
-              color: "#C2B980",
+              color: "#6589ec",
             }}
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2B980" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6589ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
               <path d="M12 8v4" />
               <path d="M12 16h.01" />
             </svg>
-            <span style={{ fontSize: 16, color: "#a8a29e", letterSpacing: "0.1em" }}>
+            <span style={{ fontSize: 16, color: "#9aa5b8", letterSpacing: "0.1em" }}>
               next.js · react · typescript · tailwind
             </span>
           </div>
