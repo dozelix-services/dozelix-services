@@ -1,138 +1,60 @@
 # dozelix Services
 
-Portafolio profesional — Next.js 16 App Router + React 19 + TypeScript 5 + Tailwind CSS 4.
-
-## Stack (verificado contra package.json y código)
-
-- **Framework**: Next.js 16 (App Router); `next dev`/`next build` son el runtime y build web
-- **Toolchain**: Vitest 4 + Vite + ESLint; testing config en `vitest.config.ts`, lint config en `eslint.config.js`
-- **UI**: `lucide-react` iconos, `Button` nativo (`cva` + `cn`), sin `@base-ui/react` (removido 1.3.0)
-- **Estilo**: Tailwind 4.0 (oxide, CSS-first) + PostCSS, `--radius: 1.25rem`, sombras activas
-- **Paleta**: Tonos tierra cálidos — primario `hsl(40 37% 63%)` (oro/beige), fondos neutros
-- **Fuente**: JetBrains Mono vía `next/font/google` — `sans` principal (2026-08-31), variante light + toggle oscuro/claro activo
-- **Tests**: Vitest 4 + happy-dom + Testing Library + coverage v8 (threshold 70%) — config en `vitest.config.ts`, `pnpm test:run` / `pnpm test:coverage`
-- **Analytics consent**: `src/lib/consent.ts:1` centraliza `localStorage dozelix:consent` + evento `dozelix:consent`
-- **Sin Playwright**: E2E solo en CI si se habilita
-
-## Servicios externos
-
-| Servicio | Propósito |
-|----------|-----------|
-| Cal.com | Agendamiento (`@calcom/embed-react` lazy en `CalEmbed.tsx:24` + `app.cal.com` preconnect) |
-| Plausible | Analytics cookieless (`Analytics.tsx:48` `afterInteractive`, gate consent) |
-| WhatsApp | Botón flotante + CTA (`wa.me/56946620933`) — deshabilitado en `components/_disabled` |
+Portafolio Next.js 16 (App Router) + React 19 + TypeScript strict + Tailwind CSS 4. Úsalo como fuente del proyecto junto a `package.json` y las configs; si un doc del repo contradice un ejecutable, gana el ejecutable.
 
 ## Comandos
 
 ```bash
-pnpm dev            # next dev (http://localhost:3000)
-pnpm build          # next build (corre typecheck implícitamente)
-pnpm lint           # eslint .
-pnpm test           # vitest (watch)
-pnpm test:run       # vitest run
-pnpm test:coverage  # vitest run --coverage (threshold 70%)
-pnpm typecheck      # tsc --noEmit
-pnpm deploy         # pnpm dlx vercel --prod
+pnpm dev           # http://localhost:3000
+pnpm typecheck     # tsc --noEmit
+pnpm lint          # eslint .
+pnpm test:run      # vitest run (una vez)
+pnpm test:coverage # thresholds: líneas/funciones/statements 70, branches 65
+pnpm build         # next build
+pnpm exec vitest run src/lib/__tests__/utils.test.ts  # un solo archivo
+pnpm exec vitest run -t "consent"                     # tests por nombre
+pnpm deploy        # pnpm dlx vercel --prod (solo con pedido explícito)
 ```
 
-## Rutas (App Router)
+- `pnpm@9.15.9` fijado en `packageManager`; usar pnpm (nada de `npm install`). Los `pnpm.overrides` de `package.json` son pines de seguridad: no removerlos al actualizar dependencias.
+- TS strict incluye `noUnusedLocals`/`noUnusedParameters`: un import muerto rompe typecheck y el pre-commit.
+- Husky: `pre-commit` corre solo `tsc --noEmit`; `pre-push` corre `tsc` + `test:run`, **sin lint**. Correr lint a mano antes de pushear.
+- `pnpm test` abre watch; en sesión usar `test:run`.
 
-| Ruta | Página |
-|------|--------|
-| `/` | Home (Hero, FAQ, CTA) |
-| `/servicios` | Servicios |
-| `/sobre-mi` | Sobre mí |
-| `/contacto` | Contacto (Cal.com + WhatsApp) |
-| `/portafolio` | Portafolio |
-| `/privacidad` `/terminos` `/gracias` | Legales + conversión |
+## Arquitectura mínima
 
-## Estructura `src/`
+- `src/app/layout.tsx` (Server Component) concentra metadata (desde `src/data/site.ts`), JSON-LD, fuente y el script inline de tema; monta `ClientLayout` + `Footer`. `ClientLayout.tsx` es el único `"use client"` del layout: Analytics, Navbar (con `Suspense`), `main`, CTAs móviles y `CookieBanner`.
+- Patrón de páginas: `page.tsx` server + interactividad en componentes `"use client"` (`ContactoClient.tsx`, `Hero`, `CTA`, `ProjectGrid`, etc.). No convertir una página entera a cliente sin necesidad.
+- Rutas: `/`, `/servicios`, `/sobre-mi`, `/portafolio`, `/contacto`, `/privacidad`, `/terminos`, `/gracias`; más archivos especiales de Next (`manifest.ts`, `robots.ts`, `sitemap.ts`, `opengraph-image.tsx`, `llms.txt/route.ts`).
+- Contenido estático tipado en `src/data/` (`site.ts` es la fuente de URL/título/email/social del metadata); labels y orden del portafolio en `src/lib/portfolio.ts`. Alias `@/*` → `src/*` (en `tsconfig.json` y `vitest.config.ts`).
+- UI propia en `src/components/ui/` (`button.tsx` en minúscula, `cva` + `cn()` de `src/lib/utils.ts`, iconos `lucide-react`). No hay `@radix`/`@base-ui`; `components.json` y el README dicen «shadcn/ui» pero no instales esa stack ni confíes en su `rsc: false`: hay Server Components reales.
+- Estilos: Tailwind 4 CSS-first en `src/css/main.css` (sin `tailwind.config.js`). Tokens HSL cálidos H45 en `@theme`; tema oscuro = única clase `.dark` en `<html>` (ausencia = claro) vía `@custom-variant`. Usar tokens (`bg-background`, `text-primary`, …), no hex sueltos. En móvil (≤640px) el CSS desactiva `backdrop-filter`/glass por perf: no reintroducir blur en móvil.
+- Tema: el script inline de `layout.tsx` lee `dozelix:theme` antes del primer paint (con `suppressHydrationWarning` en `<html>`); la lógica interactiva vive en `src/lib/theme.ts`. Tocar uno sin el otro rompe FOUC/hidratación.
 
-```
-src/
-  app/            # Next.js App Router pages + layout (RootLayout + ClientLayout)
-  components/
-    layout/       # Navbar, Footer, MobileBottomNav
-    sections/     # Hero, FAQ, CTA, ServiceCard, SectionTitle, SkillsGrid, ProcessSection
-    portfolio/    # ProjectGrid (client, filtros), ProjectCard, ProjectFilters, ProjectStatusBadge, ProjectLinks
-    ui/           # Button, Badge, Card, Container, ThemeToggle, TypeWriter, SkipLink, IconBox
-  css/main.css    # Tailwind layers + tokens CSS (variables HSL)
-  data/           # site.ts, services.ts, portfolio/proyectos.ts, portfolio/skills.ts
-  lib/utils.ts    # cn() (clsx + tailwind-merge)
-  lib/portfolio.ts # labels de categoría/estado, orden y conteos
-  types/          # Declaraciones .d.ts
-```
+## Servicios externos
 
-## Convenciones
+- **Cal.com**: solo vía `CalPopup` (`src/components/ui/CalEmbed.tsx`), que importa `@calcom/embed-react` con import dinámico al hover/focus/click. Al confirmar reserva emite `dozelix:bookingSuccessful`, redirige a `/gracias` y dispara la conversión en Plausible. No montar el embed crudo en otra parte. Todo agendamiento futuro va por Cal.com: el MCP `cal` (`https://mcp.cal.com/mcp`, OAuth) está configurado en el `opencode.json` de este proyecto; evento `dozelix/reunion`.
+- **Plausible**: `src/components/analytics/Analytics.tsx` carga el script solo si hay consentimiento analytics decidido (`src/lib/consent.ts`: `localStorage dozelix:consent` + evento `dozelix:consent`, y escucha `storage`). Ningún analytics sin ese gate.
+- No hay botón de WhatsApp (`wa.me`) ni EmailJS activos, pese a menciones viejas en metadata/docs: no recrear esas integraciones asumiendo que existen.
 
-- Código en español
-- Diagramas en Mermaid
-- TypeScript strict: `noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`
-- **Comunicación**: entregar información como listas y tablas (fácil de leer) — preferencia del usuario persistida 2026-08-31
+## Tests
 
-### Ramas y flujos
+- Vitest 4 + happy-dom + Testing Library, `globals: true`; tests colocados en `__tests__/` junto al módulo (`src/**/*.{test,spec}.{ts,tsx}`), sin Playwright/E2E.
+- `vitest.setup.ts` ya mockea `next/font/google`, `next/image`, `next/link`, `next/dynamic`, `next/navigation`, `next/script`, `@vercel/og`, `@calcom/embed-react`, `matchMedia`, observers y `localStorage`: no re-mockear en cada test; si entra una API `next/*` nueva, agregar el mock ahí.
+- Coverage solo incluye `src/lib`, `src/data`, `src/components`, `ContactoClient` y `opengraph-image`; su include aún nombra `src/middleware.ts`, pero el archivo real es `src/proxy.ts` (Next 16 renombró middleware a proxy).
+- `maxConcurrency: 2` a propósito (RAM del N4100): no subir paralelismo ni correr suites en paralelo.
 
-- **Trabajo directo sobre `main`** (decisión 2026-12-08): sin `feature/*` ni `develop` para cambios diarios.
-- **Cada push a `main` deploya a producción** (Vercel, `dozelix.cl`). El riesgo se asume conscientemente: verificar tests, typecheck y lint antes de pushear.
-- Antes de empezar: `git checkout main && git merge --ff-only origin/main`.
-- `develop` queda como rama heredada (referencia histórica); no se usa ni se sincroniza salvo pedido explícito.
-- Hotfix: directo en `main` con commit `fix:`.
-- Commits sin pushear por defecto: solo con pedido explícito.
+## Git y deploy
 
-### Commits (conventional, español, imperativo)
+- Trabajo directo sobre `main` (decisión 2026-12-08): nada de `feature/*` ni `develop` (hoy `develop` ni siquiera existe en el remoto; CI aún escucha esas ramas). Al empezar: `git checkout main && git merge --ff-only origin/main`.
+- Cada push a `main` deploya a producción en Vercel (`www.dozelix.cl` canónico). No pushear sin `lint` + `typecheck` + `test:run` en verde. Commits: conventionales en español e imperativo (`feat: agrega …`); commit/push solo con pedido explícito.
+- `pnpm build` en Vercel **salta** el typecheck (`ignoreBuildErrors` solo con `VERCEL=1` en `next.config.ts`); local sí typecheckea. Un build de Vercel verde no prueba tipos sanos: correr `pnpm typecheck` aparte.
+- `pnpm deploy` no corre el build local antes: Vercel construye con `vercel.json` (`pnpm install --frozen-lockfile` + `pnpm build`).
 
-| Tipo | Uso | Ejemplo |
-|------|-----|---------|
-| `feat:` | Nueva funcionalidad | `feat: agrega formulario contacto con EmailJS` |
-| `fix:` | Bug | `fix: corrige validación email en formulario` |
-| `refactor:` | Refactor sin feat/fix | `refactor: extrae ServiceCard` |
-| `style:` | Solo formato | `style: ajusta espaciado Navbar` |
-| `docs:` | Documentación | `docs: actualiza README deploy` |
-| `chore:` | Mantenimiento/deps/config | `chore: actualiza deps seguridad` |
+## Gotchas verificados
 
-Formato: `tipo: mensaje descriptivo en imperativo`
-
-### Qué NO hacer
-
-- ❌ NO `--force` sin autorización
-- ❌ NO committear secrets/tokens/`.env`/`node_modules`/`dist`
-- ❌ NO `git rebase -i` sin preguntar
-- ❌ NO `--amend` sin preguntar
-- ❌ NO commits vacíos
-- ❌ NO crear `feature/*` ni actualizar `develop` salvo pedido explícito
-- ❌ NO pushear a `main` sin haber corrido tests, typecheck y lint
-
-## Vercel
-
-  - **Nota**: remote local apunta a `https://github.com/dozelix/dozelix-services.git`
-- Proyecto: `dozelix-services` (`prj_PwazpBC4RBH527MpbRG43KZq1ung`)
-- Team: `dozelix` (`team_0qtBKvHwZurcX3ERIXFmIaRi`)
-- Producción: https://web-services-orcin.vercel.app → https://www.dozelix.cl
-- Dominio final: `dozelix.cl` (canon `www.dozelix.cl`)
-- CSP estricto en `vercel.json`
-
-## Agents globales (`~/.config/opencode/agent/`)
-
-| Agent | Rol |
-|-------|-----|
-| `@bluehat` | QA funcional |
-| `@redhat` | QA seguridad |
-| `@debugfix` | Depuración y corrección |
-| `@frontend-dev` | Frontend |
-| `@seo-audit` | Auditoría SEO |
-| `@deploy` | Gestión de deploys |
-| `@copywriter` | Redacción de contenido |
-
-## MCPs / Skills
-
-- MCPs globales: `notion`, `figma`, `github`, `vercel` + `cloudflare`×5
-- Skills: `plan` (default), `git` (conventional commits español, `feature/*`→`develop`→`main`), `seo`
-
-## Gotchas
-
-- `eslint.config.js` incluye `react-refresh/only-export-components` (legacy Vite) — no hace nada en Next.js, tolerado
-- `vitest.config.ts` convive con `next.config.ts`: Vitest usa Vite solo para tests; `next dev`/`next build` siguen separados
-- `vitest.setup.ts` importa `vi` desde `vitest`; los `declare module 'vitest'` deben quedar apuntando a `vitest`
-- `vercel.json` tiene `rewrites` a `/index.html` (vestigio Vite) — Next.js en Vercel usa su builder, verificar que no rompa rutas antes de modificar
-- `devcontainer.json` expone puerto 5173 (Vite), no 3000 (Next.js)
-- El script `deploy` es `pnpm dlx vercel --prod`; no usa `pnpm build` (Vercel construye por su cuenta)
+- **CSP/headers duplicados**: la CSP estricta y los headers de seguridad viven a la vez en `src/proxy.ts` (matcher que excluye `api`, `_next/static`, `_next/image`, favicons) y en los `headers` de `vercel.json`; el redirect `dozelix.cl` → `www.dozelix.cl` también está duplicado entre `next.config.ts` y `vercel.json`. Al cambiar CSP o ese redirect, sincronizar ambas fuentes (un origen nuevo —p. ej. un form externo— hoy choca con `form-action 'none'`).
+- ESLint actual: solo `eslint-config-next/core-web-vitals` + `react-hooks/set-state-in-effect: off` en `eslint.config.js` (sin `react-refresh`).
+- Vitest usa Vite solo para tests; `next dev`/`next build` van por su lado. No fusionar configs.
+- Docs muertas: `.opencode/command/{deploy,git,onboarding}.md` describen Vite/EmailJS/`feature/*→develop→main`; `.devcontainer/` usa `npm install` y puerto 5173 (nombre «Diavel»); los badges del README apuntan a workflows separados que no existen. Ignorar todo eso: la realidad es pnpm + `:3000` + Next 16. El CI real es un único `.github/workflows/ci.yml` (matriz build/lint/test/typecheck; el job de test además corre `test:ci` y sube `coverage/`).
+- Comunicación: entregar información como listas y tablas. Código/comentarios en el idioma del archivo (mayoría español en UI y datos, identificadores en inglés).
