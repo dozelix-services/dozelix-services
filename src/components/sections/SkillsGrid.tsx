@@ -10,7 +10,7 @@ export function SkillsGrid() {
 
         <div className="grid gap-8 md:grid-cols-3 mt-8">
           <div className="space-y-4">
-            <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary font-bold">
+            <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary-strong font-bold">
               Lenguajes
             </h3>
             <div className="flex flex-col gap-3">
@@ -21,7 +21,7 @@ export function SkillsGrid() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary font-bold">
+            <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary-strong font-bold">
               Herramientas
             </h3>
             <div className="flex flex-col gap-3">
@@ -32,7 +32,7 @@ export function SkillsGrid() {
           </div>
 
           <div className="space-y-4">
-            <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary font-bold">
+            <h3 className="font-mono text-sm uppercase tracking-[0.2em] text-primary-strong font-bold">
               Bases de Datos
             </h3>
             <div className="flex flex-col gap-3">

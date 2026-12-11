@@ -14,7 +14,7 @@ export function CTA() {
             <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-primary/10 rounded-full blur-3xl pointer-events-none max-sm:hidden" />
 
             <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/15 border border-primary/20 text-primary font-bold text-xs uppercase tracking-wider">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/15 border border-primary/20 text-primary-strong font-bold text-xs uppercase tracking-wider">
                 Comienza hoy mismo
               </span>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">

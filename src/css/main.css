@@ -16,6 +16,8 @@
   --color-popover: hsl(45 18% 91%);
   --color-popover-foreground: hsl(45 14% 15%);
   --color-primary: hsl(45 30% 60%);
+  /* Tinta legible sobre fondos claros (AA ≥4.5:1): el primary 60% solo sirve como relleno */
+  --color-primary-strong: hsl(45 30% 35%);
   --color-primary-foreground: hsl(45 14% 10%);
   --color-secondary: hsl(45 12% 32%);
   --color-secondary-foreground: hsl(45 15% 97%);
@@ -24,10 +26,11 @@
   --color-accent: hsl(45 16% 72%);
   --color-accent-foreground: hsl(45 14% 16%);
   --color-destructive: hsl(0 84% 60%);
+  --color-destructive-strong: hsl(0 84% 40%);
   --color-destructive-foreground: hsl(0 0% 100%);
   --color-border: hsl(45 12% 82%);
   --color-input: hsl(45 12% 82%);
-  --color-ring: hsl(45 30% 60%);
+  --color-ring: hsl(45 30% 35%);
 
   /* Radius */
   --radius: 1.25rem;
@@ -68,6 +71,7 @@
   --color-popover: hsl(45 10% 12%);
   --color-popover-foreground: hsl(45 12% 92%);
   --color-primary: hsl(45 28% 62%);
+  --color-primary-strong: hsl(45 28% 62%);
   --color-primary-foreground: hsl(45 10% 8%);
   --color-secondary: hsl(45 10% 20%);
   --color-secondary-foreground: hsl(45 12% 92%);
@@ -76,6 +80,7 @@
   --color-accent: hsl(45 14% 42%);
   --color-accent-foreground: hsl(45 12% 92%);
   --color-destructive: hsl(0 62% 30%);
+  --color-destructive-strong: hsl(0 72% 70%);
   --color-destructive-foreground: hsl(45 12% 92%);
   --color-border: hsl(45 10% 20%);
   --color-input: hsl(45 10% 20%);
@@ -103,7 +108,7 @@
 
   *:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ring) 60%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-ring) 85%, transparent);
   }
 
   /* Transición fluida claro ↔ oscuro — solo durante el cambio (clase theme-anim de lib/theme.ts) */
@@ -172,6 +177,9 @@
   @media (prefers-reduced-motion: reduce) {
     .animate-pulse-glow {
       animation: none;
+    }
+    .theme-toggle-icon {
+      transition: none !important;
     }
     .reveal {
       opacity: 1 !important;

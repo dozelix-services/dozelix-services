@@ -41,7 +41,7 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
               <Icon className="size-5" aria-hidden="true" />
             </IconBox>
             <div className="space-y-1">
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-strong">
                 {CATEGORY_LABELS[proyecto.category]}
               </p>
               <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground sm:text-xl">
@@ -52,7 +52,7 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
 
           <div className="flex shrink-0 flex-col items-end gap-2">
             {destacado && (
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-primary">
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest text-primary-strong">
                 <Sparkles className="size-3" aria-hidden="true" />
                 Destacado
               </span>
@@ -65,20 +65,20 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
 
         {proyecto.context && (
           <p className="flex gap-2 rounded-xl border border-border/40 bg-background/30 px-3 py-2 text-xs leading-relaxed text-muted-foreground/90">
-            <Info className="mt-0.5 size-3.5 shrink-0 text-primary/70" aria-hidden="true" />
+            <Info className="mt-0.5 size-3.5 shrink-0 text-primary-strong" aria-hidden="true" />
             {proyecto.context}
           </p>
         )}
 
         <dl className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary/80">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary-strong">
               Problema
             </dt>
             <dd className="text-sm leading-relaxed text-muted-foreground/85">{proyecto.problem}</dd>
           </div>
           <div className="space-y-1.5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary/80">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-primary-strong">
               Resultado
             </dt>
             <dd className="text-sm leading-relaxed text-muted-foreground/85">{proyecto.result}</dd>
@@ -95,7 +95,7 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border/40 pt-4">
           <p className="text-xs text-muted-foreground/80">
-            <span className="font-mono uppercase tracking-wider text-primary/80">Rol: </span>
+            <span className="font-mono uppercase tracking-wider text-primary-strong">Rol: </span>
             {proyecto.role}
           </p>
           <ProjectLinks githubUrl={proyecto.githubUrl} demoUrl={proyecto.demoUrl} />

@@ -17,12 +17,12 @@ export function Hero() {
       <Container className="relative z-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 items-center max-w-full overflow-hidden">
         <div className="max-w-2xl space-y-8">
           <Badge>
-            <Sparkles className="size-3.5 text-primary" />
+            <Sparkles className="size-3.5 text-primary-strong" />
             Desarrollo web & sistemas para PyMEs en Chile
           </Badge>
 
             <h1 className="font-sans text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
-              Haz que tu negocio destaque y <span className="text-primary">venda más online</span>.
+              Haz que tu negocio destaque y <span className="text-primary-strong">venda más online</span>.
             </h1>
 
           <p className="max-w-2xl min-h-[4.2rem] sm:min-h-[3.6rem] text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
@@ -43,15 +43,15 @@ export function Hero() {
 
           <div className="pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-muted-foreground">
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <CheckCircle2 className="size-4 text-primary-strong shrink-0 mt-0.5" />
               <span><strong className="text-foreground">5-10 días hábiles</strong> — Resultados rápidos sin meses de espera</span>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <CheckCircle2 className="size-4 text-primary-strong shrink-0 mt-0.5" />
               <span><strong className="text-foreground">Aparece en Google Chile</strong> — SEO local incluido desde el día 1</span>
             </div>
             <div className="flex items-start gap-2">
-              <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+              <CheckCircle2 className="size-4 text-primary-strong shrink-0 mt-0.5" />
               <span><strong className="text-foreground">Tú controlas todo</strong> — Panel simple, sin depender de un programador</span>
             </div>
           </div>

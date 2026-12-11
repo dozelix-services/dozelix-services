@@ -7,7 +7,7 @@ interface ProjectLinksProps {
 }
 
 const linkClass =
-  "inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/70 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+  "inline-flex items-center gap-2 text-sm font-medium text-primary-strong transition-colors hover:text-primary-strong hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
 
 export function ProjectLinks({ githubUrl, demoUrl }: ProjectLinksProps) {
   return (

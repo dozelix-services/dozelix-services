@@ -47,20 +47,20 @@ export default function Gracias() {
             <h2 className="font-bold text-foreground">Próximos pasos</h2>
             <ul className="space-y-3 text-sm text-muted-foreground">
               <li className="flex gap-3">
-                <Calendar className="size-4 text-primary mt-0.5 shrink-0" />
+                <Calendar className="size-4 text-primary-strong mt-0.5 shrink-0" />
                 <span>Revisa tu bandeja (y spam) por el correo de Cal.com con el link de la reunión.</span>
               </li>
               <li className="flex gap-3">
-                <Mail className="size-4 text-primary mt-0.5 shrink-0" />
+                <Mail className="size-4 text-primary-strong mt-0.5 shrink-0" />
                 <span>
                   ¿Prefieres escribir directo?{" "}
-                  <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline font-medium">
+                  <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline font-medium">
                     {siteConfig.contactEmail}
                   </a>
                 </span>
               </li>
               <li className="flex gap-3">
-                <CheckCircle2 className="size-4 text-primary mt-0.5 shrink-0" />
+                <CheckCircle2 className="size-4 text-primary-strong mt-0.5 shrink-0" />
                 <span>Prepara 2-3 referencias de sitios que te gusten y objetivos de tu PyME.</span>
               </li>
             </ul>

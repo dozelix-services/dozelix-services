@@ -63,10 +63,10 @@ export function CookieBanner() {
           Usamos cookies necesarias para que el sitio y el agendamiento con{" "}
           <span className="font-medium text-foreground">Cal.com</span> funcionen. Las analíticas
           (Plausible, cookieless) solo se activan si aceptas. Lee nuestra{" "}
-          <Link href="/privacidad" className="text-primary hover:underline font-medium">
+          <Link href="/privacidad" className="text-primary-strong hover:underline font-medium">
             Política de Privacidad
           </Link>{" "}
-          y <Link href="/terminos" className="text-primary hover:underline font-medium">Términos</Link>. Sede: Concepción, Chile.
+          y <Link href="/terminos" className="text-primary-strong hover:underline font-medium">Términos</Link>. Sede: Concepción, Chile.
         </p>
 
         {!customize ? (

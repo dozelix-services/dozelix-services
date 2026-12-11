@@ -54,7 +54,7 @@ export default function Portafolio() {
           <div className="max-w-3xl space-y-8">
             <SectionTitle>Portafolio</SectionTitle>
             <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-              Proyectos que <span className="text-primary">resuelven problemas</span>
+              Proyectos que <span className="text-primary-strong">resuelven problemas</span>
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
               Cada proyecto nace de una necesidad real. No se trata de agregar por agregar, sino

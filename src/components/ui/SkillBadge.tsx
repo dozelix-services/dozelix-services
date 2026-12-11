@@ -4,7 +4,7 @@ const levelConfig: Record<SkillItem["level"], { label: string; className: string
   avanzado: {
     label: "Avanzado",
     className:
-      "bg-primary/15 text-primary border-primary/25",
+      "bg-primary/15 text-primary-strong border-primary/25",
   },
   intermedio: {
     label: "Intermedio",

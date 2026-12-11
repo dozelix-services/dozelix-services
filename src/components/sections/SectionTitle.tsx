@@ -18,7 +18,7 @@ export function SectionTitle({ children, as = "h2" }: Props) {
       <p
         role="heading"
         aria-level={levelMap[as]}
-        className="font-sans text-xs uppercase tracking-[0.25em] font-bold text-primary"
+        className="font-sans text-xs uppercase tracking-[0.25em] font-bold text-primary-strong"
       >
         {children}
       </p>

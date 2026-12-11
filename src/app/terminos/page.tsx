@@ -34,7 +34,7 @@ export default function Terminos() {
           </h1>
           <p className="text-sm text-muted-foreground mt-3">
             Última actualización: {lastUpdate} · dozelix Services · Concepción, Chile ·{" "}
-            <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+            <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
               {siteConfig.contactEmail}
             </a>
           </p>
@@ -46,7 +46,7 @@ export default function Terminos() {
               <h2 className="text-xl font-bold text-foreground">1. Objeto</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Estos Términos regulan el uso del sitio{" "}
-                <a href={siteConfig.url} className="text-primary hover:underline">
+                <a href={siteConfig.url} className="text-primary-strong hover:underline">
                   {siteConfig.url}
                 </a>{" "}
                 y la prestación de servicios de desarrollo web, e-commerce y sistemas a medida por{" "}
@@ -131,7 +131,7 @@ export default function Terminos() {
               <h2 className="text-xl font-bold text-foreground">11. Privacidad</h2>
               <p className="text-sm text-muted-foreground">
                 El tratamiento de datos se rige por la{" "}
-                <Link href="/privacidad" className="text-primary hover:underline">
+                <Link href="/privacidad" className="text-primary-strong hover:underline">
                   Política de Privacidad
                 </Link>{" "}
                 (Ley 19.628, principios ISO/IEC 27701). Al usar Cal.com aceptas su tratamiento como encargado.
@@ -149,7 +149,7 @@ export default function Terminos() {
               <h2 className="text-xl font-bold text-foreground">13. Ley y jurisdicción</h2>
               <p className="text-sm text-muted-foreground">
                 Rigen leyes de <strong className="text-foreground">Chile</strong>. Para conflictos, competencia de tribunales de <strong className="text-foreground">Concepción, Región del Biobío</strong>, sin perjuicio de mediación previa de buena fe por correo a{" "}
-                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>
                 .
@@ -160,11 +160,11 @@ export default function Terminos() {
               <h2 className="text-xl font-bold text-foreground">14. Contacto</h2>
               <p className="text-sm text-muted-foreground">
                 Dudas:{" "}
-                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>{" "}
                 · Concepción, Chile ·{" "}
-                <Link href="/contacto" className="text-primary hover:underline">
+                <Link href="/contacto" className="text-primary-strong hover:underline">
                   Agendar reunión
                 </Link>
                 .
@@ -173,10 +173,10 @@ export default function Terminos() {
           </div>
 
           <div className="mt-8 flex gap-3">
-            <Link href="/privacidad" className="text-sm text-primary hover:underline font-medium">
+            <Link href="/privacidad" className="text-sm text-primary-strong hover:underline font-medium">
               Ver Privacidad →
             </Link>
-            <Link href="/contacto" className="text-sm text-primary hover:underline font-medium">
+            <Link href="/contacto" className="text-sm text-primary-strong hover:underline font-medium">
               Contacto →
             </Link>
           </div>

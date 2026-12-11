@@ -23,7 +23,10 @@ export function CalPopup({
     try {
       const { getCalApi } = await import("@calcom/embed-react")
       const cal = await getCalApi({ namespace })
+      // Cal sigue su propio tema: se le pasa el efectivo del sitio (clase .dark), no el del sistema
+      const embedTheme = document.documentElement.classList.contains("dark") ? "dark" : "light"
       cal("ui", {
+        theme: embedTheme,
         cssVarsPerTheme: {
           light: { "cal-brand": "#C4AC7E" },
           dark: { "cal-brand": "#C4AC7E" },

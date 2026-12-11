@@ -14,7 +14,7 @@ export function IconBox({ children, className }: IconBoxProps) {
   return (
     <div
       className={cn(
-        'flex size-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/15 text-primary shadow-sm shrink-0 transition-[transform,background-color,color,border-color] duration-300',
+        'flex size-12 items-center justify-center rounded-2xl bg-primary/10 border border-primary/15 text-primary-strong shadow-sm shrink-0 transition-[transform,background-color,color,border-color] duration-300',
         className
       )}
     >

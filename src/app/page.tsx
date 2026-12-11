@@ -105,7 +105,7 @@ export default function Home() {
               </div>
               <Link
                 href="/servicios"
-                className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-full bg-card/70 border border-border/50 px-5 py-3 text-sm font-semibold text-primary transition-[background-color,color,border-color,transform] duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0"
+                className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-full bg-card/70 border border-border/50 px-5 py-3 text-sm font-semibold text-primary-strong transition-[background-color,color,border-color,transform] duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0"
               >
                 Ver todos los servicios{" "}
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />

@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils"
 import type { ProyectoStatus } from "@/types/portfolio"
 
 const styles: Record<ProyectoStatus, string> = {
-  ACTIVE: "bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20",
-  WIP: "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-500/20",
+  ACTIVE: "bg-green-500/10 text-green-800 dark:text-green-400 border-green-500/20",
+  WIP: "bg-yellow-500/10 text-yellow-800 dark:text-yellow-400 border-yellow-500/20",
   ARCHIVED: "bg-muted/60 text-muted-foreground border-border",
-  PAUSED: "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20",
+  PAUSED: "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20",
 }
 
 interface ProjectStatusBadgeProps {

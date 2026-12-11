@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-sans text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,opacity] duration-200 outline-none select-none rounded-full shadow-sm focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-sans text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,opacity] duration-200 outline-none select-none rounded-full shadow-sm focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4",
   {
     variants: {
       variant: {
@@ -16,8 +16,8 @@ const buttonVariants = cva(
         ghost:
           "text-foreground hover:bg-muted/60",
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-destructive/10 text-destructive-strong hover:bg-destructive/20",
+        link: "text-primary-strong underline-offset-4 hover:underline",
       },
       size: {
         default:

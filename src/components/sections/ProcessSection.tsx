@@ -11,25 +11,25 @@ interface ProcessStep {
 
 const steps: ProcessStep[] = [
   {
-    icon: <Search className="size-6 text-primary" />,
+    icon: <Search className="size-6 text-primary-strong" />,
     title: "1. Análisis y Diagnóstico",
     description:
       "Evaluamos a fondo los requerimientos de tu negocio y tus objetivos comerciales para proponer la solución más directa, eficiente y rentable.",
   },
   {
-    icon: <PenLine className="size-6 text-primary" />,
+    icon: <PenLine className="size-6 text-primary-strong" />,
     title: "2. Planificación Pragmática",
     description:
       "Establecemos una hoja de ruta clara con etapas definidas, costos transparentes y fechas exactas de entrega, sin tecnicismos innecesarios.",
   },
   {
-    icon: <Code2 className="size-6 text-primary" />,
+    icon: <Code2 className="size-6 text-primary-strong" />,
     title: "3. Desarrollo Ágil",
     description:
       "Construimos tu plataforma web o sistema con tecnología moderna y rápida, manteniendo comunicación constante sobre los avances del proyecto.",
   },
   {
-    icon: <CheckCircle2 className="size-6 text-primary" />,
+    icon: <CheckCircle2 className="size-6 text-primary-strong" />,
     title: "4. Pruebas y Lanzamiento",
     description:
       "Realizamos un control de calidad exhaustivo en velocidad, seguridad y compatibilidad móvil antes de publicar tu proyecto en producción.",

@@ -34,27 +34,27 @@ export default function Privacidad() {
           </h1>
           <p className="text-sm text-muted-foreground mt-3">
             Última actualización: {lastUpdate} · Responsable: dozelix Services SpA ·{" "}
-            <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+            <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
               {siteConfig.contactEmail}
             </a>{" "}
             · Concepción, Biobío, Chile
           </p>
         </div>
 
-        <article className="max-w-3xl prose prose-sm sm:prose-base dark:prose-invert prose-headings:font-bold prose-a:text-primary hover:prose-a:underline">
-          <div className="bg-card/80 border border-border/40 rounded-3xl p-6 sm:p-10 space-y-8 not-prose shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+        <article className="max-w-3xl">
+          <div className="bg-card/80 border border-border/40 rounded-3xl p-6 sm:p-10 space-y-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
 
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Responsable del tratamiento</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 <strong className="text-foreground">dozelix Services SpA</strong> es responsable del tratamiento de los datos personales recopilados en{" "}
-                <a href={siteConfig.url} className="text-primary hover:underline">
+                <a href={siteConfig.url} className="text-primary-strong hover:underline">
                   {siteConfig.url}
                 </a>
                 , operado desde{" "}
                 <strong className="text-foreground">Concepción, Biobío, Chile</strong>.
                 Contacto directo:{" "}
-                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>.
               </p>
@@ -65,7 +65,7 @@ export default function Privacidad() {
               <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <strong className="text-foreground">Datos que tú entregas</strong> al agendar vía{" "}
-                  <a href="https://cal.com" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  <a href="https://cal.com" target="_blank" rel="noopener noreferrer" className="text-primary-strong hover:underline">
                     Cal.com
                   </a>{" "}
                   (nombre, email, mensaje, zona horaria). Cal.com actúa como encargado del tratamiento de estos datos.
@@ -75,7 +75,7 @@ export default function Privacidad() {
                 </li>
                 <li>
                   <strong className="text-foreground">Analítica anónima (opcional)</strong>: con tu consentimiento explícito,{" "}
-                  <a href="https://plausible.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  <a href="https://plausible.io" target="_blank" rel="noopener noreferrer" className="text-primary-strong hover:underline">
                     Plausible Analytics
                   </a>{" "}
                   recopila métricas agregadas y anónimas. No utiliza cookies ni técnicas de fingerprinting.
@@ -129,17 +129,17 @@ export default function Privacidad() {
               </p>
               <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
                 <li><strong className="text-foreground">Cal.com, Inc.</strong> — Agendamiento de reuniones. Política de privacidad:{" "}
-                  <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-strong hover:underline">
                     cal.com/privacy
                   </a>
                 </li>
                 <li><strong className="text-foreground">Vercel Inc.</strong> — Hosting, edge logs y generación de imágenes OG. Política de privacidad:{" "}
-                  <a href="https://vercel.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  <a href="https://vercel.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-strong hover:underline">
                     vercel.com/legal/privacy
                   </a>
                 </li>
                 <li><strong className="text-foreground">Plausible Insights OÜ</strong> — Analítica web cookieless (solo si consientes). Política de privacidad:{" "}
-                  <a href="https://plausible.io/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                  <a href="https://plausible.io/privacy" target="_blank" rel="noopener noreferrer" className="text-primary-strong hover:underline">
                     plausible.io/privacy
                   </a>
                 </li>
@@ -177,7 +177,7 @@ export default function Privacidad() {
               </ul>
               <p className="text-sm text-muted-foreground mt-2">
                 Para ejercer estos derechos, envía un correo a{" "}
-                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>{" "}
                 con asunto <strong className="text-foreground">&ldquo;Derechos ARCO&rdquo;</strong>. Responderemos en un plazo máximo de <strong className="text-foreground">20 días hábiles</strong> conforme a la legislación vigente. También puedes presentar un reclamo ante los tribunales competentes.
@@ -233,18 +233,18 @@ export default function Privacidad() {
               <h2 className="text-xl font-bold text-foreground">9. Cambios en la política</h2>
               <p className="text-sm text-muted-foreground">
                 Esta política puede actualizarse para reflejar cambios en nuestras prácticas o en la legislación aplicable. Cualquier modificación se publicará con la fecha de última actualización en el encabezado de este documento, vigente desde su publicación en{" "}
-                <a href={`${siteConfig.url}/privacidad`} className="text-primary hover:underline">
+                <a href={`${siteConfig.url}/privacidad`} className="text-primary-strong hover:underline">
                   {siteConfig.url}/privacidad
                 </a>
                 . El uso continuado del sitio implica aceptación de los cambios.
               </p>
               <p className="text-sm text-muted-foreground mt-2">
                 Para dudas o consultas, contáctanos directamente en{" "}
-                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary hover:underline">
+                <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>{" "}
                 — Concepción, Chile. También puedes consultar nuestros{" "}
-                <Link href="/terminos" className="text-primary hover:underline">
+                <Link href="/terminos" className="text-primary-strong hover:underline">
                   Términos y Condiciones
                 </Link>
                 .
@@ -254,10 +254,10 @@ export default function Privacidad() {
           </div>
 
           <div className="mt-8 flex gap-3">
-            <Link href="/terminos" className="text-sm text-primary hover:underline font-medium">
+            <Link href="/terminos" className="text-sm text-primary-strong hover:underline font-medium">
               Ver Términos →
             </Link>
-            <Link href="/contacto" className="text-sm text-primary hover:underline font-medium">
+            <Link href="/contacto" className="text-sm text-primary-strong hover:underline font-medium">
               Contacto →
             </Link>
           </div>

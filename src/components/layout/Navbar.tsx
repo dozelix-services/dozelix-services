@@ -25,7 +25,7 @@ export function Navbar() {
           className="flex items-center gap-2.5 text-foreground font-bold text-sm tracking-tight"
         >
           <span>
-            dozelix <span className="text-primary">Services</span>
+            dozelix <span className="text-primary-strong">Services</span>
           </span>
         </Link>
 

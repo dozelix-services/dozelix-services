@@ -21,7 +21,7 @@ export default function NotFound() {
           </IconBox>
 
           <div className="space-y-3">
-            <p className="text-sm font-bold uppercase tracking-widest text-primary">Error 404</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary-strong">Error 404</p>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
               Página no encontrada
             </h1>
@@ -48,7 +48,7 @@ export default function NotFound() {
 
           <p className="text-xs text-muted-foreground pt-4">
             ¿Crees que es un error? Escríbenos a{" "}
-            <a href="mailto:contacto@dozelix.cl" className="text-primary hover:underline font-medium">
+            <a href="mailto:contacto@dozelix.cl" className="text-primary-strong hover:underline font-medium">
               contacto@dozelix.cl
             </a>{" "}
             desde Concepción, Chile.

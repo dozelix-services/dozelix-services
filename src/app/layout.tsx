@@ -7,8 +7,8 @@ import { siteConfig } from "@/data/site"
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#12100e" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f1ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#161512" },
   ],
   colorScheme: "light dark",
   width: "device-width",
@@ -144,17 +144,29 @@ const jsonLd = {
 const themeScript = `
   (function() {
     var root = document.documentElement
+    var theme = 'light'
     try {
       var stored = localStorage.getItem('dozelix:theme')
-      var theme = stored === 'light' || stored === 'dark'
+      theme = stored === 'light' || stored === 'dark'
         ? stored
         : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-      root.classList.toggle('dark', theme === 'dark')
-      root.style.colorScheme = theme
     } catch (_) {
-      root.classList.remove('dark')
-      root.style.colorScheme = 'light'
+      // Sin storage (bloqueado/privado): manda el sistema, no claro fijo
+      try {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (__) {
+        theme = 'light'
+      }
     }
+    root.classList.toggle('dark', theme === 'dark')
+    root.style.colorScheme = theme
+    try {
+      var meta = document.querySelector('meta[name="theme-color"]')
+      if (meta) {
+        meta.removeAttribute('media')
+        meta.content = theme === 'dark' ? '#161512' : '#f3f1ed'
+      }
+    } catch (_) {}
   })()
 `
 

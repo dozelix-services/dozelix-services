@@ -35,13 +35,13 @@ export function MobileBottomNav() {
             aria-current={active ? "page" : undefined}
             className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] min-h-[48px] rounded-xl transition-[color,background-color,transform] duration-200 active:scale-95 ${
               active
-                ? "text-primary scale-105 font-bold"
+                ? "text-primary-strong scale-105 font-bold"
                 : "text-muted-foreground hover:text-foreground active:scale-95"
             }`}
           >
             <div
               className={`p-1 rounded-xl transition-colors ${
-                active ? "bg-primary/15 border border-primary/20 text-primary shadow-sm" : "bg-transparent"
+                active ? "bg-primary/15 border border-primary/20 text-primary-strong shadow-sm" : "bg-transparent"
               }`}
             >
               <Icon className="size-5" />
