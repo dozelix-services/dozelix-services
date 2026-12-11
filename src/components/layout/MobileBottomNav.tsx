@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home, Zap, Code2, User, MessageSquare } from "lucide-react"
+import { handleSameRouteClick } from "@/lib/scroll-top"
 
 const navItems = [
   { label: "Portafolio", href: "/portafolio", icon: Code2 },
@@ -32,16 +33,17 @@ export function MobileBottomNav() {
           <Link
             key={item.label}
             href={item.href}
+            onClick={(e) => handleSameRouteClick(e, pathname, item.href)}
             aria-current={active ? "page" : undefined}
             className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] min-h-[48px] rounded-xl transition-[color,background-color,transform] duration-200 active:scale-95 ${
               active
-                ? "text-primary-strong scale-105 font-bold"
+                ? "text-secondary-strong scale-105 font-bold"
                 : "text-muted-foreground hover:text-foreground active:scale-95"
             }`}
           >
             <div
               className={`p-1 rounded-xl transition-colors ${
-                active ? "bg-primary/15 border border-primary/20 text-primary-strong shadow-sm" : "bg-transparent"
+                active ? "bg-secondary/15 border border-secondary/40 text-secondary-strong shadow-sm" : "bg-transparent"
               }`}
             >
               <Icon className="size-5" />

@@ -101,7 +101,7 @@ export function HeroDecor() {
             <CalendarCheck className="size-3.5 text-primary-strong" /> 5-10 días hábiles
           </span>
           <span className="flex items-center gap-1 text-[11px] font-bold text-foreground">
-            <Check className="size-3 text-primary-strong" /> Aparece en Google.cl
+            <Check className="size-3 text-secondary-strong" /> Aparece en Google.cl
           </span>
         </div>
       </div>

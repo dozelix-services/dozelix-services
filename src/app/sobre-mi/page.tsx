@@ -58,15 +58,15 @@ export default function SobreMi() {
               <p className="text-base text-muted-foreground leading-relaxed">{siteConfig.bio}</p>
               <div className="space-y-3 pt-4 border-t border-border/20">
                 <div className="flex items-center gap-3 text-sm text-foreground font-medium">
-                  <CheckCircle2 className="size-5 text-primary-strong shrink-0" />
+                  <CheckCircle2 className="size-5 text-secondary-strong shrink-0" />
                   <span>Código limpio, mantenible y de alto rendimiento</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-foreground font-medium">
-                  <CheckCircle2 className="size-4 text-primary-strong shrink-0" />
+                  <CheckCircle2 className="size-4 text-secondary-strong shrink-0" />
                   <span>Comunicación transparente y directa</span>
                 </div>
                 <div className="flex items-center gap-3 text-sm text-foreground font-medium">
-                  <CheckCircle2 className="size-4 text-primary-strong shrink-0" />
+                  <CheckCircle2 className="size-4 text-secondary-strong shrink-0" />
                   <span>Enfoque absoluto en conversión y usabilidad</span>
                 </div>
               </div>

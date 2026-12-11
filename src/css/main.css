@@ -78,7 +78,8 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    /* Sin scroll-behavior smooth global: interfiere con el scroll-to-top
+       del router de Next y las navegaciones aterrizan más abajo */
     scroll-padding-top: 4.5rem;
   }
 
@@ -146,6 +147,17 @@
     .reveal {
       transform: translateY(8px);
       transition-duration: 400ms;
+    }
+  }
+
+  /* PCs con poca altura (720p/768p): hero compacto, CTA sobre el pliegue */
+  @media (max-height: 800px) {
+    .hero-section {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+    .hero-title {
+      font-size: 2.5rem;
     }
   }
 }

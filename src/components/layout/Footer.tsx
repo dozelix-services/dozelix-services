@@ -7,10 +7,7 @@ export function Footer() {
       <Container className="py-8 md:py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-2">
-            <div className="size-7 rounded-xl bg-primary flex items-center justify-center text-primary-foreground font-extrabold shadow-md text-xs">
-              D
-            </div>
-            <span className="font-bold text-sm text-foreground tracking-tight">dozelix <span className="text-primary-strong">Services</span></span>
+            <span className="font-bold text-sm text-foreground tracking-tight">dozelix <span className="text-secondary-strong">Services</span></span>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground" aria-label="Enlaces del sitio">

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Container } from "@/components/ui/Container"
+import { handleSameRouteClick } from "@/lib/scroll-top"
 
 const links = [
   { href: "/portafolio", label: "Portafolio" },
@@ -21,10 +22,11 @@ export function Navbar() {
       <Container className="flex h-14 items-center justify-between">
         <Link
           href="/"
+          onClick={(e) => handleSameRouteClick(e, pathname, "/")}
           className="flex items-center gap-2.5 text-foreground font-bold text-sm tracking-tight"
         >
           <span>
-            dozelix <span className="text-primary-strong">Services</span>
+            dozelix <span className="text-secondary-strong">Services</span>
           </span>
         </Link>
 
@@ -34,11 +36,12 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleSameRouteClick(e, pathname, link.href)}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={`px-3.5 py-2 text-sm font-medium rounded-full transition-[background-color,color,border-color] duration-200 ${
                   isActive(link.href)
                     ? "bg-card border border-border/50 text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-card/60"
+                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                 }`}
               >
                 {link.label}

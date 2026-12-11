@@ -41,13 +41,18 @@ export function TypeWriter({ text, speed = 40, onDone }: Props) {
 
   // Durante la animación el texto completo vive en sr-only (una sola lectura
   // para AT); la capa visible es aria-hidden para no anunciar cada tick.
+  // Un fantasma invisible con el texto completo ocupa el flujo y reserva
+  // desde el primer frame la altura final: el tipeo ya no estira la página.
   if (done) {
     return <span>{text}</span>
   }
   return (
-    <span>
+    <span className="relative block">
       <span className="sr-only">{text}</span>
-      <span aria-hidden="true">
+      <span aria-hidden="true" className="invisible">
+        {text}
+      </span>
+      <span aria-hidden="true" className="absolute inset-0">
         {displayed}
         <span className="inline-block w-[10px] h-[1em] bg-primary ml-0.5 animate-blink" />
       </span>

@@ -60,7 +60,7 @@ export default function Gracias() {
                 </span>
               </li>
               <li className="flex gap-3">
-                <CheckCircle2 className="size-4 text-primary-strong mt-0.5 shrink-0" />
+                <CheckCircle2 className="size-4 text-secondary-strong mt-0.5 shrink-0" />
                 <span>Prepara 2-3 referencias de sitios que te gusten y objetivos de tu PyME.</span>
               </li>
             </ul>

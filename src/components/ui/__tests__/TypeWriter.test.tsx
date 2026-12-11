@@ -54,6 +54,8 @@ describe("TypeWriter", () => {
     // durante la animación: AT lee el texto completo una sola vez (sr-only)
     // y la capa visible va aria-hidden, sin aria-live por tick
     expect(document.querySelector(".sr-only")?.textContent).toBe(text)
+    // el fantasma invisible reserva la altura final desde el primer frame (sin CLS)
+    expect(document.querySelector(".invisible")?.textContent).toBe(text)
     expect(screen.getByText("AB").closest("[aria-hidden='true']")).not.toBeNull()
 
     // tick 2 → "ABCD"
