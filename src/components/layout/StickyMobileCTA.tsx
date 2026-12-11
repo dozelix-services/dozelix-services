@@ -7,29 +7,51 @@ import { track } from "@/lib/analytics"
 import { useState, useEffect } from "react"
 
 /**
- * Visible solo desde mitad de página: el CTA aparece cuando el usuario
- * ya exploró contenido (scroll > 50% del recorrido), no al salir del hero.
+ * Visible solo tras pasar el hero (home, vía IntersectionObserver sobre
+ * #hero-sentinel) o el 50% del scroll (resto de páginas, fallback medido
+ * una sola vez y con setState solo si el booleano cambia).
  */
-function useMidPageVisible(fraction = 0.5) {
+function usePastHeroVisible(fraction = 0.5) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    const sentinel = document.getElementById("hero-sentinel")
+    if (sentinel && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(([entry]) => {
+        setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0)
+      })
+      io.observe(sentinel)
+      return () => io.disconnect()
+    }
+
+    let max = 0
+    let last = false
     let raf = 0
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight
+    }
     const check = () => {
       raf = 0
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      setVisible(max > 0 && window.scrollY > max * fraction)
+      const next = max > 0 && window.scrollY > max * fraction
+      if (next !== last) {
+        last = next
+        setVisible(next)
+      }
     }
     const onScroll = () => {
-      if (raf) return
-      raf = window.requestAnimationFrame(check)
+      if (!raf) raf = window.requestAnimationFrame(check)
     }
+    const onResize = () => {
+      measure()
+      check()
+    }
+    measure()
     check()
     window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
+    window.addEventListener("resize", onResize)
     return () => {
       window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
+      window.removeEventListener("resize", onResize)
       if (raf) window.cancelAnimationFrame(raf)
     }
   }, [fraction])
@@ -38,7 +60,7 @@ function useMidPageVisible(fraction = 0.5) {
 }
 
 export function StickyMobileCTA() {
-  const visible = useMidPageVisible(0.5)
+  const visible = usePastHeroVisible(0.5)
 
   useEffect(() => {
     // El CTA flota justo sobre la nav inferior real (altura + safe-area del dispositivo)
@@ -58,7 +80,7 @@ export function StickyMobileCTA() {
 
   return (
     <div
-      className={`md:hidden fixed bottom-[var(--sticky-cta-bottom,64px)] left-0 right-0 z-30 border-t border-border/40 bg-background/60 backdrop-blur-xl px-4 py-3 shadow-[0_-8px_32px_rgba(0,0,0,0.10)] transition-all duration-300 ${visible ? "translate-y-0" : "translate-y-[120%] pointer-events-none"}`}
+      className={`md:hidden fixed bottom-[var(--sticky-cta-bottom,64px)] left-0 right-0 z-30 border-t border-border/40 bg-background/60 backdrop-blur-xl px-4 py-3 shadow-[0_-8px_32px_rgba(0,0,0,0.10)] transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-[120%] pointer-events-none"}`}
       role="region"
       aria-label="Llamada a la acción principal"
     >

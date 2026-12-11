@@ -1,20 +1,9 @@
 import type { Metadata, Viewport } from "next"
-import { JetBrains_Mono } from "next/font/google"
 import "@/css/main.css"
 import { ClientLayout } from "./ClientLayout"
 import { SkipLink } from "@/components/ui/SkipLink"
 import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-  preload: false,
-  adjustFontFallback: true,
-  fallback: ["system-ui", "monospace"],
-})
 
 export const viewport: Viewport = {
   themeColor: [
@@ -180,7 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className="font-sans antialiased">
         <SkipLink />
         {/* Compensa barras fijas móviles (CTA + nav + safe-area iPhone) */}
         <div className="min-h-screen flex flex-col pb-[calc(10rem+env(safe-area-inset-bottom))] md:pb-0">

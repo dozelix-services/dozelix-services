@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container"
 
 export function Footer() {
   return (
-    <footer className="bg-card/30 backdrop-blur-xl border-t border-border/40 mt-16">
+    <footer className="bg-card/60 border-t border-border/40 mt-16">
       <Container className="py-8 md:py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-2">

@@ -18,7 +18,7 @@ export function ContactBlock({ icon, title, value, href, isLink = false }: Conta
       href={href}
       target={isLink ? "_blank" : undefined}
       rel={isLink ? "noopener noreferrer" : undefined}
-      className="bg-card/30 backdrop-blur-xl border border-border/40 p-6 rounded-3xl hover:border-primary/20 hover:bg-card/40 transition-all duration-300 flex items-center gap-4 group shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] hover:-translate-y-1"
+      className="bg-card/80 border border-border/40 p-6 rounded-3xl hover:border-primary/20 transition-[transform,border-color] duration-300 flex items-center gap-4 group shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1"
     >
       <IconBox className="p-2.5 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
         <Image
@@ -28,7 +28,7 @@ export function ContactBlock({ icon, title, value, href, isLink = false }: Conta
           height={24}
           loading="lazy"
           decoding="async"
-          className="size-6 object-contain dark:invert transition-all"
+          className="size-6 object-contain dark:invert"
         />
       </IconBox>
       <div>

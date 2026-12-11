@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Container } from "@/components/ui/Container"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { SkillsGrid } from "@/components/sections/SkillsGrid"
 import { ProcessSection } from "@/components/sections/ProcessSection"
@@ -47,7 +48,7 @@ const stats = [
 
 export default function Portafolio() {
   return (
-    <main>
+    <>
       <section className="py-20 md:py-32">
         <Container>
           <div className="max-w-3xl space-y-8">
@@ -64,7 +65,7 @@ export default function Portafolio() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-border/40 bg-card/30 px-4 py-3 backdrop-blur-md"
+                  className="rounded-2xl border border-border/40 bg-card/70 px-4 py-3"
                 >
                   <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
                     {stat.label}
@@ -79,7 +80,7 @@ export default function Portafolio() {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-card/20 py-20 backdrop-blur-md md:py-28">
+      <section className="border-y border-border bg-card/40 py-20 md:py-28">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -108,15 +109,13 @@ export default function Portafolio() {
               ¿Tienes un problema similar? Hablemos y descubramos cómo puedo ayudarte a
               resolverlo.
             </p>
-            <Link href="/contacto">
-              <Button size="lg" className="mx-auto gap-2">
-                Contactarme
-                <ArrowRight className="size-4" />
-              </Button>
+            <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "mx-auto gap-2" }))}>
+              Contactarme
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </Container>
       </section>
-    </main>
+    </>
   )
 }

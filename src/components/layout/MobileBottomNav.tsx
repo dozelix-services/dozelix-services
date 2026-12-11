@@ -33,7 +33,7 @@ export function MobileBottomNav() {
             key={item.label}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] min-h-[48px] rounded-xl transition-all duration-200 active:scale-95 ${
+            className={`flex flex-col items-center justify-center py-1 px-2 min-w-[56px] min-h-[48px] rounded-xl transition-[color,background-color,transform] duration-200 active:scale-95 ${
               active
                 ? "text-primary scale-105 font-bold"
                 : "text-muted-foreground hover:text-foreground active:scale-95"

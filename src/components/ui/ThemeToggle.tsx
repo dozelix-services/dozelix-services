@@ -46,7 +46,7 @@ export function ThemeToggle() {
     >
       <span className="absolute inset-0 flex items-center justify-center">
         <span
-          className={`absolute transition-all duration-300 ${
+          className={`absolute transition-[transform,opacity] duration-300 ${
             showSun ? "scale-100 opacity-100 rotate-0" : "scale-0 opacity-0 rotate-90"
           }`}
         >
@@ -75,7 +75,7 @@ export function ThemeToggle() {
         </span>
 
         <span
-          className={`absolute transition-all duration-300 ${
+          className={`absolute transition-[transform,opacity] duration-300 ${
             showMoon ? "scale-100 opacity-100 rotate-0" : "scale-0 opacity-0 -rotate-90"
           }`}
         >

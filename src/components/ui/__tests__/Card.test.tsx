@@ -9,8 +9,9 @@ describe("Card", () => {
     render(<Card className="custom">Hola</Card>)
     expect(screen.getByText("Hola")).toBeInTheDocument()
     expect(document.querySelector(".custom")).not.toBeNull()
-    // clase base backdrop-blur
-    expect(document.querySelector(".backdrop-blur-xl")).not.toBeNull()
+    // superficie sólida sin backdrop-blur (perf: sin capas de desenfoque)
+    expect(document.querySelector(".backdrop-blur-xl")).toBeNull()
+    expect(screen.getByText("Hola").classList.contains("bg-card/80")).toBe(true)
   })
 })
 

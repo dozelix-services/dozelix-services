@@ -4,15 +4,15 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-sans text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all duration-200 outline-none select-none rounded-full shadow-sm focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center border border-transparent bg-clip-padding font-sans text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-[transform,background-color,border-color,color,opacity] duration-200 outline-none select-none rounded-full shadow-sm focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:opacity-90 shadow-md shadow-primary/20",
         outline:
-          "border-border/50 text-foreground bg-card/30 backdrop-blur-md hover:bg-card/50 hover:border-primary/30",
+          "border-border/50 text-foreground bg-card/60 hover:bg-card/80 hover:border-primary/30",
         secondary:
-          "bg-card/40 backdrop-blur-md border border-border/40 text-secondary-foreground hover:bg-card/60",
+          "bg-card/70 border border-border/40 text-secondary-foreground hover:bg-card/90",
         ghost:
           "text-foreground hover:bg-muted/60",
         destructive:

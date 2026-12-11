@@ -36,10 +36,10 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`px-3.5 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
+                className={`px-3.5 py-2 text-sm font-medium rounded-full transition-[background-color,color,border-color] duration-200 ${
                   isActive(link.href)
-                    ? "bg-card/60 backdrop-blur-md border border-border/50 text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-card/30 hover:backdrop-blur-md"
+                    ? "bg-card border border-border/50 text-foreground shadow-sm"
+                    : "text-muted-foreground hover:text-foreground hover:bg-card/60"
                 }`}
               >
                 {link.label}

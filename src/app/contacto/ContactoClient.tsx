@@ -1,13 +1,10 @@
-"use client"
-
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { ContactBlock } from "@/components/sections/ContactBlock"
 import { CalPopup } from "@/components/ui/CalEmbed"
+import { TrackingButton } from "@/components/ui/TrackingButton"
 import { siteConfig } from "@/data/site"
-import { track } from "@/lib/analytics"
 import { Calendar } from "lucide-react"
-import { Button } from "@/components/ui/button"
 
 const mailIcon = "/icons/mail.svg"
 const mapPinIcon = "/icons/map-pin.svg"
@@ -51,7 +48,7 @@ export function ContactoClient() {
             />
           </div>
 
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6">
+          <div className="bg-card/80 border border-border/40 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6">
             <div className="space-y-2">
               <h2 className="text-xl font-bold text-foreground">Agenda una reunión</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -61,10 +58,10 @@ export function ContactoClient() {
             </div>
 
             <CalPopup>
-              <Button size="lg" className="w-full gap-2" onClick={() => track("cta_cal_click")}>
+              <TrackingButton event="cta_cal_click" size="lg" className="w-full gap-2">
                 <Calendar className="size-4" />
                 Agendar llamada
-              </Button>
+              </TrackingButton>
             </CalPopup>
 
             <p className="text-xs text-muted-foreground/70 text-center">

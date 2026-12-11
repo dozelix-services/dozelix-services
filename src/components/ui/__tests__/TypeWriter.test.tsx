@@ -51,6 +51,10 @@ describe("TypeWriter", () => {
       vi.advanceTimersByTime(40)
     })
     expect(screen.getByText("AB")).toBeInTheDocument()
+    // durante la animación: AT lee el texto completo una sola vez (sr-only)
+    // y la capa visible va aria-hidden, sin aria-live por tick
+    expect(document.querySelector(".sr-only")?.textContent).toBe(text)
+    expect(screen.getByText("AB").closest("[aria-hidden='true']")).not.toBeNull()
 
     // tick 2 → "ABCD"
     await act(async () => {

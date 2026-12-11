@@ -1,12 +1,8 @@
-"use client"
-
 import { Badge } from "@/components/ui/Badge"
-import { Button } from "@/components/ui/button"
 import { Container } from "@/components/ui/Container"
 import { TypeWriter } from "@/components/ui/TypeWriter"
+import { TrackLink } from "@/components/ui/TrackLink"
 import { HeroDecor } from "@/components/sections/HeroDecor"
-import { track } from "@/lib/analytics"
-import Link from "next/link"
 import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react"
 
 export function Hero() {
@@ -34,18 +30,14 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 min-h-[56px]">
-            <Link href="/contacto" onClick={() => track("cta_agendar_asesoria")}>
-              <Button size="lg" className="gap-2 group w-full sm:w-auto justify-center">
-                Agendar asesoría gratis
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </Link>
-            <Link href="/servicios" onClick={() => track("cta_explorar_servicios")}>
-              <Button size="lg" variant="ghost" className="gap-2 w-full sm:w-auto justify-center text-sm">
-                Explorar servicios
-                <ArrowRight className="size-4 opacity-60" />
-              </Button>
-            </Link>
+            <TrackLink href="/contacto" event="cta_agendar_asesoria" size="lg" className="gap-2 group w-full sm:w-auto justify-center">
+              Agendar asesoría gratis
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            </TrackLink>
+            <TrackLink href="/servicios" event="cta_explorar_servicios" size="lg" variant="ghost" className="gap-2 w-full sm:w-auto justify-center text-sm">
+              Explorar servicios
+              <ArrowRight className="size-4 opacity-60" />
+            </TrackLink>
           </div>
           <p className="text-xs text-muted-foreground -mt-2">Respuesta en &lt;24h hábiles · Sin compromiso</p>
 

@@ -1,7 +1,7 @@
 // Simple analytics helper - Plausible cookieless-first
 // Usage: track('cta_cal_click') -> plausible or dataLayer
 
-type AnalyticsEvent =
+export type AnalyticsEvent =
   | "cta_cal_click"
   | "cta_explorar_servicios"
   | "cta_agendar_asesoria"

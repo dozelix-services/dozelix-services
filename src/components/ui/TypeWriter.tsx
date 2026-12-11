@@ -39,12 +39,18 @@ export function TypeWriter({ text, speed = 40, onDone }: Props) {
     return () => clearInterval(interval)
   }, [text, speed, onDone])
 
+  // Durante la animación el texto completo vive en sr-only (una sola lectura
+  // para AT); la capa visible es aria-hidden para no anunciar cada tick.
+  if (done) {
+    return <span>{text}</span>
+  }
   return (
-    <span aria-live="polite" aria-atomic="true">
-      <span>{displayed}</span>
-      {!done && (
-        <span aria-hidden="true" className="inline-block w-[10px] h-[1em] bg-primary ml-0.5 animate-blink" />
-      )}
+    <span>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">
+        {displayed}
+        <span className="inline-block w-[10px] h-[1em] bg-primary ml-0.5 animate-blink" />
+      </span>
     </span>
   )
 }

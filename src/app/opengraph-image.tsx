@@ -17,7 +17,6 @@ export default function OGImage() {
           alignItems: "center",
           justifyContent: "center",
           background: "#12100e",
-          fontFamily: `"JetBrains Mono", monospace`,
           position: "relative",
           overflow: "hidden",
         }}

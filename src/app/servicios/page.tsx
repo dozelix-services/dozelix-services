@@ -6,7 +6,8 @@ import { Reveal } from "@/components/ui/Reveal"
 import { services } from "@/data/services"
 import { Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck, ArrowRight } from "lucide-react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { siteConfig } from "@/data/site"
 
 export const metadata: Metadata = {
@@ -73,16 +74,14 @@ export default function Servicios() {
         </div>
 
         <Reveal delay={120}>
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
+          <div className="bg-card/80 border border-border/40 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas un proyecto a la medida?</h2>
             <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
               Cuéntanos qué tienes en mente y te entregamos una propuesta clara y sin compromisos.
             </p>
-            <Link href="/contacto">
-              <Button size="lg" className="gap-2">
-                Solicitar cotización
-                <ArrowRight className="size-4" />
-              </Button>
+            <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "gap-2" }))}>
+              Solicitar cotización
+              <ArrowRight className="size-4" />
             </Link>
           </div>
         </Reveal>

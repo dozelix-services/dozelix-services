@@ -25,11 +25,11 @@ export function ProjectFilters({ categorias, value, onChange }: ProjectFiltersPr
             aria-pressed={activo}
             onClick={() => onChange(categoria.value)}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-all duration-200",
+              "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-[background-color,border-color,color,box-shadow] duration-200",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
               activo
                 ? "border-primary bg-primary text-primary-foreground shadow-sm"
-                : "border-border/60 bg-card/30 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                : "border-border/60 bg-card/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
             )}
           >
             {categoria.label}

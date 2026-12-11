@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Container } from "@/components/ui/Container"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { IconBox } from "@/components/ui/IconBox"
 import { ArrowRight, Home, Search, Mail, FileQuestion } from "lucide-react"
 
@@ -30,24 +31,18 @@ export default function NotFound() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <Link href="/">
-              <Button size="lg" className="gap-2 w-full sm:w-auto">
-                <Home className="size-4" />
-                Volver al inicio
-              </Button>
+            <Link href="/" className={cn(buttonVariants({ size: "lg", className: "gap-2 w-full sm:w-auto" }))}>
+              <Home className="size-4" />
+              Volver al inicio
             </Link>
-            <Link href="/contacto">
-              <Button size="lg" variant="outline" className="gap-2 w-full sm:w-auto">
-                <Mail className="size-4" />
-                Contacto
-              </Button>
+            <Link href="/contacto" className={cn(buttonVariants({ size: "lg", variant: "outline", className: "gap-2 w-full sm:w-auto" }))}>
+              <Mail className="size-4" />
+              Contacto
             </Link>
-            <Link href="/servicios">
-              <Button size="lg" variant="outline" className="gap-2 w-full sm:w-auto">
-                <Search className="size-4" />
-                Ver servicios
-                <ArrowRight className="size-4" />
-              </Button>
+            <Link href="/servicios" className={cn(buttonVariants({ size: "lg", variant: "outline", className: "gap-2 w-full sm:w-auto" }))}>
+              <Search className="size-4" />
+              Ver servicios
+              <ArrowRight className="size-4" />
             </Link>
           </div>
 

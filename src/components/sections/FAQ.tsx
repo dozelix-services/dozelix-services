@@ -25,7 +25,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="relative py-20 md:py-28 bg-card/20 backdrop-blur-md">
+    <section className="relative py-20 md:py-28 bg-card/40">
       <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent" />
       <Container>
         <Reveal>
@@ -44,7 +44,7 @@ export function FAQ() {
           {faqs.map((faq, i) => (
             <Reveal key={i} delay={i * 80}>
               <article
-                className="bg-card/30 backdrop-blur-xl border border-border/40 p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-primary/20 hover:bg-card/40 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group h-full"
+                className="bg-card/80 border border-border/40 p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-primary/20 transition-[transform,border-color] duration-300 flex flex-col justify-between group h-full"
               >
                 <div>
                   <IconBox className="size-10 mb-5 font-bold group-hover:scale-110">

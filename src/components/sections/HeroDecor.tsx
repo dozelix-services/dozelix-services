@@ -40,8 +40,8 @@ export function HeroDecor() {
         />
       </svg>
 
-      {/* Card glass principal — simula browser mock */}
-      <div className="relative glass-strong rounded-3xl p-3 animate-glass-float">
+      {/* Card principal — simula browser mock */}
+      <div className="relative rounded-3xl border border-border/60 bg-card p-3 shadow-glass-strong">
         {/* Browser header */}
         <div className="flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
           <div className="flex items-center gap-1.5">

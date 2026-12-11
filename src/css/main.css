@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-@source "./src/app";
-@source "./src/components";
-@source "./src/lib";
+@source "../app";
+@source "../components";
+@source "../lib";
 
 /* Modo oscuro por clase en <html> — única clase, ausencia = claro */
 @custom-variant dark (&:is(.dark *));
@@ -37,19 +37,16 @@
   --z-overlay: 60;
   --z-menu: 70;
 
-  /* Fonts */
-  --font-sans: "JetBrains Mono", monospace, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Fonts del navegador (sin webfont): cero descarga, sin FOUT ni síntesis de pesos */
+  --font-sans: ui-sans-system, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* Animaciones */
   --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
-  --animate-glass-float: glass-float 6s ease-in-out infinite;
 
   /* Shadows */
-  --shadow-glass: 0 8px 32px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.12);
   --shadow-glass-strong: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.14);
-  --shadow-glass-subtle: 0 4px 24px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.10);
 
   @keyframes pulse-glow {
     0%, 100% { opacity: 0.4; }
@@ -58,10 +55,6 @@
   @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
-  }
-  @keyframes glass-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
   }
 }
 
@@ -166,10 +159,7 @@
     .dark body {
       background-image: radial-gradient(500px 300px at 50% 0%, color-mix(in oklab, var(--color-primary) 8%, transparent), transparent 60%);
     }
-    /* perf: desactiva backdrop-filter en móvil — evita 13 capas blur en N4100/Mali-G57 — ver CHANGELOG 1.2.0 */
-    .glass,
-    .glass-strong,
-    .glass-subtle,
+    /* perf: desactiva backdrop-filter en móvil — evita capas blur en N4100/Mali-G57 — ver CHANGELOG 1.2.0 */
     .backdrop-blur,
     .backdrop-blur-md,
     .backdrop-blur-xl,
@@ -177,14 +167,10 @@
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    .glass { background: color-mix(in oklab, var(--color-card) 95%, transparent) !important; }
-    .glass-strong { background: color-mix(in oklab, var(--color-card) 98%, transparent) !important; }
-    .glass-subtle { background: color-mix(in oklab, var(--color-card) 90%, transparent) !important; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-pulse-glow,
-    .animate-glass-float {
+    .animate-pulse-glow {
       animation: none;
     }
     .reveal {
@@ -201,43 +187,19 @@
 }
 
 @layer utilities {
-  /* Glassmorfismo: cristal translúcido con brillo superior — la paleta la aportan los tokens */
-  .glass {
-    background-color: color-mix(in oklab, var(--color-card) 40%, transparent);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-width: 1px;
-    border-color: color-mix(in oklab, var(--color-border) 50%, transparent);
-    box-shadow: var(--shadow-glass);
-  }
-  .glass-strong {
-    background-color: color-mix(in oklab, var(--color-card) 60%, transparent);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    border-width: 1px;
-    border-color: color-mix(in oklab, var(--color-border) 60%, transparent);
-    box-shadow: var(--shadow-glass-strong);
-  }
-  .glass-subtle {
-    background-color: color-mix(in oklab, var(--color-card) 30%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-width: 1px;
-    border-color: color-mix(in oklab, var(--color-border) 40%, transparent);
-    box-shadow: var(--shadow-glass-subtle);
-  }
+  /* Sin will-change preventivo: cada .reveal promoviendo capa desde el
+     primer paint costaba memoria por elemento; el navegador promueve
+     solo al correr la transición. */
   .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition:
       opacity 600ms ease-out,
       transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
   }
   .reveal.in {
     opacity: 1;
     transform: none;
-    will-change: auto;
   }
   @media (max-width: 640px) {
     .reveal {

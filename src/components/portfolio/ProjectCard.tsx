@@ -20,8 +20,8 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card/30 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-card/40",
-        "shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card/80 transition-[transform,border-color] duration-300 hover:-translate-y-1",
+        "shadow-[0_8px_32px_rgba(0,0,0,0.06)]",
         destacado
           ? "border-primary/30 hover:border-primary/50"
           : "border-border/40 hover:border-primary/25"

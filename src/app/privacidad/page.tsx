@@ -42,7 +42,7 @@ export default function Privacidad() {
         </div>
 
         <article className="max-w-3xl prose prose-sm sm:prose-base dark:prose-invert prose-headings:font-bold prose-a:text-primary hover:prose-a:underline">
-          <div className="bg-card/40 backdrop-blur-xl border border-border/40 rounded-3xl p-6 sm:p-10 space-y-8 not-prose shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+          <div className="bg-card/80 border border-border/40 rounded-3xl p-6 sm:p-10 space-y-8 not-prose shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
 
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Responsable del tratamiento</h2>

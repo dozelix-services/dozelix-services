@@ -45,7 +45,7 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Aviso de cookies"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-[0_-8px_30px_rgba(0,0,0,0.12)] pb-[env(safe-area-inset-bottom)] max-h-[85dvh] overflow-y-auto overscroll-contain md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded-3xl md:border md:pb-0 md:max-h-none"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] pb-[env(safe-area-inset-bottom)] max-h-[85dvh] overflow-y-auto overscroll-contain md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded-3xl md:border md:pb-0 md:max-h-none"
     >
       <div className="p-5 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-4">

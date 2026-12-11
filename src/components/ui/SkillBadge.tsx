@@ -4,17 +4,17 @@ const levelConfig: Record<SkillItem["level"], { label: string; className: string
   avanzado: {
     label: "Avanzado",
     className:
-      "bg-primary/15 backdrop-blur-md text-primary border-primary/25",
+      "bg-primary/15 text-primary border-primary/25",
   },
   intermedio: {
     label: "Intermedio",
     className:
-      "bg-secondary/50 backdrop-blur-md text-muted-foreground border-secondary",
+      "bg-secondary/50 text-muted-foreground border-secondary",
   },
   basico: {
     label: "Básico",
     className:
-      "bg-muted/50 backdrop-blur-md text-muted-foreground/70 border-border",
+      "bg-muted/50 text-muted-foreground/70 border-border",
   },
 }
 
