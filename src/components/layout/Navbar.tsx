@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { Container } from "@/components/ui/Container"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { LogoMark } from "@/components/ui/LogoMark"
 import { ThemeToggle } from "@/components/ui/ThemeToggle"
 import { handleSameRouteClick } from "@/lib/scroll-top"
 
@@ -27,9 +26,8 @@ export function Navbar() {
         <Link
           href="/"
           onClick={(e) => handleSameRouteClick(e, pathname, "/")}
-          className="flex items-center gap-2.5 text-foreground font-bold text-lg tracking-tight"
+          className="flex items-center text-foreground font-bold text-lg tracking-tight"
         >
-          <LogoMark className="size-8 shrink-0" />
           <span>
             dozelix <span className="text-secondary-strong">Services</span>
           </span>

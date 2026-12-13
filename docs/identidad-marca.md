@@ -1,8 +1,8 @@
 # Identidad de marca — dozelix Services
 
 Fecha: 2026-12-12 · Responsable de uso: todo el frontend y perfiles públicos
-de la empresa. Esta guía formaliza lo que ya vive en `public/brand/`,
-`src/components/ui/LogoMark.tsx` y los tokens de `src/css/main.css`.
+de la empresa. Esta guía formaliza lo que ya vive en `public/brand/` y
+los tokens de `src/css/main.css`.
 
 ## Concepto
 
@@ -26,14 +26,15 @@ punto centro (56,46) r3.
 
 | Archivo | Uso |
 |---|---|
-| `mark.svg` | Marca sobre azul rey. Favicon, avatar, navbar. |
+| `mark.svg` | Marca sobre azul rey. Favicon, avatar. |
 | `mark-ink.svg` | Marca sobre tinta. Cuando el azul compite con otro elemento. |
 | `logo.svg` | Lockup horizontal para fondos claros (documentos, presentaciones). |
 | `logo-reversed.svg` | Lockup horizontal para fondos oscuros. |
 | `mark-512.png` | Avatar de la organización en GitHub y redes (subir manual). |
 
-En la web, el componente `LogoMark` replica `mark.svg` en JSX (sin petición
-extra). El favicon (`public/favicon.svg` + PNGs generados) es la misma marca.
+En la web no se usa marca gráfica en navbar/footer: solo el lockup
+tipográfico «dozelix Services» (2026-12-13). El favicon
+(`public/favicon.svg` + PNGs generados) es la misma marca.
 
 ## Color
 
@@ -66,8 +67,7 @@ tokens con contraste AA verificado por `theme-contrast.test.ts`.
 
 - **UI**: iconos de línea Lucide, trazo 2px, grilla 24. Solo cuando
   identifican algo real (canales de contacto, categorías, acciones).
-- **Tecnología**: logos de marca en tinta o color de marca (simple-icons /
-  SVG locales en `public/skills/`), nunca imágenes externas por CSP.
+- **Tecnología**: nombres en texto, sin logos de marca (2026-12-13).
 - **Prohibido**: gradientes, sombras de color, glow, glassmorphism,
   emojis como iconos, iconos-cliché decorativos (Sparkles y similares).
 
@@ -90,8 +90,8 @@ Habla la **empresa** (tienda SpA), nunca una persona:
 
 ## Aplicaciones
 
-- **Web**: navbar/footer con `LogoMark`, OG con placa azul + «d» + punto,
-  favicon + manifest con la marca en PNG.
+- **Web**: navbar/footer solo con lockup tipográfico, OG con placa azul +
+  «d» + punto, favicon + manifest con la marca en PNG.
 - **GitHub org**: subir `mark-512.png` como avatar desde la configuración
   de la organización (la API no permite avatar por API).
 - **Documentos**: `logo.svg` sobre papel; `logo-reversed.svg` sobre tinta

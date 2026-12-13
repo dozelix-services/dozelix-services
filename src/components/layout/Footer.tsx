@@ -1,15 +1,13 @@
 import Link from "next/link"
 import { Container } from "@/components/ui/Container"
 import { siteConfig } from "@/data/site"
-import { LogoMark } from "@/components/ui/LogoMark"
 
 export function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-16">
       <Container className="py-8 md:py-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
-            <LogoMark className="size-6 shrink-0" />
+          <div className="flex items-center">
             <span className="font-bold text-sm text-foreground tracking-tight">dozelix <span className="text-secondary-strong">Services</span></span>
           </div>
 

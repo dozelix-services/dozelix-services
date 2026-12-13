@@ -5,7 +5,6 @@ import { CalPopup } from "@/components/ui/CalEmbed"
 import { TrackingButton } from "@/components/ui/TrackingButton"
 import { siteConfig } from "@/data/site"
 import { Calendar, ExternalLink, MapPin } from "lucide-react"
-import { siGithub } from "simple-icons"
 import { ContactoForm } from "./ContactoForm"
 
 // Dos columnas en escritorio (2026-12-13): el formulario a la izquierda y
@@ -70,13 +69,6 @@ export function ContactoClient() {
               </figcaption>
             </figure>
             <ContactBlock
-              icon={
-                // Logo oficial de GitHub (simple-icons, mismo criterio que
-                // SkillBadge); en foreground para que se lea en ambos temas.
-                <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 text-foreground" aria-hidden="true">
-                  <path d={siGithub.path} />
-                </svg>
-              }
               title="GitHub"
               value="Ver repositorios y proyectos"
               href={`https://github.com/${siteConfig.socials.github}`}

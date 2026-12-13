@@ -27,7 +27,7 @@ describe("Navbar", () => {
     vi.restoreAllMocks()
   })
 
-  it("renderiza logo y links", () => {
+  it("renderiza marca y links", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/")
     render(<Navbar />)
     expect(screen.getByText(/dozelix/i)).toBeInTheDocument()
@@ -47,7 +47,7 @@ describe("Navbar", () => {
     expect(inactive).not.toHaveAttribute("aria-current")
   })
 
-  it("el logo en la vista principal sube al inicio con scroll suave", () => {
+  it("la marca en la vista principal sube al inicio con scroll suave", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/")
     render(<Navbar />)
     const logo = screen.getByRole("link", { name: /dozelix/i })
@@ -55,7 +55,7 @@ describe("Navbar", () => {
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" })
   })
 
-  it("el logo en la vista principal respeta reduced-motion", () => {
+  it("la marca en la vista principal respeta reduced-motion", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/")
     vi.spyOn(window, "matchMedia").mockImplementation(
       (query: string) =>
@@ -75,7 +75,7 @@ describe("Navbar", () => {
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "auto" })
   })
 
-  it("el logo desde otra ruta no intercepta la navegación", () => {
+  it("la marca desde otra ruta no intercepta la navegación", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/servicios")
     render(<Navbar />)
     const logo = screen.getByRole("link", { name: /dozelix/i })
@@ -84,7 +84,7 @@ describe("Navbar", () => {
     expect(window.scrollTo).not.toHaveBeenCalled()
   })
 
-  it("un link a la ruta actual (Portafolio en /portafolio) sube al inicio igual que el logo", () => {
+  it("un link a la ruta actual (Portafolio en /portafolio) sube al inicio igual que la marca", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/portafolio")
     render(<Navbar />)
     const link = screen.getByRole("link", { name: "Portafolio" })
