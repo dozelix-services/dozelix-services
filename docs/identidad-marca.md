@@ -17,8 +17,10 @@ de la empresa. Esta guía formaliza lo que ya vive en `public/brand/`,
   identidad es plana porque el sitio también lo es (ver
   `docs/diseno-anti-slop.md`).
 
-Construcción en grilla 64×64: cuadrado radio 14 · vástago x19–29, y13–51 ·
-cuenco centro (34,38) r13 con contraforma r6.5 · punto centro (52,47) r3.5.
+Construcción en grilla 64×64: cuadrado radio 14 · vástago derecho x35–45,
+y13–51 · cuenco inferior izquierdo centro (30,38) r13 con contraforma r6.5 ·
+punto centro (52,47) r3.5. (Ojo: vástago a la derecha = «d»; a la izquierda
+sería una «b» — error corregido el 2026-12-12.)
 
 ## Archivos (`public/brand/`)
 
