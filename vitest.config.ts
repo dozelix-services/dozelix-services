@@ -20,7 +20,6 @@ export default defineConfig({
         "src/lib/**/*.{ts,tsx}",
         "src/data/**/*.{ts,tsx}",
         "src/components/**/*.{ts,tsx}",
-        "src/middleware.ts",
         "src/app/contacto/ContactoClient.tsx",
         "src/app/opengraph-image.tsx",
       ],

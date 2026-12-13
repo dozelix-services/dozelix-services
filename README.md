@@ -4,19 +4,16 @@ Desarrollo web y de software pragmático, rápido y sin complicaciones. Next.js 
 
 ## CI/CD
 
-| Workflow | Status |
-|----------|--------|
-| Typecheck | ![Typecheck](https://github.com/dozelix/dozelix-services/actions/workflows/typecheck.yml/badge.svg) |
-| Lint | ![Lint](https://github.com/dozelix/dozelix-services/actions/workflows/lint.yml/badge.svg) |
-| Test | ![Test](https://github.com/dozelix/dozelix-services/actions/workflows/test.yml/badge.svg) |
-| Build | ![Build](https://github.com/dozelix/dozelix-services/actions/workflows/build.yml/badge.svg) |
+![CI](https://github.com/dozelix-services/dozelix-services/actions/workflows/ci.yml/badge.svg)
+
+Un solo workflow (`.github/workflows/ci.yml`) con matriz build/lint/test/typecheck.
 
 ## Stack
 
 - **Framework**: Next.js 16 (App Router)
-- **UI**: React 19, shadcn/ui, Tailwind CSS 4
+- **UI**: React 19, Tailwind CSS 4; componentes propios en `src/components/ui/` (`cva` + `cn()`, sin shadcn/@radix)
 - **Language**: TypeScript 5 (strict)
-- **Toolchain**: Vitest 4 + Vite + ESLint
+- **Toolchain**: ESLint 9; Vitest 4 solo para tests (dev/build van por Next)
 - **Testing**: Vitest 4 + Testing Library
 - **Deploy**: Vercel
 - **Package Manager**: pnpm 9

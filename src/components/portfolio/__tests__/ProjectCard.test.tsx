@@ -48,6 +48,11 @@ describe("ProjectCard", () => {
     expect(repo).toHaveAttribute("target", "_blank")
   })
 
+  it("no enlaza repositorio cuando no hay githubUrl público", () => {
+    render(<ProjectCard proyecto={{ ...base, githubUrl: undefined }} />)
+    expect(screen.queryByRole("link", { name: /repositorio/i })).not.toBeInTheDocument()
+  })
+
   it("enlaza la demo solo cuando existe", () => {
     const { rerender } = render(<ProjectCard proyecto={base} />)
     expect(screen.queryByRole("link", { name: /demo/i })).not.toBeInTheDocument()

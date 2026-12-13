@@ -1,39 +1,41 @@
-import { Badge } from "@/components/ui/Badge"
 import { Container } from "@/components/ui/Container"
-import { TypeWriter } from "@/components/ui/TypeWriter"
 import { TrackLink } from "@/components/ui/TrackLink"
 import { HeroDecor } from "@/components/sections/HeroDecor"
-import { ArrowRight, Sparkles, CheckCircle2 } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+
+// Anti-SLOP: sin orbes con blur ni badges con brillo. La tienda se presenta
+// como catálogo: qué se vende, en qué plazo y con qué pago — datos, no
+// adjetivos. A la derecha vuelve la web embebida en CSS (HeroDecor),
+// restaurada por decisión del negocio (2026-12-12): es la primera impresión
+// que él quiere para el hero.
+const datos = [
+  { etiqueta: "Plazo", valor: "5–10 días hábiles" },
+  { etiqueta: "Pago", valor: "50% + 50%, sin suscripción" },
+  { etiqueta: "Alcance", valor: "Web, tienda online o sistema a medida" },
+]
 
 export function Hero() {
   return (
-    <section className="hero-section relative overflow-hidden bg-transparent py-12 md:py-16 lg:py-14 xl:py-16">
-      {/* Orbs: aislados en contenedor overflow-hidden para evitar CLS 0.303 — ver CHANGELOG 1.2.0 */}
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[400px] h-[400px] bg-primary/15 rounded-full blur-[60px] motion-safe:animate-pulse-glow max-sm:blur-[40px] max-sm:opacity-60" />
-        <div className="absolute top-1/3 left-[-5%] w-[320px] h-[320px] bg-primary/10 rounded-full blur-[50px] max-sm:hidden" />
-      </div>
-
-      <Container className="relative z-10 grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 items-center">
+    <section className="hero-section relative py-10 md:py-16 lg:py-14 xl:py-16">
+      <Container className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 items-center">
         <div className="max-w-2xl space-y-6">
-          <Badge>
-            <Sparkles className="size-3.5 text-primary-strong" />
-            Desarrollo web & sistemas para PyMEs en Chile
-          </Badge>
-
-            <h1 className="hero-title font-sans text-4xl sm:text-5xl lg:text-[2.9rem] xl:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08]">
-              Haz que tu negocio destaque y <span className="text-secondary-strong">venda más online</span>
-            </h1>
-
-          <p className="max-w-2xl text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
-            <TypeWriter text="Creamos páginas web profesionales, tiendas online y software a medida rápidos, modernos y adaptados a la realidad de tu PyME. Sin suscripciones abusivas ni dolores de cabeza." />
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-strong">
+            Desarrollo web &amp; sistemas para PyMEs en Chile
           </p>
 
+          <h1 className="hero-title font-sans text-4xl sm:text-5xl lg:text-[2.9rem] xl:text-5xl font-extrabold tracking-tight text-foreground leading-[1.08]">
+            Páginas web y tiendas online que ayudan a tu PyME a vender más
+          </h1>
+
+          {/* Texto completo en SSR, visible en el primer paint */}
+          <p className="max-w-2xl text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
+            Creamos tu web, tienda online o sistema a medida en 5 a 10 días hábiles. Catálogo de servicios con precio cerrado tras una llamada de 30 minutos, sin suscripciones.
+          </p>
+
+          {/* Sin CTA «Agendar» en el hero: duplicaba al botón fijo móvil de
+              Cal.com y al de la navbar (decisión del negocio, 2026-12-12).
+              El único «Agendar asesoría gratis» visible es el fijo. */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 min-h-[56px]">
-            <TrackLink href="/contacto" event="cta_agendar_asesoria" size="lg" className="gap-2 group w-full sm:w-auto justify-center">
-              Agendar asesoría gratis
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </TrackLink>
             <TrackLink href="/servicios" event="cta_explorar_servicios" size="lg" variant="ghost" className="gap-2 w-full sm:w-auto justify-center text-sm">
               Explorar servicios
               <ArrowRight className="size-4 opacity-60" />
@@ -41,22 +43,20 @@ export function Hero() {
           </div>
           <p className="text-xs text-muted-foreground -mt-2">Respuesta en &lt;24h hábiles · Sin compromiso</p>
 
-          <div className="pt-6 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-muted-foreground">
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="size-4 text-secondary-strong shrink-0 mt-0.5" />
-              <span><strong className="text-foreground">5-10 días hábiles</strong> — Resultados rápidos sin meses de espera</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="size-4 text-secondary-strong shrink-0 mt-0.5" />
-              <span><strong className="text-foreground">Aparece en Google Chile</strong> — SEO local incluido desde el día 1</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <CheckCircle2 className="size-4 text-secondary-strong shrink-0 mt-0.5" />
-              <span><strong className="text-foreground">Tú controlas todo</strong> — Panel simple, sin depender de un programador</span>
-            </div>
-          </div>
+          <dl className="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4 border-t border-border pt-6">
+            {datos.map((dato) => (
+              <div key={dato.etiqueta}>
+                <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                  {dato.etiqueta}
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-foreground">{dato.valor}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="flex justify-center items-center lg:justify-center">
+        {/* Web embebida en CSS solo en escritorio: en móvil suma HTML/paint
+            sin aportar al mensaje (restaurada por decisión del negocio). */}
+        <div className="hidden lg:flex justify-center items-center">
           <HeroDecor />
         </div>
       </Container>

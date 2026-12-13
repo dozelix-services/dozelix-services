@@ -14,8 +14,9 @@ export function CookieBanner() {
   useEffect(() => {
     const existing = readConsent()
     if (!existing?.decided) {
-      // small delay to avoid CLS on load
-      const t = setTimeout(() => setVisible(true), 800)
+      // Regla de 3 segundos: no tapar CTAs ni la navegación inferior móvil
+      // durante la ventana de decisión inicial (antes aparecía a los 800 ms).
+      const t = setTimeout(() => setVisible(true), 3000)
       return () => clearTimeout(t)
     }
   }, [])
@@ -45,7 +46,7 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label="Aviso de cookies"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] pb-[env(safe-area-inset-bottom)] max-h-[85dvh] overflow-y-auto overscroll-contain md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded-3xl md:border md:pb-0 md:max-h-none"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] max-h-[85dvh] overflow-y-auto overscroll-contain md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded-lg md:border md:pb-0 md:max-h-none"
     >
       <div className="p-5 sm:p-6 space-y-4">
         <div className="flex items-start justify-between gap-4">
@@ -53,7 +54,7 @@ export function CookieBanner() {
           <button
             onClick={rejectAll}
             aria-label="Cerrar aviso de cookies"
-            className="flex size-11 shrink-0 items-center justify-center rounded-full hover:bg-muted text-muted-foreground active:scale-95"
+            className="flex size-11 shrink-0 items-center justify-center rounded-md hover:bg-muted text-muted-foreground"
           >
             <X className="size-4" />
           </button>
@@ -75,7 +76,7 @@ export function CookieBanner() {
               Aceptar todo
             </Button>
             <Button onClick={rejectAll} variant="outline" size="sm" className="w-full sm:w-auto">
-              Rechazar analíticas
+              Mantener necesarias
             </Button>
             <Button
               onClick={() => setCustomize(true)}
@@ -88,7 +89,7 @@ export function CookieBanner() {
             </Button>
           </div>
         ) : (
-          <div className="space-y-4 border-t border-border/60 pt-4">
+          <div className="space-y-4 border-t border-border pt-4">
             <label className="flex items-start gap-3 text-sm">
               <input type="checkbox" checked disabled className="mt-1 accent-primary" aria-label="Cookies necesarias siempre activas" />
               <span className="flex-1">
@@ -120,7 +121,7 @@ export function CookieBanner() {
           </div>
         )}
 
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           Gestionamos consentimiento según Ley 19.628 y principios ISO/IEC 27701. Puedes cambiarlo borrando `localStorage` clave `{STORAGE_KEY}`.
         </p>
       </div>

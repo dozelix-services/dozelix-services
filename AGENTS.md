@@ -41,7 +41,7 @@ pnpm deploy        # pnpm dlx vercel --prod (solo con pedido explícito)
 
 - Vitest 4 + happy-dom + Testing Library, `globals: true`; tests colocados en `__tests__/` junto al módulo (`src/**/*.{test,spec}.{ts,tsx}`), sin Playwright/E2E.
 - `vitest.setup.ts` ya mockea `next/font/google`, `next/image`, `next/link`, `next/dynamic`, `next/navigation`, `next/script`, `@vercel/og`, `@calcom/embed-react`, `matchMedia`, observers y `localStorage`: no re-mockear en cada test; si entra una API `next/*` nueva, agregar el mock ahí.
-- Coverage solo incluye `src/lib`, `src/data`, `src/components`, `ContactoClient` y `opengraph-image`; su include aún nombra `src/middleware.ts`, pero el archivo real es `src/proxy.ts` (Next 16 renombró middleware a proxy).
+- Coverage solo incluye `src/lib`, `src/data`, `src/components`, `ContactoClient` y `opengraph-image`.
 - `maxConcurrency: 2` a propósito (RAM del N4100): no subir paralelismo ni correr suites en paralelo.
 
 ## Git y deploy
@@ -53,8 +53,8 @@ pnpm deploy        # pnpm dlx vercel --prod (solo con pedido explícito)
 
 ## Gotchas verificados
 
-- **CSP/headers duplicados**: la CSP estricta y los headers de seguridad viven a la vez en `src/proxy.ts` (matcher que excluye `api`, `_next/static`, `_next/image`, favicons) y en los `headers` de `vercel.json`; el redirect `dozelix.cl` → `www.dozelix.cl` también está duplicado entre `next.config.ts` y `vercel.json`. Al cambiar CSP o ese redirect, sincronizar ambas fuentes (un origen nuevo —p. ej. un form externo— hoy choca con `form-action 'none'`).
+- **CSP/headers, fuente única**: la CSP estricta, los headers de seguridad y el redirect `dozelix.cl` → `www.dozelix.cl` viven solo en `next.config.ts` (`headers()`/`redirects()`, cubren `/:path*` incl. estáticos y públicos). `vercel.json` conserva solo build + `Cache-Control` immutable de `/_next/static` (Next no deja sobreescribirlo vía `headers()`). El `proxy.ts` anterior se eliminó el 2026-12-11; el regresión test es `src/app/__tests__/next-config.test.ts`. Un origen nuevo —p. ej. un form externo— hoy choca con `form-action 'none'`.
 - ESLint actual: solo `eslint-config-next/core-web-vitals` + `react-hooks/set-state-in-effect: off` en `eslint.config.js` (sin `react-refresh`).
 - Vitest usa Vite solo para tests; `next dev`/`next build` van por su lado. No fusionar configs.
-- Docs muertas: `.opencode/command/{deploy,git,onboarding}.md` describen Vite/EmailJS/`feature/*→develop→main`; `.devcontainer/` usa `npm install` y puerto 5173 (nombre «Diavel»); los badges del README apuntan a workflows separados que no existen. Ignorar todo eso: la realidad es pnpm + `:3000` + Next 16. El CI real es un único `.github/workflows/ci.yml` (matriz build/lint/test/typecheck; el job de test además corre `test:ci` y sube `coverage/`).
+- Docs muertas removidas el 2026-12-11: se borraron `.opencode/command/{git,onboarding}.md` y `.devcontainer/` (Vite/EmailJS/`feature/*→develop`, `npm`, puerto 5173, «Diavel»); `deploy.md` quedó reescrito a la realidad pnpm + `main` y el README apunta al único workflow real. La realidad es pnpm + `:3000` + Next 16. El CI real es un único `.github/workflows/ci.yml` (matriz build/lint/test/typecheck; el job de test corre `test:ci` y sube `coverage/`).
 - Comunicación: entregar información como listas y tablas. Código/comentarios en el idioma del archivo (mayoría español en UI y datos, identificadores en inglés).

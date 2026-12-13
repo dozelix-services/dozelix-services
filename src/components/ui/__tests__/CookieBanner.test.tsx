@@ -22,18 +22,23 @@ describe("CookieBanner", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("muestra tras 800ms si no hay consent", async () => {
+  it("muestra tras 3000ms si no hay consent (regla de 3 segundos)", async () => {
     render(<CookieBanner />)
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     act(() => {
-      vi.advanceTimersByTime(800)
+      vi.advanceTimersByTime(1000)
+    })
+    // Aún no tapa los CTAs dentro de la ventana de decisión inicial
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    act(() => {
+      vi.advanceTimersByTime(2000)
     })
     expect(screen.getByRole("dialog", { name: /cookies/i })).toBeInTheDocument()
   })
 
   it("aceptar todo guarda analytics:true y oculta", async () => {
     render(<CookieBanner />)
-    act(() => vi.advanceTimersByTime(800))
+    act(() => vi.advanceTimersByTime(3000))
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: /aceptar todo/i }))
     })
@@ -45,11 +50,11 @@ describe("CookieBanner", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
   })
 
-  it("rechazar guarda analytics:false y oculta", async () => {
+  it("mantener necesarias guarda analytics:false y oculta", async () => {
     render(<CookieBanner />)
-    act(() => vi.advanceTimersByTime(800))
+    act(() => vi.advanceTimersByTime(3000))
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: /rechazar/i }))
+      fireEvent.click(screen.getByRole("button", { name: /mantener necesarias/i }))
     })
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).analytics).toBe(false)
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
@@ -57,7 +62,7 @@ describe("CookieBanner", () => {
 
   it("personalizar permite guardar analytics true/false", async () => {
     render(<CookieBanner />)
-    act(() => vi.advanceTimersByTime(800))
+    act(() => vi.advanceTimersByTime(3000))
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: /personalizar/i }))
     })
@@ -75,7 +80,7 @@ describe("CookieBanner", () => {
 
   it("botón cerrar equivale a rechazar", async () => {
     render(<CookieBanner />)
-    act(() => vi.advanceTimersByTime(800))
+    act(() => vi.advanceTimersByTime(3000))
     await act(async () => {
       fireEvent.click(screen.getByLabelText(/cerrar aviso/i))
     })
@@ -86,7 +91,7 @@ describe("CookieBanner", () => {
     const handler = vi.fn()
     window.addEventListener("dozelix:consent", handler as EventListener)
     render(<CookieBanner />)
-    act(() => vi.advanceTimersByTime(800))
+    act(() => vi.advanceTimersByTime(3000))
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: /aceptar todo/i }))
     })

@@ -2,13 +2,14 @@ import type { Proyecto, ProyectoCategory, ProyectoStatus } from "@/types/portfol
 
 export const CATEGORY_LABELS: Record<ProyectoCategory, string> = {
   web: "Web",
+  iot: "IoT",
   cli: "CLI",
   infra: "Infraestructura",
   servicios: "Servicios",
 }
 
 /** Orden de presentación de los filtros. */
-export const CATEGORY_ORDER: ProyectoCategory[] = ["web", "cli", "infra", "servicios"]
+export const CATEGORY_ORDER: ProyectoCategory[] = ["web", "iot", "cli", "infra", "servicios"]
 
 export const STATUS_LABELS: Record<ProyectoStatus, string> = {
   ACTIVE: "Activo",

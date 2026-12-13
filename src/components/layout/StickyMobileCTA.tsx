@@ -80,14 +80,14 @@ export function StickyMobileCTA() {
 
   return (
     <div
-      className={`md:hidden fixed bottom-[var(--sticky-cta-bottom,64px)] left-0 right-0 z-30 border-t border-border/40 bg-background/60 backdrop-blur-xl px-4 py-3 shadow-[0_-8px_32px_rgba(0,0,0,0.10)] transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-[120%] pointer-events-none"}`}
+      className={`md:hidden fixed bottom-[var(--sticky-cta-bottom,64px)] left-0 right-0 z-30 border-t border-border bg-background px-4 py-3 transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-[200%] pointer-events-none"}`}
       role="region"
       aria-label="Llamada a la acción principal"
     >
       <CalPopup>
         <Button
           size="lg"
-          className="w-full gap-2 shadow-md"
+          className="w-full gap-2"
           aria-label="Agendar asesoría gratis con Cal.com"
           onClick={() => track("cta_cal_click")}
         >
@@ -96,7 +96,7 @@ export function StickyMobileCTA() {
           <ArrowRight className="size-4" />
         </Button>
       </CalPopup>
-      <p className="text-[10px] text-center text-muted-foreground mt-1.5">
+      <p className="text-xs text-center text-muted-foreground mt-1.5">
         Sin compromiso · Concepción, Chile
       </p>
     </div>

@@ -65,9 +65,9 @@ export default function Portafolio() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-2xl border border-border/40 bg-card/70 px-4 py-3"
+                  className="rounded-lg border border-border bg-card px-4 py-3"
                 >
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                  <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     {stat.label}
                   </dt>
                   <dd className="mt-1 text-2xl font-bold tabular-nums text-foreground">
@@ -80,7 +80,7 @@ export default function Portafolio() {
         </Container>
       </section>
 
-      <section className="border-y border-border bg-card/40 py-20 md:py-28">
+      <section className="border-y border-border bg-card py-20 md:py-28">
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -106,7 +106,7 @@ export default function Portafolio() {
           <div className="mx-auto max-w-3xl space-y-8 text-center">
             <SectionTitle>Trabajemos Juntos</SectionTitle>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              ¿Tienes un problema similar? Hablemos y descubramos cómo puedo ayudarte a
+              ¿Tienes un problema similar? Hablemos y descubramos cómo podemos ayudarte a
               resolverlo.
             </p>
             <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "mx-auto gap-2" }))}>

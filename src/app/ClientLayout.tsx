@@ -9,16 +9,16 @@ import { Analytics } from "@/components/analytics/Analytics"
 
 function NavbarSkeleton() {
   return (
-    <header role="status" aria-label="Cargando navegación" className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/60 backdrop-blur-xl">
+    <header role="status" aria-label="Cargando navegación" className="sticky top-0 z-50 w-full border-b border-border bg-background">
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="h-6 w-32 rounded bg-muted animate-pulse" />
+        <div className="h-6 w-32 rounded-md bg-muted animate-pulse" />
         <div className="flex items-center gap-3">
           <div className="hidden md:flex gap-1">
-            <div className="h-9 w-16 rounded-full bg-muted animate-pulse" />
-            <div className="h-9 w-16 rounded-full bg-muted animate-pulse" />
-            <div className="h-9 w-16 rounded-full bg-muted animate-pulse" />
+            <div className="h-9 w-16 rounded-md bg-muted animate-pulse" />
+            <div className="h-9 w-16 rounded-md bg-muted animate-pulse" />
+            <div className="h-9 w-16 rounded-md bg-muted animate-pulse" />
           </div>
-          <div className="size-9 rounded-full bg-muted animate-pulse" />
+          <div className="size-9 rounded-md bg-muted animate-pulse" />
         </div>
       </div>
     </header>

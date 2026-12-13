@@ -7,6 +7,7 @@ export type AnalyticsEvent =
   | "cta_agendar_asesoria"
   | "conversion-cal-booking"
   | "conversion-gracias-view"
+  | "lead_submit"
   | "nav_click"
   | "cookie_accept"
   | "cookie_reject"

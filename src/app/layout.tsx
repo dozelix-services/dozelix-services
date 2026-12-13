@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: siteConfig.keywords,
-  authors: [{ name: "Samuel Mendoza (dozelix)", url: "https://github.com/dozelix" }],
-  creator: "Samuel Mendoza",
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
   publisher: siteConfig.name,
   formatDetection: {
     email: false,
@@ -128,12 +128,6 @@ const jsonLd = {
       sameAs: [
         `https://github.com/${siteConfig.socials.github}`,
       ],
-      founder: {
-        "@type": "Person",
-        name: "Samuel Mendoza",
-        url: `https://github.com/${siteConfig.socials.github}`,
-        jobTitle: siteConfig.role,
-      },
     },
   ],
 }

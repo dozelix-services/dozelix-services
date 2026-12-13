@@ -41,7 +41,7 @@ export default function Terminos() {
         </div>
 
         <article className="max-w-3xl">
-          <div className="bg-card/80 border border-border/40 rounded-3xl p-6 sm:p-10 space-y-8 shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+          <div className="bg-card border border-border rounded-lg p-6 sm:p-10 space-y-8">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Objeto</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
@@ -50,7 +50,7 @@ export default function Terminos() {
                   {siteConfig.url}
                 </a>{" "}
                 y la prestación de servicios de desarrollo web, e-commerce y sistemas a medida por{" "}
-                <strong className="text-foreground">dozelix Services</strong> (Samuel Mendoza) a PyMEs y personas en Chile.
+                <strong className="text-foreground">dozelix Services</strong> a PyMEs y personas en Chile.
               </p>
             </section>
 
@@ -156,7 +156,7 @@ export default function Terminos() {
               </p>
             </section>
 
-            <section className="space-y-3 border-t border-border/60 pt-6">
+            <section className="space-y-3 border-t border-border pt-6">
               <h2 className="text-xl font-bold text-foreground">14. Contacto</h2>
               <p className="text-sm text-muted-foreground">
                 Dudas:{" "}

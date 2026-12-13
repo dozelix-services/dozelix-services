@@ -5,6 +5,10 @@
       "cal": {
         "type": "remote",
         "url": "https://mcp.cal.com/mcp"
+      },
+      "resend": {
+        "type": "remote",
+        "url": "https://mcp.resend.com/mcp"
       }
     }
   }

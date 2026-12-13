@@ -83,7 +83,7 @@ export function HeroDecor() {
           <div className="flex items-center gap-2">
             <Zap className="size-3.5 text-foreground" />
             <span className="h-2 w-24 rounded-full bg-foreground/10" />
-            <span className="ml-auto flex items-center gap-1 text-[10px] font-bold text-green-800">
+            <span className="ml-auto flex items-center gap-1 text-[11px] font-bold text-green-800">
               <Check className="size-3" /> SEO ok
             </span>
           </div>

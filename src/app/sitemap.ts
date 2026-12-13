@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/sobre-mi`,
+      url: `${baseUrl}/empresa`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.7,

@@ -1,10 +1,12 @@
 import { ImageResponse } from "@vercel/og"
 
 export const runtime = "nodejs"
-export const alt = "dozelix Services — Desarrollo web para PyMEs en Chile"
+export const alt = "dozelix Services — Tienda de servicios web para PyMEs en Chile"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
+// Anti-SLOP: lockup plano sobre papel, sin orbes con blur ni glow.
+// La tienda se lee como ficha: marca, rubro y condiciones de compra.
 export default function OGImage() {
   return new ImageResponse(
     (
@@ -14,106 +16,87 @@ export default function OGImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#12151c",
-          position: "relative",
-          overflow: "hidden",
+          justifyContent: "space-between",
+          background: "#f2f3f8",
+          padding: 72,
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: -120,
-            right: -120,
-            width: 500,
-            height: 500,
-            borderRadius: "50%",
-            background: "rgba(101, 137, 236, 0.10)",
-            filter: "blur(80px)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: -100,
-            left: -100,
-            width: 400,
-            height: 400,
-            borderRadius: "50%",
-            background: "rgba(110, 207, 181, 0.08)",
-            filter: "blur(80px)",
-          }}
-        />
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 100,
-            height: 100,
-            borderRadius: 24,
-            background: "#2455db",
-            color: "#ffffff",
-            fontSize: 48,
-            fontWeight: 900,
-            marginBottom: 24,
-            boxShadow: "0 0 40px rgba(36, 85, 219, 0.35)",
-          }}
-        >
-          D
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "baseline",
-            gap: 12,
-            fontSize: 60,
-            fontWeight: 800,
-            letterSpacing: "-0.02em",
-            color: "#eef1f8",
-          }}
-        >
-          <span>dozelix</span>
-          <span style={{ color: "#6ecfb5" }}>Services</span>
-        </div>
-        <div
-          style={{
-            fontSize: 22,
-            color: "#9aa5b8",
-            marginTop: 16,
-            letterSpacing: "0.15em",
-            textTransform: "uppercase",
-            fontWeight: 500,
-          }}
-        >
-          Desarrollo web para PyMEs en Chile
-        </div>
-        <div
-          style={{
-            display: "flex",
-            gap: 20,
-            marginTop: 32,
-            alignItems: "center",
-          }}
-        >
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div
             style={{
               display: "flex",
-              gap: 16,
               alignItems: "center",
-              color: "#6589ec",
+              justifyContent: "center",
+              width: 72,
+              height: 72,
+              borderRadius: 8,
+              background: "#2455db",
+              color: "#ffffff",
+              fontSize: 44,
+              fontWeight: 900,
             }}
           >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6589ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 8v4" />
-              <path d="M12 16h.01" />
-            </svg>
-            <span style={{ fontSize: 16, color: "#9aa5b8", letterSpacing: "0.1em" }}>
-              next.js · react · typescript · tailwind
-            </span>
+            <span>d</span>
+            <span
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: "50%",
+                background: "#35C9A7",
+                marginLeft: 3,
+                marginTop: 18,
+              }}
+            />
           </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 54,
+              fontWeight: 800,
+              letterSpacing: "-0.02em",
+              color: "#171c29",
+            }}
+          >
+            <span>dozelix</span>
+            <span style={{ color: "#1f6f5c", marginLeft: 14 }}>Services</span>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <div
+            style={{
+              fontSize: 34,
+              fontWeight: 700,
+              letterSpacing: "-0.01em",
+              color: "#171c29",
+            }}
+          >
+            Tienda de servicios web para PyMEs
+          </div>
+          <div
+            style={{
+              fontSize: 19,
+              color: "#5b6474",
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+            }}
+          >
+            Concepción, Chile
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            borderTop: "2px solid #d5d9e4",
+            paddingTop: 28,
+            fontSize: 20,
+            color: "#3c4457",
+          }}
+        >
+          <span>Entrega 5–10 días hábiles</span>
+          <span style={{ marginLeft: 36 }}>Pago 50% + 50%</span>
+          <span style={{ marginLeft: 36 }}>Sin suscripción</span>
         </div>
       </div>
     ),

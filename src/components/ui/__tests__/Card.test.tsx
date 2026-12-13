@@ -2,36 +2,38 @@ import { describe, it, expect } from "vitest"
 import { render, screen } from "@testing-library/react"
 import { Card } from "../Card"
 import { ServiceCard } from "@/components/sections/ServiceCard"
-import { Globe } from "lucide-react"
 
 describe("Card", () => {
-  it("renderiza children y className custom via cn", () => {
+  it("renderiza children y className custom via cn, superficie sólida anti-SLOP", () => {
     render(<Card className="custom">Hola</Card>)
     expect(screen.getByText("Hola")).toBeInTheDocument()
     expect(document.querySelector(".custom")).not.toBeNull()
-    // superficie sólida sin backdrop-blur (perf: sin capas de desenfoque)
+    // Dirección catálogo (docs/diseno-anti-slop.md): sólido, sin glass,
+    // sin sombra difusa ni píldora.
     expect(document.querySelector(".backdrop-blur-xl")).toBeNull()
-    expect(screen.getByText("Hola").classList.contains("bg-card/80")).toBe(true)
+    expect(screen.getByText("Hola").className).toMatch(/(^|\s)bg-card(\s|$)/)
+    expect(screen.getByText("Hola").className).not.toMatch(/rounded-3xl|shadow-/)
   })
 })
 
 describe("ServiceCard", () => {
-  it("renderiza title, description, example y label default", () => {
-    render(<ServiceCard title="T" description="D" example="E" icon={Globe} />)
+  it("renderiza ficha de catálogo con SKU, título, descripción y público", () => {
+    render(<ServiceCard title="T" description="D" example="Ideal para: Clínicas" index={3} />)
     expect(screen.getByText("T")).toBeInTheDocument()
     expect(screen.getByText("D")).toBeInTheDocument()
-    expect(screen.getByText("E")).toBeInTheDocument()
-    expect(screen.getByText("Enfoque Práctico")).toBeInTheDocument()
+    expect(screen.getByText("SERV-03")).toBeInTheDocument()
+    expect(screen.getByText(/Clínicas/)).toBeInTheDocument()
   })
 
-  it("usa label custom si se pasa", () => {
-    render(<ServiceCard title="T" description="D" example="E" label="Custom" />)
-    expect(screen.getByText("Custom")).toBeInTheDocument()
+  it("sin index no muestra SKU y no repite badge decorativo", () => {
+    render(<ServiceCard title="T" description="D" example="E" />)
+    expect(screen.queryByText(/SERV-/)).toBeNull()
+    expect(screen.queryByText("Enfoque Práctico")).toBeNull()
   })
 
-  it("no renderiza icono si no se pasa", () => {
-    const { container } = render(<ServiceCard title="T" description="D" example="E" />)
-    // ServiceCard sin icon no tiene svg interno (Card no tiene icono)
-    expect(container.querySelector("svg")).toBeNull()
+  it("ofrece cotización hacia /contacto con nombre accesible del servicio", () => {
+    render(<ServiceCard title="Tienda online" description="D" example="E" index={2} />)
+    const link = screen.getByRole("link", { name: /cotizar tienda online/i })
+    expect(link).toHaveAttribute("href", "/contacto")
   })
 })

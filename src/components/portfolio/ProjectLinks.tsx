@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Code2, ExternalLink } from "lucide-react"
 
 interface ProjectLinksProps {
-  githubUrl: string
+  githubUrl?: string
   demoUrl?: string
 }
 
@@ -12,11 +12,13 @@ const linkClass =
 export function ProjectLinks({ githubUrl, demoUrl }: ProjectLinksProps) {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Link href={githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-        <Code2 className="size-4" aria-hidden="true" />
-        Repositorio
-        <ExternalLink className="size-3.5" aria-hidden="true" />
-      </Link>
+      {githubUrl && (
+        <Link href={githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          <Code2 className="size-4" aria-hidden="true" />
+          Repositorio
+          <ExternalLink className="size-3.5" aria-hidden="true" />
+        </Link>
+      )}
 
       {demoUrl && (
         <Link href={demoUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>

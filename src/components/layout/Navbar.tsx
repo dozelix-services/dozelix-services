@@ -3,12 +3,15 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Container } from "@/components/ui/Container"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { LogoMark } from "@/components/ui/LogoMark"
 import { handleSameRouteClick } from "@/lib/scroll-top"
 
 const links = [
   { href: "/portafolio", label: "Portafolio" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/sobre-mi", label: "Sobre mí" },
+  { href: "/empresa", label: "Empresa" },
   { href: "/contacto", label: "Contacto" },
 ]
 
@@ -18,13 +21,14 @@ export function Navbar() {
   const isActive = (href: string) => pathname === href
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/40 bg-background/60 backdrop-blur-xl supports-[backdrop-filter]:bg-background/40 shadow-[0_4px_24px_rgba(0,0,0,0.04)]">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <Container className="flex h-14 items-center justify-between">
         <Link
           href="/"
           onClick={(e) => handleSameRouteClick(e, pathname, "/")}
           className="flex items-center gap-2.5 text-foreground font-bold text-sm tracking-tight"
         >
+          <LogoMark className="size-7 shrink-0" />
           <span>
             dozelix <span className="text-secondary-strong">Services</span>
           </span>
@@ -38,16 +42,24 @@ export function Navbar() {
                 href={link.href}
                 onClick={(e) => handleSameRouteClick(e, pathname, link.href)}
                 aria-current={isActive(link.href) ? "page" : undefined}
-                className={`px-3.5 py-2 text-sm font-medium rounded-full transition-[background-color,color,border-color] duration-200 ${
+                className={`px-3.5 py-2 text-sm font-medium rounded-md transition-[background-color,color] duration-150 ${
                   isActive(link.href)
-                    ? "bg-card border border-border/50 text-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                    ? "bg-card border border-border text-foreground"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 }`}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
+          {/* Acceso al servicio siempre visible, sin scroll (regla de 3 segundos) */}
+          <Link
+            href="/contacto"
+            onClick={(e) => handleSameRouteClick(e, pathname, "/contacto")}
+            className={cn(buttonVariants({ size: "sm", className: "hidden sm:inline-flex" }))}
+          >
+            Agendar asesoría
+          </Link>
         </div>
       </Container>
     </header>

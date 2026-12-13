@@ -34,6 +34,8 @@ describe("Navbar", () => {
     expect(screen.getByRole("link", { name: "Portafolio" })).toHaveAttribute("href", "/portafolio")
     expect(screen.getByRole("link", { name: "Servicios" })).toHaveAttribute("href", "/servicios")
     expect(screen.getByRole("link", { name: "Contacto" })).toHaveAttribute("href", "/contacto")
+    // CTA persistente hacia el servicio, visible sin scroll en toda página
+    expect(screen.getByRole("link", { name: /agendar asesoría/i })).toHaveAttribute("href", "/contacto")
   })
 
   it("marca aria-current page en link activo", () => {
@@ -108,9 +110,9 @@ describe("Navbar", () => {
   })
 
   it("usa clase activa con bg-card para active", () => {
-    vi.mocked(nav.usePathname).mockReturnValue("/sobre-mi")
+    vi.mocked(nav.usePathname).mockReturnValue("/empresa")
     render(<Navbar />)
-    const link = screen.getByRole("link", { name: "Sobre mí" })
+    const link = screen.getByRole("link", { name: "Empresa" })
     // bg-card sólido sin backdrop-blur (perf: sin capas de desenfoque)
     expect(link.className).toMatch(/(^|\s)bg-card(\s|$)/)
     expect(link.className).not.toMatch(/backdrop-blur/)

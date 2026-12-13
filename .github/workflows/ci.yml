@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, develop, 'feature/*']
+    branches: [main]
   pull_request:
-    branches: [main, develop, 'feature/*']
+    branches: [main]
 
 permissions:
   contents: read
@@ -33,10 +33,6 @@ jobs:
       - name: Run ESLint
         if: ${{ matrix.task == 'lint' }}
         run: pnpm lint
-
-      - name: Run tests
-        if: ${{ matrix.task == 'test' }}
-        run: pnpm test:run
 
       - name: Generar bitácora ISO/IEC 29119 (junit + json + coverage)
         if: ${{ matrix.task == 'test' }}

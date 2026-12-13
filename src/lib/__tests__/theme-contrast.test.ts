@@ -56,6 +56,13 @@ describe("contraste AA de la paleta única", () => {
     }
   })
 
+  // El texto secundario se usa en tamaños chicos (12–14px): exigencia mayor.
+  it("muted-foreground sobre background y card ≥ 7:1 (legibilidad)", () => {
+    for (const surface of SURFACES) {
+      expect(contrast(token("muted-foreground"), token(surface))).toBeGreaterThanOrEqual(7)
+    }
+  })
+
   it("ring sobre background ≥ 3:1 (indicador no-texto)", () => {
     expect(contrast(token("ring"), token("background"))).toBeGreaterThanOrEqual(3)
   })

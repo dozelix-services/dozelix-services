@@ -1,45 +1,46 @@
-import { Card } from '@/components/ui/Card'
-import { IconBox } from '@/components/ui/IconBox'
-import type { ComponentType } from 'react'
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
 type ServiceCardProps = {
   title: string;
   description: string;
   example: string;
-  icon?: ComponentType<{ className?: string }>;
-  label?: string;
+  /** Posición en el catálogo (1-based). Se muestra como SKU SERV-01. */
+  index?: number;
 };
 
-export function ServiceCard({
-  title,
-  description,
-  example,
-  icon: Icon,
-  label = "Enfoque Práctico",
-}: ServiceCardProps) {
+// Anti-SLOP: ficha de producto de tienda, no caja con icono teñido.
+// SKU + título + descripción + público, con enlace de cotización al final.
+export function ServiceCard({ title, description, example, index }: ServiceCardProps) {
+  const sku = index !== undefined ? `SERV-${String(index).padStart(2, "0")}` : undefined
+
   return (
-    <Card className="flex flex-col justify-between group h-full">
+    <article className="group grid gap-3 border-t border-border py-7 sm:grid-cols-[92px_1fr_auto] sm:gap-6">
       <div>
-        {Icon && (
-          <IconBox className="mb-6 inline-flex sm:size-14 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary group-hover:scale-105">
-            <Icon className="size-6 sm:size-7" />
-          </IconBox>
+        {sku && (
+          <p className="font-mono text-sm font-bold tracking-wider text-primary-strong">{sku}</p>
         )}
-        <h3 className="mb-3 text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug">
+      </div>
+      <div>
+        <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug">
           {title}
         </h3>
-        <p className="mb-6 text-sm sm:text-[15px] leading-relaxed text-muted-foreground font-normal">
+        <p className="mt-2 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-muted-foreground">
           {description}
         </p>
-      </div>
-      <div className="mt-auto border-t border-border/20 pt-5">
-        <span className="mb-2 inline-block rounded-full bg-primary/15 border border-primary/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary-strong">
-          {label}
-        </span>
-        <p className="text-xs sm:text-sm leading-relaxed text-foreground/80 font-normal">
-          {example}
+        <p className="mt-3 border-l-2 border-primary pl-3 text-sm leading-relaxed text-foreground">
+          <span className="font-mono text-xs font-bold uppercase tracking-wider text-primary-strong">Ideal para:</span>{" "}
+          {example.replace(/^Ideal para:\s*/i, "")}
         </p>
       </div>
-    </Card>
+      <Link
+        href="/contacto"
+        aria-label={`Cotizar ${title}`}
+        className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-strong underline-offset-4 hover:underline sm:pt-1"
+      >
+        Cotizar
+        <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+      </Link>
+    </article>
   );
 }

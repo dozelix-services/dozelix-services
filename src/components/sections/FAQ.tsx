@@ -1,8 +1,5 @@
 import { Container } from '@/components/ui/Container'
 import { SectionTitle } from '@/components/sections/SectionTitle'
-import { Reveal } from '@/components/ui/Reveal'
-import { IconBox } from '@/components/ui/IconBox'
-import { HelpCircle } from 'lucide-react'
 
 const faqs = [
   {
@@ -23,38 +20,36 @@ const faqs = [
   },
 ]
 
+// Anti-SLOP: lista regleada numerada. Sin cajas con icono de interrogante
+// repetidas ni divisores de gradiente.
 export function FAQ() {
   return (
-    <section className="relative py-20 md:py-28 bg-card/40">
-      <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent" />
+    <section className="border-t border-border bg-card py-20 md:py-28">
       <Container>
-        <Reveal>
-          <div className="max-w-2xl mb-12">
-            <SectionTitle>Preguntas Frecuentes</SectionTitle>
-            <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl mt-2">
-              Todo lo que necesitas saber
-            </h2>
-            <p className="text-base text-muted-foreground mt-3">
-              Resolvemos tus dudas para que dar el salto digital con tu PyME en Chile sea un proceso simple y transparente.
-            </p>
-          </div>
-        </Reveal>
+        <div className="max-w-2xl mb-12">
+          <SectionTitle>Preguntas Frecuentes</SectionTitle>
+          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl mt-2">
+            Antes de comprar
+          </h2>
+          <p className="text-base text-muted-foreground mt-3">
+            Plazos, pagos y autonomía sobre tu web: lo que todo cliente pregunta antes de cotizar.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="max-w-3xl">
           {faqs.map((faq, i) => (
-            <Reveal key={i} delay={i * 80}>
-              <article
-                className="bg-card/80 border border-border/40 p-8 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:border-primary/20 transition-[transform,border-color] duration-300 flex flex-col justify-between group h-full"
-              >
-                <div>
-                  <IconBox className="size-10 mb-5 font-bold group-hover:scale-110">
-                    <HelpCircle className="size-5" />
-                  </IconBox>
-                  <h3 className="text-lg font-bold text-foreground mb-3">{faq.question}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
-                </div>
-              </article>
-            </Reveal>
+            <article
+              key={faq.question}
+              className="grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
+            >
+              <p className="font-mono text-sm font-bold text-primary-strong">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <div>
+                <h3 className="text-lg font-bold text-foreground mb-2">{faq.question}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+              </div>
+            </article>
           ))}
         </div>
       </Container>

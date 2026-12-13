@@ -1,65 +1,61 @@
 import { SectionTitle } from "@/components/sections/SectionTitle"
-import { Card } from "@/components/ui/Card"
-import { IconBox } from "@/components/ui/IconBox"
-import { Search, PenLine, Code2, CheckCircle2 } from "lucide-react"
+import { Container } from "@/components/ui/Container"
 
 interface ProcessStep {
-  icon: React.ReactNode
   title: string
   description: string
 }
 
 const steps: ProcessStep[] = [
   {
-    icon: <Search className="size-6 text-primary-strong" />,
-    title: "1. Análisis y Diagnóstico",
+    title: "Análisis",
     description:
-      "Evaluamos a fondo los requerimientos de tu negocio y tus objetivos comerciales para proponer la solución más directa, eficiente y rentable.",
+      "Levantamos requerimientos y objetivos comerciales para proponer la solución más directa y rentable, sin agregar funciones de más.",
   },
   {
-    icon: <PenLine className="size-6 text-primary-strong" />,
-    title: "2. Planificación Pragmática",
+    title: "Propuesta cerrada",
     description:
-      "Establecemos una hoja de ruta clara con etapas definidas, costos transparentes y fechas exactas de entrega, sin tecnicismos innecesarios.",
+      "Hoja de ruta con etapas, precio total y fecha de entrega por escrito. Sin tecnicismos innecesarios.",
   },
   {
-    icon: <Code2 className="size-6 text-primary-strong" />,
-    title: "3. Desarrollo Ágil",
+    title: "Desarrollo",
     description:
-      "Construimos tu plataforma web o sistema con tecnología moderna y rápida, manteniendo comunicación constante sobre los avances del proyecto.",
+      "Construimos la plataforma con avances visibles durante el proceso y comunicación constante.",
   },
   {
-    icon: <CheckCircle2 className="size-6 text-primary-strong" />,
-    title: "4. Pruebas y Lanzamiento",
+    title: "Entrega",
     description:
-      "Realizamos un control de calidad exhaustivo en velocidad, seguridad y compatibilidad móvil antes de publicar tu proyecto en producción.",
+      "Control de calidad en velocidad, seguridad y compatibilidad móvil antes de publicar. Panel y capacitación incluidos.",
   },
 ]
 
+// Anti-SLOP: orden de trabajo numerado. Sin cajas de icono por paso.
 export function ProcessSection() {
   return (
-    <section className="py-20 md:py-28 bg-transparent">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="border-t border-border py-20 md:py-28">
+      <Container>
         <SectionTitle>Procesos</SectionTitle>
-
-        <div className="grid gap-6 mt-8 md:grid-cols-2">
-          {steps.map((step) => (
-            <Card key={step.title} className="p-6 flex flex-col space-y-3">
-              <div className="flex items-center gap-4">
-                <IconBox className="rounded-xl">
-                  {step.icon}
-                </IconBox>
+        <div className="max-w-3xl">
+          {steps.map((step, i) => (
+            <div
+              key={step.title}
+              className="grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
+            >
+              <p className="font-mono text-sm font-bold text-primary-strong">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <div>
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
                   {step.title}
                 </h3>
+                <p className="mt-2 text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
+                  {step.description}
+                </p>
               </div>
-              <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed font-normal pt-1">
-                {step.description}
-              </p>
-            </Card>
+            </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

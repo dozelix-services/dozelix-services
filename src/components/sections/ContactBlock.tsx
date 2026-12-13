@@ -1,16 +1,17 @@
-import Image from "next/image"
-import type { StaticImageData } from "next/image"
+import type { LucideIcon } from "lucide-react"
 import { IconBox } from "@/components/ui/IconBox"
 
 interface ContactBlockProps {
-  icon: StaticImageData | string
+  icon: LucideIcon
   title: string
   value: string
   href?: string
   isLink?: boolean
 }
 
-export function ContactBlock({ icon, title, value, href, isLink = false }: ContactBlockProps) {
+// Anti-SLOP: fila plana de canal de contacto. El icono identifica el
+// canal (funcional), sin elevación ni relleno teñido al hover.
+export function ContactBlock({ icon: Icon, title, value, href, isLink = false }: ContactBlockProps) {
   const Component = isLink ? "a" : "div"
 
   return (
@@ -18,22 +19,14 @@ export function ContactBlock({ icon, title, value, href, isLink = false }: Conta
       href={href}
       target={isLink ? "_blank" : undefined}
       rel={isLink ? "noopener noreferrer" : undefined}
-      className="bg-card/80 border border-border/40 p-6 rounded-3xl hover:border-primary/20 transition-[transform,border-color] duration-300 flex items-center gap-4 group shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1"
+      className="flex items-center gap-4 border border-border bg-card p-5"
     >
-      <IconBox className="p-2.5 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
-        <Image
-          src={icon}
-          alt={title}
-          width={24}
-          height={24}
-          loading="lazy"
-          decoding="async"
-          className="size-6 object-contain"
-        />
+      <IconBox className="p-2.5">
+        <Icon className="size-6" aria-hidden="true" />
       </IconBox>
       <div>
-        <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">{title}</h3>
-        <p className="text-xs font-medium text-muted-foreground mt-0.5">{value}</p>
+        <h3 className="text-sm font-bold text-foreground">{title}</h3>
+        <p className="text-sm text-muted-foreground mt-0.5">{value}</p>
       </div>
     </Component>
   )

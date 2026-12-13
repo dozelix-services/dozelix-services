@@ -26,11 +26,12 @@
     "next": "^16.5.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "resend": "^6.43.2",
     "sharp": "^0.35.6",
+    "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.6",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/jest-dom": "^6.9.1",
@@ -42,25 +43,17 @@
     "@typescript-eslint/parser": "^8.67.0",
     "@vitest/coverage-v8": "^4.1.11",
     "autoprefixer": "^10.4.18",
-    "axe-core": "^4.12.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.4",
-    "globals": "^17.9.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "jsdom": "^27.4.0",
-    "msw": "^2.15.0",
     "postcss": "^8.5.23",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0",
-    "vitest": "^4.1.11",
-    "vitest-axe": "^0.1.0"
+    "vitest": "^4.1.11"
   },
   "pnpm": {
     "overrides": {

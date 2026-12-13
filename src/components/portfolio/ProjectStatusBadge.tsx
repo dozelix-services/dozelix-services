@@ -16,7 +16,7 @@ interface ProjectStatusBadgeProps {
 
 export function ProjectStatusBadge({ status }: ProjectStatusBadgeProps) {
   return (
-    <Badge className={cn("px-2.5 py-1 text-[10px] tracking-widest", styles[status])}>
+    <Badge className={cn("px-2.5 py-1 text-xs tracking-widest", styles[status])}>
       {STATUS_LABELS[status]}
     </Badge>
   )

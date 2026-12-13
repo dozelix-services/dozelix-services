@@ -2,7 +2,7 @@
 
 Todas las notas en español. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y commits convencionales (`feat:`, `fix:`, `perf:`, `refactor:`, `docs:`, `chore:`).
 
-El proyecto sigue `feature/*` → `develop` → `main` (ver `AGENTS.md`). `main` es producción (Vercel `dozelix.cl`).
+Trabajo directo sobre `main` (ver `AGENTS.md`). `main` es producción (Vercel `www.dozelix.cl`); cada push deploya. Las notas históricas de ramas previas se conservan como registro.
 
 ## [Unreleased]
 

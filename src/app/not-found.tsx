@@ -5,6 +5,7 @@ import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { IconBox } from "@/components/ui/IconBox"
 import { ArrowRight, Home, Search, Mail, FileQuestion } from "lucide-react"
+import { siteConfig } from "@/data/site"
 
 export const metadata: Metadata = {
   title: "Página no encontrada",
@@ -16,7 +17,7 @@ export default function NotFound() {
     <section className="py-20 md:py-28 bg-transparent min-h-[70vh] min-h-[70dvh] flex items-center">
       <Container>
         <div className="max-w-2xl mx-auto text-center space-y-8">
-          <IconBox className="mx-auto size-20 rounded-3xl">
+          <IconBox className="mx-auto size-20 rounded-lg">
             <FileQuestion className="size-10" />
           </IconBox>
 
@@ -48,8 +49,8 @@ export default function NotFound() {
 
           <p className="text-xs text-muted-foreground pt-4">
             ¿Crees que es un error? Escríbenos a{" "}
-            <a href="mailto:contacto@dozelix.cl" className="text-primary-strong hover:underline font-medium">
-              contacto@dozelix.cl
+            <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline font-medium">
+              {siteConfig.contactEmail}
             </a>{" "}
             desde Concepción, Chile.
           </p>

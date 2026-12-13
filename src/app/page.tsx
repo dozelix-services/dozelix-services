@@ -5,11 +5,10 @@ import { CTA } from "@/components/sections/CTA"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { ServiceCard } from "@/components/sections/ServiceCard"
-import { Reveal } from "@/components/ui/Reveal"
 import { services } from "@/data/services"
 import { siteConfig } from "@/data/site"
 import Link from "next/link"
-import { ArrowRight, Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Desarrollo Web y Software para PyMEs en Chile",
@@ -39,8 +38,6 @@ export const metadata: Metadata = {
     canonical: siteConfig.url,
   },
 }
-
-const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck]
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -89,44 +86,37 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Hero />
 
-      <section className="relative bg-card/40 py-20 md:py-28">
-        <div aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-border/30 to-transparent" />
+      <section className="border-t border-border bg-card py-20 md:py-28">
         <Container>
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-              <div className="max-w-2xl">
-                <SectionTitle>Servicios Principales</SectionTitle>
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground mt-3">
-                  Soluciones digitales diseñadas para acelerar el crecimiento de tu negocio
-                </h2>
-                <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed font-normal">
-                  Desarrollo web y software pragmático, ultrarrápido y sin complicaciones tecnológicas.
-                </p>
-              </div>
-              <Link
-                href="/servicios"
-                className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-full bg-card/70 border border-border/50 px-5 py-3 text-sm font-semibold text-primary-strong transition-[background-color,color,border-color,transform] duration-200 hover:bg-primary hover:text-primary-foreground hover:border-primary group shrink-0"
-              >
-                Ver todos los servicios{" "}
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-6">
+            <div className="max-w-2xl">
+              <SectionTitle>Servicios Principales</SectionTitle>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-foreground mt-3">
+                Catálogo de servicios web
+              </h2>
+              <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
+                Seis servicios con plazo y pago publicados. Eliges uno, agendamos una llamada de 30 minutos y recibes propuesta con precio cerrado.
+              </p>
             </div>
-          </Reveal>
+            <Link
+              href="/servicios"
+              className="mt-2 md:mt-0 inline-flex items-center gap-2 rounded-lg border border-border bg-background px-5 py-3 text-sm font-semibold text-primary-strong transition-[background-color,color,border-color] duration-150 hover:border-primary-strong group shrink-0"
+            >
+              Ver catálogo completo{" "}
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {services.map((s, idx) => {
-              const Icon = icons[idx % icons.length]
-              return (
-                <Reveal key={s.title} delay={idx * 80}>
-                  <ServiceCard
-                    title={s.title}
-                    description={s.description}
-                    example={s.example}
-                    icon={Icon}
-                  />
-                </Reveal>
-              )
-            })}
+          <div className="border-b border-border">
+            {services.map((s, idx) => (
+              <ServiceCard
+                key={s.title}
+                title={s.title}
+                description={s.description}
+                example={s.example}
+                index={idx + 1}
+              />
+            ))}
           </div>
         </Container>
       </section>

@@ -2,9 +2,8 @@ import type { Metadata } from "next"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { ServiceCard } from "@/components/sections/ServiceCard"
-import { Reveal } from "@/components/ui/Reveal"
 import { services } from "@/data/services"
-import { Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -39,52 +38,45 @@ export const metadata: Metadata = {
   },
 }
 
-const icons = [Globe, ShoppingCart, Code2, Zap, CalendarCheck, ShieldCheck]
-
 export default function Servicios() {
   return (
-    <section className="py-20 md:py-28 bg-transparent">
+    <section className="py-20 md:py-28">
       <Container>
-        <Reveal>
-          <div className="max-w-3xl mb-16">
-            <SectionTitle>Nuestros Servicios</SectionTitle>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground mt-3">
-              Soluciones web diseñadas para PyMEs exigentes
-            </h1>
-            <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-              Desarrollo web profesional sin rodeos. Te entregamos herramientas digitales rápidas, modernas y listas para generar resultados en Chile.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16">
-          {services.map((s, idx) => {
-            const Icon = icons[idx % icons.length]
-            return (
-              <Reveal key={s.title} delay={idx * 80}>
-                <ServiceCard
-                  title={s.title}
-                  description={s.description}
-                  example={s.example}
-                  icon={Icon}
-                />
-              </Reveal>
-            )
-          })}
+        <div className="max-w-3xl mb-10">
+          <SectionTitle>Catálogo</SectionTitle>
+          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground mt-3">
+            Servicios web listos para cotizar
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
+            Cada servicio se compra con plazo y condiciones publicadas: entrega en días hábiles, pago 50% al iniciar y 50% al entregar, sin suscripción mensual. El precio cerrado lo recibes tras una llamada de 30 minutos.
+          </p>
         </div>
 
-        <Reveal delay={120}>
-          <div className="bg-card/80 border border-border/40 p-8 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-6 shadow-[0_12px_40px_rgba(0,0,0,0.08)]">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas un proyecto a la medida?</h2>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-              Cuéntanos qué tienes en mente y te entregamos una propuesta clara y sin compromisos.
-            </p>
-            <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "gap-2" }))}>
-              Solicitar cotización
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </Reveal>
+        <div className="border-b border-border mb-16">
+          {services.map((s, idx) => (
+            <ServiceCard
+              key={s.title}
+              title={s.title}
+              description={s.description}
+              example={s.example}
+              index={idx + 1}
+            />
+          ))}
+        </div>
+
+        <div className="border border-border bg-card p-8 sm:p-12">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-strong">
+            Fuera de catálogo
+          </p>
+          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas algo a la medida?</h2>
+          <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
+            Cuéntanos el problema y cotizamos un servicio nuevo con el mismo formato: alcance, plazo y precio por escrito antes de pagar.
+          </p>
+          <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "mt-6 gap-2" }))}>
+            Solicitar cotización
+            <ArrowRight className="size-4" />
+          </Link>
+        </div>
       </Container>
     </section>
   )

@@ -16,7 +16,7 @@ describe("Home page", () => {
     expect(screen.getByText("Servicios Principales")).toBeInTheDocument()
     // CTA y FAQ existen (por texto)
     expect(screen.getByText(/preguntas frecuentes/i)).toBeInTheDocument()
-    expect(screen.getByText(/llevar tu pyme/i)).toBeInTheDocument()
+    expect(screen.getByText(/elige un servicio/i)).toBeInTheDocument()
   })
 
   it("metadata tiene canonical y openGraph", () => {
@@ -30,10 +30,9 @@ describe("Home page", () => {
 describe("Servicios page", () => {
   it("renderiza H1 y 6 ServiceCard", () => {
     render(<Servicios />)
-    expect(screen.getByRole("heading", { level: 1, name: /soluciones web/i })).toBeInTheDocument()
-    // 6 cards por que 6 services
-    // Cada card tiene "Enfoque Práctico" label
-    expect(screen.getAllByText("Enfoque Práctico").length).toBe(6)
+    expect(screen.getByRole("heading", { level: 1, name: /servicios web listos para cotizar/i })).toBeInTheDocument()
+    // Catálogo: 6 fichas con SKU SERV-01..06 (anti-SLOP: sin badge repetido)
+    expect(screen.getAllByText(/SERV-0\d/).length).toBe(6)
     expect(screen.getByText(/pentesting/i)).toBeInTheDocument()
   })
 
@@ -49,8 +48,12 @@ describe("Portafolio page", () => {
     expect(screen.getByRole("heading", { level: 1, name: /proyectos/i })).toBeInTheDocument()
     expect(screen.getByRole("heading", { level: 2, name: "Proyectos" })).toBeInTheDocument()
     expect(screen.getByRole("group", { name: /filtrar proyectos/i })).toBeInTheDocument()
-    // al menos un proyecto conocido
+    // exactamente los 3 proyectos destacados definidos por el negocio
+    expect(screen.getByRole("heading", { level: 3, name: "Huachi Sport" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 3, name: "Flotador" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { level: 3, name: "dozelix Services" })).toBeInTheDocument()
+    expect(screen.queryByRole("heading", { level: 3, name: "EASML Framework" })).not.toBeInTheDocument()
+    expect(screen.getByRole("status")).toHaveTextContent("3 proyectos")
   })
 
   it("metadata canonical /portafolio", () => {

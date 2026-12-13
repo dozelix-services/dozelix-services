@@ -20,25 +20,31 @@ describe("ProjectGrid", () => {
     const filtros = screen.getByRole("group", { name: /filtrar proyectos/i })
     expect(within(filtros).getByRole("button", { name: /todos/i })).toBeInTheDocument()
     expect(within(filtros).getByRole("button", { name: /web/i })).toBeInTheDocument()
-    expect(within(filtros).getByRole("button", { name: /cli/i })).toBeInTheDocument()
-    expect(within(filtros).getByRole("button", { name: /infra/i })).toBeInTheDocument()
+    expect(within(filtros).getByRole("button", { name: /iot/i })).toBeInTheDocument()
+    expect(within(filtros).queryByRole("button", { name: /cli/i })).not.toBeInTheDocument()
+    expect(within(filtros).queryByRole("button", { name: /infra/i })).not.toBeInTheDocument()
     expect(within(filtros).queryByRole("button", { name: /servicios/i })).not.toBeInTheDocument()
   })
 
   it("filtra por categoría y vuelve a todos", () => {
     render(<ProjectGrid proyectos={proyectos} />)
 
-    fireEvent.click(screen.getByRole("button", { name: /cli/i }))
+    fireEvent.click(screen.getByRole("button", { name: /iot/i }))
 
-    expect(screen.getByRole("heading", { level: 3, name: "EASML Framework" })).toBeInTheDocument()
-    expect(screen.getByRole("heading", { level: 3, name: "MailCLI" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 3, name: "Flotador" })).toBeInTheDocument()
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Huachi Sport" })
+    ).not.toBeInTheDocument()
     expect(
       screen.queryByRole("heading", { level: 3, name: "dozelix Services" })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "EASML Framework" })
     ).not.toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: /todos/i }))
     expect(
-      screen.getByRole("heading", { level: 3, name: "dozelix Services" })
+      screen.getByRole("heading", { level: 3, name: "Huachi Sport" })
     ).toBeInTheDocument()
   })
 
@@ -46,14 +52,14 @@ describe("ProjectGrid", () => {
     render(<ProjectGrid proyectos={proyectos} />)
 
     const todos = screen.getByRole("button", { name: /todos/i })
-    const cli = screen.getByRole("button", { name: /cli/i })
+    const iot = screen.getByRole("button", { name: /iot/i })
 
     expect(todos).toHaveAttribute("aria-pressed", "true")
-    expect(cli).toHaveAttribute("aria-pressed", "false")
+    expect(iot).toHaveAttribute("aria-pressed", "false")
 
-    fireEvent.click(cli)
+    fireEvent.click(iot)
     expect(todos).toHaveAttribute("aria-pressed", "false")
-    expect(cli).toHaveAttribute("aria-pressed", "true")
+    expect(iot).toHaveAttribute("aria-pressed", "true")
   })
 
   it("anuncia la cantidad de resultados visibles", () => {

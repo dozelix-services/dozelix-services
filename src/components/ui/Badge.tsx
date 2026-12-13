@@ -5,6 +5,9 @@ type BadgeProps = {
   className?: string
 }
 
+// Anti-SLOP: tag plano y rectangular, sin píldora teñida ni sombra.
+// La monoespaciada se reserva para datos (stack, categorías); el glass se
+// limita al cromo fijo, no a cada etiqueta.
 export function Badge({ children, className = '' }: BadgeProps) {
-  return <span className={`inline-flex items-center gap-1.5 border border-primary/20 bg-primary/15 px-4 py-1.5 rounded-full font-sans text-xs font-semibold uppercase tracking-wider text-primary-strong shadow-sm ${className}`}>{children}</span>
+  return <span className={`inline-flex items-center gap-1.5 border border-border bg-card px-2.5 py-1 rounded-md font-mono text-xs uppercase tracking-wider text-primary-strong ${className}`}>{children}</span>
 }

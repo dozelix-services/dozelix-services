@@ -1,6 +1,6 @@
 export type ProyectoStatus = "ACTIVE" | "ARCHIVED" | "WIP" | "PAUSED"
 
-export type ProyectoCategory = "web" | "cli" | "infra" | "servicios"
+export type ProyectoCategory = "web" | "iot" | "cli" | "infra" | "servicios"
 
 export interface Proyecto {
   title: string
@@ -15,7 +15,8 @@ export interface Proyecto {
   result: string
   demoUrl?: string
   imageUrl?: string
-  githubUrl: string
+  /** Solo repos públicos: un privado daría 404 a las visitas. */
+  githubUrl?: string
   featured: boolean
   order: number
 }
@@ -26,7 +27,7 @@ export interface SkillItem {
 }
 
 export interface Skills {
-  languages: SkillItem[]
+  frameworks: SkillItem[]
   tools: SkillItem[]
   databases: SkillItem[]
 }

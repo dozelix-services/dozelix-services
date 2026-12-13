@@ -10,8 +10,8 @@
 - Descripción: Desarrollo web y de software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
 - Contacto: contacto@dozelix.cl
 - Ubicación: Concepción, Chile
-- Rol: Desarrollador de Páginas Web y Sistemas
-- GitHub: https://github.com/dozelix
+- Rubro: Empresa de desarrollo web y software
+- GitHub: https://github.com/dozelix-services
 
 ## Servicios
 - Landing Pages & Sitios Corporativos: Sitios web modernos, ultrarrápidos y optimizados para convertir visitantes en clientes para tu negocio en Chile. Ideal para: Clínicas, constructoras, servicios profesionales, transportes y PyMEs en crecimiento.
@@ -24,7 +24,7 @@
 - Inicio: https://www.dozelix.cl/
 - Servicios: https://www.dozelix.cl/servicios
 - Portafolio: https://www.dozelix.cl/portafolio
-- Sobre mí: https://www.dozelix.cl/sobre-mi
+- Empresa: https://www.dozelix.cl/empresa
 - Contacto: https://www.dozelix.cl/contacto
 - Privacidad: https://www.dozelix.cl/privacidad
 - Términos: https://www.dozelix.cl/terminos
@@ -38,7 +38,7 @@
 - Analytics: Plausible (cookieless, con consentimiento)
 
 ## Keywords
-- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, programador freelance, next.js, react, tailwind css, desarrollo pragmático, dozelix services, diseño web profesional
+- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, empresa de desarrollo web, next.js, react, tailwind css, desarrollo pragmático, dozelix services, diseño web profesional
 
 ## Sitemap
 - https://www.dozelix.cl/sitemap.xml

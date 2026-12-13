@@ -5,16 +5,16 @@ export const siteConfig = {
   url: 'https://www.dozelix.cl',
   ogImage: 'https://www.dozelix.cl/opengraph-image',
   contactEmail: 'contacto@dozelix.cl',
-  bio: 'Ayudo a personas y negocios a crear páginas web y sistemas digitales simples, rápidos y que funcionan de verdad, sin rodeos ni complicaciones tecnológicas.',
+  bio: 'dozelix Services crea páginas web y sistemas digitales simples, rápidos y que funcionan de verdad, sin rodeos ni complicaciones tecnológicas.',
   location: 'Concepción, Chile',
-  role: 'Desarrollador de Páginas Web y Sistemas',
+  role: 'Desarrollo web y software a medida',
   keywords: [
     'desarrollo web',
     'páginas web chile',
     'creación de sitios web',
     'desarrollo de software',
     'e-commerce chile',
-    'programador freelance',
+    'empresa de desarrollo web',
     'next.js',
     'react',
     'tailwind css',
@@ -23,7 +23,7 @@ export const siteConfig = {
     'diseño web profesional',
   ],
   socials: {
-    github: 'dozelix',
+    github: 'dozelix-services',
     email: 'contacto@dozelix.cl',
   },
 };

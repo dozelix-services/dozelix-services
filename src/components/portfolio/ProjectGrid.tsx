@@ -47,7 +47,7 @@ export function ProjectGrid({ proyectos }: ProjectGridProps) {
       </div>
 
       {visibles.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibles.map((proyecto) => (
             <ProjectCard
               key={proyecto.slug}
@@ -57,7 +57,7 @@ export function ProjectGrid({ proyectos }: ProjectGridProps) {
           ))}
         </div>
       ) : (
-        <p className="rounded-3xl border border-dashed border-border/60 bg-card/20 p-10 text-center text-sm text-muted-foreground">
+        <p className="rounded-lg border border-dashed border-border bg-card p-10 text-center text-sm text-muted-foreground">
           Todavía no hay proyectos en esta categoría.
         </p>
       )}

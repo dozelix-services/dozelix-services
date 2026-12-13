@@ -4,11 +4,8 @@ import { ContactBlock } from "@/components/sections/ContactBlock"
 import { CalPopup } from "@/components/ui/CalEmbed"
 import { TrackingButton } from "@/components/ui/TrackingButton"
 import { siteConfig } from "@/data/site"
-import { Calendar } from "lucide-react"
-
-const mailIcon = "/icons/mail.svg"
-const mapPinIcon = "/icons/map-pin.svg"
-const githubIcon = "/icons/github.svg"
+import { Calendar, Mail, MapPin, FolderGit2 } from "lucide-react"
+import { ContactoForm } from "./ContactoForm"
 
 export function ContactoClient() {
   return (
@@ -22,25 +19,29 @@ export function ContactoClient() {
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               Sin formularios complejos ni esperas eternas. Elige el canal que te resulte más
-              cómodo y respondo en menos de 24 horas hábiles.
+              cómodo y respondemos en menos de 24 horas hábiles.
             </p>
+          </div>
+
+          <div className="bg-card border border-border p-8 sm:p-10 rounded-lg">
+            <ContactoForm />
           </div>
 
           <div className="space-y-4">
             <ContactBlock
-              icon={mailIcon}
+              icon={Mail}
               title="Correo Electrónico"
               value="Enviar mensaje directo"
               href={`mailto:${siteConfig.contactEmail}`}
               isLink
             />
             <ContactBlock
-              icon={mapPinIcon}
+              icon={MapPin}
               title="Ubicación"
               value={siteConfig.location}
             />
             <ContactBlock
-              icon={githubIcon}
+              icon={FolderGit2}
               title="GitHub"
               value="Ver repositorios y proyectos"
               href={`https://github.com/${siteConfig.socials.github}`}
@@ -48,11 +49,11 @@ export function ContactoClient() {
             />
           </div>
 
-          <div className="bg-card/80 border border-border/40 p-8 sm:p-10 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.06)] space-y-6">
+          <div className="bg-card border border-border p-8 sm:p-10 rounded-lg space-y-6">
             <div className="space-y-2">
               <h2 className="text-xl font-bold text-foreground">Agenda una reunión</h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                30 minutos para conocernos, entender tu proyecto y ver cómo puedo ayudarte. Sin
+                30 minutos para entender tu proyecto y ver cómo podemos ayudarte. Sin
                 compromiso.
               </p>
             </div>
@@ -64,8 +65,8 @@ export function ContactoClient() {
               </TrackingButton>
             </CalPopup>
 
-            <p className="text-xs text-muted-foreground/70 text-center">
-              Respondo confirmación por correo en menos de 24h hábiles
+            <p className="text-xs text-muted-foreground text-center">
+              Respondemos la confirmación por correo en menos de 24h hábiles
             </p>
           </div>
         </div>

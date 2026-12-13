@@ -21,13 +21,9 @@ describe("ContactoClient", () => {
     expect(gh).toHaveAttribute("target", "_blank")
   })
 
-  it("icons con alt y lazy loading", () => {
-    render(<ContactoClient />)
-    const imgs = screen.getAllByRole("img")
-    expect(imgs.length).toBe(3)
-    for (const img of imgs) {
-      expect(img).toHaveAttribute("loading", "lazy")
-      expect(img.getAttribute("alt")).toBeTruthy()
-    }
+  it("íconos lucide decorativos aria-hidden, sin img duplicado", () => {
+    const { container } = render(<ContactoClient />)
+    expect(screen.queryAllByRole("img")).toHaveLength(0)
+    expect(container.querySelectorAll("svg").length).toBeGreaterThanOrEqual(3)
   })
 })
