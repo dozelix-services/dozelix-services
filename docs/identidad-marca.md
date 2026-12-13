@@ -6,21 +6,21 @@ de la empresa. Esta guía formaliza lo que ya vive en `public/brand/`,
 
 ## Concepto
 
-**La «d» minúscula + el punto jade.** Un solo gesto, geométrico y plano:
+**La «D» mayúscula + el punto jade.** Un solo gesto, geométrico y plano:
 
-- La **d minúscula** construida de formas puras (vástago vertical + cuenco
-  circular) = la inicial de dozelix, cercana y de tienda — no una D
-  corporativa de documento legal.
+- La **D mayúscula** construida de formas puras (vástago vertical a la
+  izquierda + cuenco circular centrado) = la inicial de dozelix, sólida
+  y de tienda. (La minúscula se descartó: su forma se confundía con una «b».)
 - El **punto jade** junto a la base = el punto de dominio (`.cl`) y el
   cursor de terminal: la empresa vende presencia web.
 - Cero gradientes, cero brillo/glow, cero glassmorphism en la marca. La
   identidad es plana porque el sitio también lo es (ver
   `docs/diseno-anti-slop.md`).
 
-Construcción en grilla 64×64: cuadrado radio 14 · vástago derecho x35–45,
-y13–51 · cuenco inferior izquierdo centro (30,38) r13 con contraforma r6.5 ·
-punto centro (52,47) r3.5. (Ojo: vástago a la derecha = «d»; a la izquierda
-sería una «b» — error corregido el 2026-12-12.)
+Construcción en grilla 64×64: cuadrado radio 14 · path de la «D» en
+fill-rule evenodd — contorno M16 14h18a18 18 0 0 1 0 36H16z (vástago
+izquierdo + semicírculo) con contraforma M27 25h7a7 7 0 0 1 0 14h-7z ·
+punto centro (56,46) r3.
 
 ## Archivos (`public/brand/`)
 

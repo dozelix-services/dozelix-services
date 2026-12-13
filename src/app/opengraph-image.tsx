@@ -36,7 +36,7 @@ export default function OGImage() {
               fontWeight: 900,
             }}
           >
-            <span>d</span>
+            <span>D</span>
             <span
               style={{
                 width: 10,

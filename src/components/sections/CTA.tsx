@@ -3,22 +3,23 @@ import { Container } from "@/components/ui/Container"
 import { CalPopup } from "@/components/ui/CalEmbed"
 import { Calendar, ArrowRight } from "lucide-react"
 
-// Anti-SLOP: bloque sólido de tinta alineado a la izquierda. Sin orbes con
-// glow, píldora superior ni titular de entusiasmo vacío: dice qué pasa
-// después de agendar, como las condiciones de una tienda.
+// Anti-SLOP: panel claro alineado a la izquierda, mismo fondo que el resto
+// de la página (el bloque oscuro de tinta hacía ruido visual y se retiró,
+// 2026-12-13). Sin orbes con glow ni titular de entusiasmo vacío: dice qué
+// pasa después de agendar, como las condiciones de una tienda.
 export function CTA() {
   return (
     <section className="py-20">
       <Container>
-        <div className="bg-foreground px-6 py-10 sm:px-10 sm:py-12 md:p-16">
+        <div className="border border-border bg-card px-6 py-10 sm:px-10 sm:py-12 md:p-16">
           <div className="max-w-2xl space-y-6">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-background/80">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary-strong">
               Compra con precio cerrado
             </p>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-background">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground">
               Elige un servicio y agenda tu cotización
             </h2>
-            <p className="text-base sm:text-lg text-background/70 leading-relaxed">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               Llamada de 30 minutos, sin compromiso. Sales con propuesta, plazo y precio cerrados. Pago 50% al iniciar y 50% al entregar.
             </p>
             <div className="pt-2">
