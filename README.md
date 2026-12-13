@@ -43,4 +43,4 @@ src/
 
 ## Licencia
 
-Proyecto privado — dozelix Services 2025
+MIT — ver [LICENSE](./LICENSE). Copyright © 2026 dozelix Services.

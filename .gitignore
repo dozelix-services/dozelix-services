@@ -4,7 +4,9 @@ node_modules/
 .secrets/
 dist/
 .opencode/*
-.devcontainer/
+!.opencode/opencode.json
+!.opencode/skills/
+!.opencode/skills/**
 .DS_Store
 *.log
 .pnpm-debug.log*
