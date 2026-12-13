@@ -20,7 +20,10 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
   return (
     <article
       className={cn(
-        "relative flex h-full flex-col border bg-card",
+        // Hover-reveal (2026-12-13): barra superior que se despliega +
+        // borde que toma el color primario; los links se revelan al
+        // hover/foco en escritorio (en táctil siempre visibles).
+        "group card-reveal relative flex h-full flex-col border bg-card transition-[border-color] duration-150 hover:border-primary-strong",
         destacado
           ? "border-primary-strong border-t-4"
           : "border-border"

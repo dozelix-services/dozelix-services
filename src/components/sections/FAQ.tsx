@@ -22,6 +22,7 @@ const faqs = [
 
 // Anti-SLOP: lista regleada numerada. Sin cajas con icono de interrogante
 // repetidas ni divisores de gradiente.
+// Hover-reveal (2026-12-13): lavado + barra de acento + desplazamiento leve.
 export function FAQ() {
   return (
     <section className="border-t border-border bg-card py-20 md:py-28">
@@ -40,12 +41,12 @@ export function FAQ() {
           {faqs.map((faq, i) => (
             <article
               key={faq.question}
-              className="grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
+              className="list-row grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
             >
               <p className="font-mono text-sm font-bold text-primary-strong">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <div>
+              <div className="list-row-shift">
                 <h3 className="text-lg font-bold text-foreground mb-2">{faq.question}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
               </div>

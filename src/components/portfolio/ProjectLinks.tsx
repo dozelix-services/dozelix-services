@@ -11,7 +11,7 @@ const linkClass =
 
 export function ProjectLinks({ githubUrl, demoUrl }: ProjectLinksProps) {
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className="hover-reveal flex flex-wrap items-center gap-4">
       {githubUrl && (
         <Link href={githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
           <Code2 className="size-4" aria-hidden="true" />

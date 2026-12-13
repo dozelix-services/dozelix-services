@@ -68,7 +68,7 @@ export default function Empresa() {
             <p className="text-base text-muted-foreground leading-relaxed">{siteConfig.bio}</p>
             <ul className="border-t border-border">
               {principios.map((principio) => (
-                <li key={principio} className="border-b border-border py-3 text-sm font-medium text-foreground">
+                <li key={principio} className="list-row border-b border-border py-3 text-sm font-medium text-foreground">
                   {principio}
                 </li>
               ))}
@@ -79,7 +79,7 @@ export default function Empresa() {
             <h2 className="text-2xl font-bold text-foreground">Datos de la empresa</h2>
             <dl>
               {datos.map((dato) => (
-                <div key={dato.etiqueta} className="flex items-baseline justify-between gap-6 border-b border-border py-4 first:pt-0 last:border-b-0">
+                <div key={dato.etiqueta} className="list-row flex items-baseline justify-between gap-6 border-b border-border py-4 first:pt-0 last:border-b-0">
                   <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground shrink-0">
                     {dato.etiqueta}
                   </dt>

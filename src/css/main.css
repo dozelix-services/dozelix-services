@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Modo oscuro por clase (bloque completo, 2026-12-13): el tema se decide
+   por `.dark` en <html> (script inline en layout.tsx + ThemeToggle),
+   no por prefers-color-scheme — por eso se redefine el variant dark. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source "../app";
 @source "../components";
 @source "../lib";
@@ -60,6 +65,43 @@
     --border: 222 16% 84%;
   }
 
+  /* Paleta dark: misma familia (azul rey H224 + jade H164, neutros
+     azulados), invertida en luminosidad. Todos los pares texto/fondo
+     ≥4.5:1 (primary-strong y muted-foreground >6.5:1 sobre background
+     y card, verificado 2026-12-13). Ojo: en dark el primary es claro,
+     por eso primary-foreground pasa a tinta oscura (botón sobre relleno
+     claro: 4.97:1, y 7.2:1 sobre el hover primary-strong). */
+  .dark {
+    color-scheme: dark;
+    --color-background: hsl(222 28% 9%);
+    --color-foreground: hsl(222 20% 92%);
+    --color-card: hsl(222 24% 13%);
+    --color-card-foreground: hsl(222 20% 92%);
+    --color-popover: hsl(222 24% 13%);
+    --color-popover-foreground: hsl(222 20% 92%);
+    --color-primary: hsl(224 80% 64%);
+    --color-primary-strong: hsl(224 90% 74%);
+    --color-primary-foreground: hsl(222 32% 10%);
+    --color-secondary: hsl(164 50% 55%);
+    --color-secondary-strong: hsl(164 55% 68%);
+    --color-secondary-foreground: hsl(222 32% 10%);
+    --color-muted: hsl(222 20% 18%);
+    --color-muted-foreground: hsl(222 16% 72%);
+    --color-accent: hsl(164 38% 20%);
+    --color-accent-foreground: hsl(164 50% 82%);
+    --color-destructive: hsl(0 75% 62%);
+    --color-destructive-strong: hsl(0 85% 72%);
+    --color-destructive-foreground: hsl(0 0% 100%);
+    --color-border: hsl(222 18% 24%);
+    --color-input: hsl(222 18% 24%);
+    --color-ring: hsl(224 90% 74%);
+    --shadow-glass-strong: 0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.08);
+    /* Alias HSL desnudo (mismos que :root, valores dark) */
+    --primary: 224 80% 64%;
+    --card: 222 24% 13%;
+    --border: 222 18% 24%;
+  }
+
   * {
     border-color: var(--color-border);
   }
@@ -83,6 +125,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease;
     /* Fondo plano (anti-SLOP): sin mesh gradient ni glassmorphism.
        Dirección catálogo de tienda — ver docs/diseno-anti-slop.md. */
   }
@@ -100,8 +143,101 @@
 }
 
 @layer utilities {
-  /* Sin .reveal (anti-SLOP): el contenido se ve de inmediato, sin fade-up
-     al hacer scroll ni JS de observers. Ver docs/diseno-anti-slop.md. */
+  /* Sin .reveal de scroll (anti-SLOP): el contenido se ve de inmediato, sin
+     fade-up al hacer scroll ni JS de observers. Ver docs/diseno-anti-slop.md. */
+
+  /* Hover-reveal en listados (pedido de Samuel, 2026-12-13): dos piezas.
+     - .hover-reveal: elemento secundario (Cotizar, links de proyecto) que
+       en dispositivos con hover parte invisible y se revela al hover o al
+       foco dentro del grupo. En táctil (hover:none) siempre visible y el
+       espacio se reserva siempre (opacity, nunca display) — sin saltos.
+     - .list-row: fila de listado con barra de acento que se despliega a la
+       izquierda (en el gutter de 12px, nunca sobre el texto), lavado de
+       fondo apenas perceptible y desplazamiento del contenido (.list-row-shift).
+     Todo respeta prefers-reduced-motion: aparece al instante, sin moverse. */
+  .hover-reveal {
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .hover-reveal {
+      opacity: 0;
+      transform: translateX(0.25rem);
+    }
+    .group:hover .hover-reveal,
+    .group:focus-within .hover-reveal {
+      opacity: 1;
+      transform: none;
+    }
+
+    .list-row {
+      position: relative;
+      transition: background-color 180ms ease;
+    }
+    .list-row::before {
+      content: "";
+      position: absolute;
+      left: -0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--color-primary);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 180ms ease;
+    }
+    .list-row:hover,
+    .list-row:focus-within {
+      background-color: color-mix(in srgb, var(--color-primary) 7%, transparent);
+    }
+    .list-row:hover::before,
+    .list-row:focus-within::before {
+      transform: scaleY(1);
+    }
+    .list-row-shift {
+      transition: transform 180ms ease;
+    }
+    .list-row:hover .list-row-shift,
+    .list-row:focus-within .list-row-shift {
+      transform: translateX(4px);
+    }
+  }
+
+  /* Tarjeta de listado (proyecto): la barra de acento se revela arriba,
+     a todo el ancho de la tarjeta, en vez de a la izquierda. */
+  @media (hover: hover) {
+    .card-reveal::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+    .card-reveal:hover::before,
+    .card-reveal:focus-within::before {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hover-reveal,
+    .list-row,
+    .list-row::before,
+    .card-reveal::before,
+    .list-row-shift {
+      transition: none;
+    }
+    .hover-reveal,
+    .list-row:hover .list-row-shift,
+    .list-row:focus-within .list-row-shift {
+      transform: none;
+    }
+  }
 
   /* PCs con poca altura (720p/768p): hero compacto, CTA sobre el pliegue */
   @media (max-height: 800px) {

@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { LogoMark } from "@/components/ui/LogoMark"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 import { handleSameRouteClick } from "@/lib/scroll-top"
 
 const links = [
@@ -52,6 +53,8 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
+          {/* Tema claro/oscuro: botón único sol/luna, visible en todos los anchos */}
+          <ThemeToggle />
           {/* Acceso al servicio siempre visible, sin scroll (regla de 3 segundos) */}
           <Link
             href="/contacto"

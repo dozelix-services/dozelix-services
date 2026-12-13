@@ -23,9 +23,9 @@ export function CalPopup({
     try {
       const { getCalApi } = await import("@calcom/embed-react")
       const cal = await getCalApi({ namespace })
-      // El sitio es tema único claro: el embed de Cal va siempre en light
+      // El embed sigue el tema activo de la página (clase .dark en <html>)
       cal("ui", {
-        theme: "light",
+        theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
         cssVarsPerTheme: {
           light: { "cal-brand": "#2455db" },
           dark: { "cal-brand": "#2455db" },

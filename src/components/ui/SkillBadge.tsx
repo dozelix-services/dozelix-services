@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import type { SkillItem } from "@/types/portfolio"
 import type { SimpleIcon } from "simple-icons"
 import {
@@ -27,6 +28,24 @@ const coloresLegibles: Record<string, string> = {
   React: "#0891b2",
   "Tailwind CSS": "#0e7490",
   MongoDB: "#2f7d32",
+}
+// Equivalente legible en oscuro: las marcas casi negras (GitHub, Next.js,
+// Vercel, shadcn/ui…) se perderían sobre el fondo dark; el resto sube a un
+// tono más luminoso de su color. Se aplica vía variable CSS + variant dark.
+const coloresOscuros: Record<string, string> = {
+  JavaScript: "#facc15",
+  React: "#38bdf8",
+  "Tailwind CSS": "#38bdf8",
+  MongoDB: "#4ade80",
+  GitHub: "#f1f3f7",
+  "Next.js": "#f1f3f7",
+  Vercel: "#f1f3f7",
+  "shadcn/ui": "#f1f3f7",
+  Django: "#5ecf8a",
+  Prisma: "#cbd5e1",
+  NestJS: "#fb7185",
+  PostgreSQL: "#6ea8ff",
+  "MySQL/Maria DB": "#6cb2e3",
 }
 const iconos: Record<string, SimpleIcon> = {
   GitHub: siGithub,
@@ -64,8 +83,11 @@ export function SkillBadge({ skill }: SkillBadgeProps) {
   const icon = iconos[skill.name]
   const iconImg = iconosImg[skill.name]
 
+  const colorClaro = coloresLegibles[skill.name] ?? `#${icon?.hex ?? "666666"}`
+  const colorOscuro = coloresOscuros[skill.name] ?? colorClaro
+
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="list-row -my-1.5 flex items-center gap-2.5 py-1.5">
       {iconImg && (
         // SVG local del propio dominio; next/image lo bloquearía sin config.
         // eslint-disable-next-line @next/next/no-img-element
@@ -76,8 +98,13 @@ export function SkillBadge({ skill }: SkillBadgeProps) {
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
-          style={{ color: coloresLegibles[skill.name] ?? `#${icon.hex}` }}
-          className="size-[18px] shrink-0"
+          style={
+            {
+              "--skill-icon": colorClaro,
+              "--skill-icon-dark": colorOscuro,
+            } as CSSProperties
+          }
+          className="size-[18px] shrink-0 [color:var(--skill-icon)] dark:[color:var(--skill-icon-dark)]"
         >
           <path d={icon.path} />
         </svg>

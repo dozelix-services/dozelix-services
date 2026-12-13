@@ -6,11 +6,24 @@ import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
 
 export const viewport: Viewport = {
-  themeColor: [{ color: "#f2f3f8" }],
-  colorScheme: "light",
+  // Un color por esquema: el claro es el background de siempre; el oscuro
+  // es hsl(222 28% 9%) de la paleta .dark en main.css.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f3f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#11141d" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
 }
+
+/**
+ * Tema inicial antes del primer paint (sin FOUC): lee la elección guardada
+ * (`dozelix:theme`, ver src/lib/theme.ts) o, si no hay, el esquema del
+ * sistema, y marca `.dark` en <html>. Va inline a propósito; la CSP ya
+ * permite 'unsafe-inline' en script-src (next.config.ts).
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("dozelix:theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})()`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -134,8 +147,9 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" dir="ltr">
+    <html lang="es-CL" dir="ltr" suppressHydrationWarning>
       <head>
+        <script key="theme-script" dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           key="jsonld-script"
           type="application/ld+json"

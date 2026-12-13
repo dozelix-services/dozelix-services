@@ -65,7 +65,7 @@ export default function Portafolio() {
               {stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-lg border border-border bg-card px-4 py-3"
+                  className="rounded-lg border border-border bg-card px-4 py-3 transition-colors duration-150 hover:border-primary-strong"
                 >
                   <dt className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     {stat.label}

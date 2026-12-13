@@ -30,6 +30,7 @@ const steps: ProcessStep[] = [
 ]
 
 // Anti-SLOP: orden de trabajo numerado. Sin cajas de icono por paso.
+// Hover-reveal (2026-12-13): lavado + barra de acento + desplazamiento leve.
 export function ProcessSection() {
   return (
     <section className="border-t border-border py-20 md:py-28">
@@ -39,12 +40,12 @@ export function ProcessSection() {
           {steps.map((step, i) => (
             <div
               key={step.title}
-              className="grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
+              className="list-row grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
             >
               <p className="font-mono text-sm font-bold text-primary-strong">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <div>
+              <div className="list-row-shift">
                 <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">
                   {step.title}
                 </h3>

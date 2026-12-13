@@ -19,6 +19,7 @@ function NavbarSkeleton() {
             <div className="h-9 w-16 rounded-md bg-muted animate-pulse" />
           </div>
           <div className="size-9 rounded-md bg-muted animate-pulse" />
+          <div className="size-9 rounded-md bg-muted animate-pulse" />
         </div>
       </div>
     </header>

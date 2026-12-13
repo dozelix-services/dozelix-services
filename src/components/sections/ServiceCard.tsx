@@ -11,17 +11,19 @@ type ServiceCardProps = {
 
 // Anti-SLOP: ficha de producto de tienda, no caja con icono teñido.
 // SKU + título + descripción + público, con enlace de cotización al final.
+// Hover-reveal (2026-12-13): la fila se lava y desplaza apenas, y «Cotizar»
+// se revela al hover/foco en escritorio (en táctil siempre visible).
 export function ServiceCard({ title, description, example, index }: ServiceCardProps) {
   const sku = index !== undefined ? `SERV-${String(index).padStart(2, "0")}` : undefined
 
   return (
-    <article className="group grid gap-3 border-t border-border py-7 sm:grid-cols-[92px_1fr_auto] sm:gap-6">
+    <article className="group list-row grid gap-3 border-t border-border py-7 sm:grid-cols-[92px_1fr_auto] sm:gap-6">
       <div>
         {sku && (
           <p className="font-mono text-sm font-bold tracking-wider text-primary-strong">{sku}</p>
         )}
       </div>
-      <div>
+      <div className="list-row-shift">
         <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground leading-snug">
           {title}
         </h3>
@@ -36,7 +38,7 @@ export function ServiceCard({ title, description, example, index }: ServiceCardP
       <Link
         href="/contacto"
         aria-label={`Cotizar ${title}`}
-        className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-strong underline-offset-4 hover:underline sm:pt-1"
+        className="hover-reveal inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-strong underline-offset-4 hover:underline sm:pt-1"
       >
         Cotizar
         <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
