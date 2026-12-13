@@ -27,9 +27,9 @@ export function Navbar() {
         <Link
           href="/"
           onClick={(e) => handleSameRouteClick(e, pathname, "/")}
-          className="flex items-center gap-2.5 text-foreground font-bold text-sm tracking-tight"
+          className="flex items-center gap-2.5 text-foreground font-bold text-lg tracking-tight"
         >
-          <LogoMark className="size-7 shrink-0" />
+          <LogoMark className="size-8 shrink-0" />
           <span>
             dozelix <span className="text-secondary-strong">Services</span>
           </span>
@@ -53,8 +53,6 @@ export function Navbar() {
               </Link>
             ))}
           </nav>
-          {/* Tema claro/oscuro: botón único sol/luna, visible en todos los anchos */}
-          <ThemeToggle />
           {/* Acceso al servicio siempre visible, sin scroll (regla de 3 segundos) */}
           <Link
             href="/contacto"
@@ -63,6 +61,9 @@ export function Navbar() {
           >
             Agendar asesoría
           </Link>
+          {/* Tema claro/oscuro: botón único sol/luna, al extremo derecho
+              de la barra (visible en todos los anchos, sin duplicar) */}
+          <ThemeToggle />
         </div>
       </Container>
     </header>

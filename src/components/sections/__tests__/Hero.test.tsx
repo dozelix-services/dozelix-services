@@ -15,4 +15,20 @@ describe("Hero", () => {
     expect(screen.getByRole("link", { name: /explorar servicios/i })).toHaveAttribute("href", "/servicios")
     expect(screen.getByText(/respuesta en <24h/i)).toBeInTheDocument()
   })
+
+  it("las fichas del mockup enlazan a su servicio en el catálogo", () => {
+    render(<Hero />)
+    expect(screen.getByRole("link", { name: /landing pages & sitios corporativos/i })).toHaveAttribute(
+      "href",
+      "/servicios#servicio-landing-pages-sitios-corporativos",
+    )
+    expect(screen.getByRole("link", { name: /e-commerce & catálogos online/i })).toHaveAttribute(
+      "href",
+      "/servicios#servicio-e-commerce-catalogos-online",
+    )
+    expect(screen.getByRole("link", { name: /sistemas de gestión a medida/i })).toHaveAttribute(
+      "href",
+      "/servicios#servicio-sistemas-de-gestion-a-medida",
+    )
+  })
 })

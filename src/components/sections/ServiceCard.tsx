@@ -9,6 +9,21 @@ type ServiceCardProps = {
   index?: number;
 };
 
+/**
+ * Ancla de la ficha en el catálogo (`/servicios#servicio-…`), derivada del
+ * título. La usan las fichas del hero (HeroDecor) para enlazar directo al
+ * servicio: fuente única acá para que título y ancla no se desincronicen.
+ */
+export function serviceAnchorId(title: string): string {
+  const slug = title
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+  return `servicio-${slug}`
+}
+
 // Anti-SLOP: ficha de producto de tienda, no caja con icono teñido.
 // SKU + título + descripción + público, con enlace de cotización al final.
 // Hover-reveal (2026-12-13): la fila se lava y desplaza apenas, y «Cotizar»
@@ -17,8 +32,11 @@ export function ServiceCard({ title, description, example, index }: ServiceCardP
   const sku = index !== undefined ? `SERV-${String(index).padStart(2, "0")}` : undefined
 
   return (
-    <article className="group list-row grid gap-3 border-t border-border py-7 sm:grid-cols-[92px_1fr_auto] sm:gap-6">
-      <div>
+    <article
+      id={serviceAnchorId(title)}
+      className="group list-row grid scroll-mt-24 gap-3 border-t border-border py-7 sm:grid-cols-[92px_1fr_auto] sm:gap-6"
+    >
+      <div className="list-row-shift">
         {sku && (
           <p className="font-mono text-sm font-bold tracking-wider text-primary-strong">{sku}</p>
         )}

@@ -12,10 +12,12 @@ type Props = {
 }
 
 // Anti-SLOP: línea fina regleada en vez de barra gruesa tipo píldora.
+// El guion va en ámbar (accent, el 10% de la paleta 60 azul rey / 30 jade /
+// 10 ámbar): la única chispa cálida por sección, el resto manda el azul.
 export function SectionTitle({ children, as = "h2" }: Props) {
   return (
     <div className="flex items-center gap-3 mb-6 md:mb-8">
-      <span aria-hidden="true" className="h-px w-10 bg-primary" />
+      <span aria-hidden="true" className="h-px w-10 bg-accent" />
       <p
         role="heading"
         aria-level={levelMap[as]}

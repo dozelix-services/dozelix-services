@@ -1,13 +1,28 @@
+import Link from "next/link"
 import { Globe, ShoppingCart, Code2, Zap, CalendarCheck, Check } from "lucide-react"
+import { serviceAnchorId } from "@/components/sections/ServiceCard"
+
+/**
+ * Fichas-botón del mockup (2026-12-13): Landing, E-commerce y Sistema son
+ * links reales a su servicio en el catálogo — el click lleva directo a la
+ * ficha con descripción y "Ideal para" (`/servicios#servicio-…`, ancla
+ * generada desde el título en ServiceCard). El resto del mockup sigue
+ * siendo decorativo: va marcado aria-hidden por bloque, porque el
+ * contenedor ya no puede serlo (escondería los links a la tecnología
+ * asistiva). `title` es el nombre completo del servicio en el catálogo.
+ */
+const fichas = [
+  { etiqueta: "Landing", title: "Landing Pages & Sitios Corporativos", Icon: Globe },
+  { etiqueta: "E-commerce", title: "E-commerce & Catálogos Online", Icon: ShoppingCart },
+  { etiqueta: "Sistema", title: "Sistemas de Gestión a Medida", Icon: Code2 },
+]
 
 export function HeroDecor() {
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none relative w-full max-w-[460px] select-none"
-    >
+    <div className="relative w-full max-w-[460px]">
       {/* SVG pattern backdrop — dots + blob en paleta tierra */}
       <svg
+        aria-hidden="true"
         viewBox="0 0 460 380"
         className="absolute inset-0 h-full w-full text-primary-strong"
         fill="none"
@@ -43,7 +58,7 @@ export function HeroDecor() {
       {/* Card principal — simula browser mock */}
       <div className="relative rounded-3xl border border-border/60 bg-card p-3 shadow-glass-strong">
         {/* Browser header */}
-        <div className="flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
+        <div aria-hidden="true" className="flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
           <div className="flex items-center gap-1.5">
             <span className="size-2.5 rounded-full bg-red-400/80" />
             <span className="size-2.5 rounded-full bg-yellow-400/80" />
@@ -53,33 +68,31 @@ export function HeroDecor() {
           <span className="size-6 rounded-lg bg-primary/15 border border-primary/20" />
         </div>
 
-        {/* Icon rows + skeleton */}
+        {/* Fichas-botón: cada una lleva a su servicio en el catálogo.
+            La primera va teñida como estado destacado; el hover sube la
+            ficha y toma el borde primario (el foco de teclado trae el
+            anillo global de *:focus-visible). */}
         <div className="mt-3 grid grid-cols-3 gap-3">
-          <div className="flex flex-col items-center gap-2 rounded-2xl bg-primary/10 border border-primary/15 p-4">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary-strong shadow-sm">
-              <Globe className="size-5" />
-            </div>
-            <span className="text-[11px] font-bold text-foreground">Landing</span>
-            <span className="h-1.5 w-10 rounded-full bg-foreground/15" />
-          </div>
-          <div className="flex flex-col items-center gap-2 rounded-2xl bg-card/50 border border-border p-4">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary-strong shadow-sm">
-              <ShoppingCart className="size-5" />
-            </div>
-            <span className="text-[11px] font-bold text-foreground">E-commerce</span>
-            <span className="h-1.5 w-10 rounded-full bg-muted" />
-          </div>
-          <div className="flex flex-col items-center gap-2 rounded-2xl bg-card/50 border border-border p-4">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary-strong shadow-sm">
-              <Code2 className="size-5" />
-            </div>
-            <span className="text-[11px] font-bold text-foreground">Sistema</span>
-            <span className="h-1.5 w-10 rounded-full bg-muted" />
-          </div>
+          {fichas.map(({ etiqueta, title, Icon }, i) => (
+            <Link
+              key={etiqueta}
+              href={`/servicios#${serviceAnchorId(title)}`}
+              aria-label={`Ver ${title} en el catálogo de servicios`}
+              className={`flex flex-col items-center gap-2 rounded-2xl border p-4 transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-primary-strong hover:bg-primary/10 focus-visible:-translate-y-0.5 ${
+                i === 0 ? "border-primary/15 bg-primary/10" : "border-border bg-card/50 hover:bg-primary/10"
+              }`}
+            >
+              <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary-strong shadow-sm">
+                <Icon className="size-5" aria-hidden="true" />
+              </div>
+              <span className="text-[11px] font-bold text-foreground">{etiqueta}</span>
+              <span aria-hidden="true" className={`h-1.5 w-10 rounded-full ${i === 0 ? "bg-foreground/15" : "bg-muted"}`} />
+            </Link>
+          ))}
         </div>
 
         {/* Skeleton bars */}
-        <div className="mt-3 space-y-2 rounded-2xl bg-card border border-border p-4">
+        <div aria-hidden="true" className="mt-3 space-y-2 rounded-2xl bg-card border border-border p-4">
           <div className="flex items-center gap-2">
             <Zap className="size-3.5 text-foreground" />
             <span className="h-2 w-24 rounded-full bg-foreground/10" />
@@ -96,7 +109,7 @@ export function HeroDecor() {
         </div>
 
         {/* Footer mini */}
-        <div className="mt-3 flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
+        <div aria-hidden="true" className="mt-3 flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <CalendarCheck className="size-3.5 text-primary-strong" /> 5-10 días hábiles
           </span>
@@ -107,7 +120,7 @@ export function HeroDecor() {
       </div>
 
       {/* Badge flotante secundario */}
-      <div className="absolute -bottom-3 -left-2 flex items-center gap-2 rounded-2xl bg-card border border-border px-3 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
+      <div aria-hidden="true" className="absolute -bottom-3 -left-2 flex items-center gap-2 rounded-2xl bg-card border border-border px-3 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
         <span className="size-2 rounded-full bg-green-500 animate-pulse" />
         <span className="text-xs font-semibold text-foreground">Tú controlas todo</span>
       </div>

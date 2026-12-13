@@ -36,7 +36,7 @@ export function Hero() {
               Cal.com y al de la navbar (decisión del negocio, 2026-12-12).
               El único «Agendar asesoría gratis» visible es el fijo. */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 min-h-[56px]">
-            <TrackLink href="/servicios" event="cta_explorar_servicios" size="lg" variant="ghost" className="gap-2 w-full sm:w-auto justify-center text-sm">
+            <TrackLink href="/servicios" event="cta_explorar_servicios" size="lg" variant="default" className="gap-2 w-full sm:w-auto justify-center">
               Explorar servicios
               <ArrowRight className="size-4 opacity-60" />
             </TrackLink>

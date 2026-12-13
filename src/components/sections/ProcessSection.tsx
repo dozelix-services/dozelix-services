@@ -42,7 +42,7 @@ export function ProcessSection() {
               key={step.title}
               className="list-row grid gap-2 border-t border-border py-7 last:border-b sm:grid-cols-[64px_1fr] sm:gap-6"
             >
-              <p className="font-mono text-sm font-bold text-primary-strong">
+              <p className="list-row-shift font-mono text-sm font-bold text-primary-strong">
                 {String(i + 1).padStart(2, "0")}
               </p>
               <div className="list-row-shift">

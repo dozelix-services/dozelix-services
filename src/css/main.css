@@ -10,7 +10,9 @@
 @source "../lib";
 
 @theme {
-  /* Paleta experimental: azul rey (H224) + verde jade (H164), neutros azulados */
+  /* Paleta: 60% azul rey (H224, superficies y primary), 30% verde jade
+     (H164, secondary), 10% ámbar cálido (H38, accent: solo micro-destacados
+     como el guion de SectionTitle — nunca superficies grandes). Neutros azulados. */
   --color-background: hsl(222 32% 96%);
   --color-foreground: hsl(222 24% 13%);
   --color-card: hsl(222 30% 93%);
@@ -28,8 +30,9 @@
   /* Oscurecido 40%→32% (2026-12-12): el texto secundario chico era difícil
      de leer; queda ≥7:1 sobre background y card (fijado por test). */
   --color-muted-foreground: hsl(222 16% 32%);
-  --color-accent: hsl(164 38% 83%);
-  --color-accent-foreground: hsl(164 45% 22%);
+  /* Acento ámbar (10%): tinta oscura encima 6.0:1 */
+  --color-accent: hsl(38 92% 42%);
+  --color-accent-foreground: hsl(222 32% 10%);
   --color-destructive: hsl(0 84% 60%);
   --color-destructive-strong: hsl(0 84% 40%);
   --color-destructive-foreground: hsl(0 0% 100%);
@@ -87,8 +90,8 @@
     --color-secondary-foreground: hsl(222 32% 10%);
     --color-muted: hsl(222 20% 18%);
     --color-muted-foreground: hsl(222 16% 72%);
-    --color-accent: hsl(164 38% 20%);
-    --color-accent-foreground: hsl(164 50% 82%);
+    --color-accent: hsl(38 95% 62%);
+    --color-accent-foreground: hsl(222 32% 10%);
     --color-destructive: hsl(0 75% 62%);
     --color-destructive-strong: hsl(0 85% 72%);
     --color-destructive-foreground: hsl(0 0% 100%);
@@ -151,9 +154,9 @@
        en dispositivos con hover parte invisible y se revela al hover o al
        foco dentro del grupo. En táctil (hover:none) siempre visible y el
        espacio se reserva siempre (opacity, nunca display) — sin saltos.
-     - .list-row: fila de listado con barra de acento que se despliega a la
-       izquierda (en el gutter de 12px, nunca sobre el texto), lavado de
-       fondo apenas perceptible y desplazamiento del contenido (.list-row-shift).
+     - .list-row: fila de listado con borde superior que toma el color
+       primario, lavado de fondo apenas perceptible y desplazamiento del
+       contenido (.list-row-shift, aplicado a todas las columnas parejas).
      Todo respeta prefers-reduced-motion: aparece al instante, sin moverse. */
   .hover-reveal {
     transition: opacity 180ms ease, transform 180ms ease;
@@ -170,29 +173,18 @@
       transform: none;
     }
 
+    /* Pulido (2026-12-13, feedback de Samuel): fuera la barra flotante en
+       el gutter — se veía rara, separada de la fila. El acento ahora va
+       pegado a la fila misma: borde superior primario + lavado suave (4%,
+       el 7% inicial era una losa azul sobre el fondo claro). */
     .list-row {
       position: relative;
-      transition: background-color 180ms ease;
-    }
-    .list-row::before {
-      content: "";
-      position: absolute;
-      left: -0.75rem;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background-color: var(--color-primary);
-      transform: scaleY(0);
-      transform-origin: top;
-      transition: transform 180ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease;
     }
     .list-row:hover,
     .list-row:focus-within {
-      background-color: color-mix(in srgb, var(--color-primary) 7%, transparent);
-    }
-    .list-row:hover::before,
-    .list-row:focus-within::before {
-      transform: scaleY(1);
+      background-color: color-mix(in srgb, var(--color-primary) 4%, transparent);
+      border-top-color: var(--color-primary);
     }
     .list-row-shift {
       transition: transform 180ms ease;
@@ -227,7 +219,6 @@
   @media (prefers-reduced-motion: reduce) {
     .hover-reveal,
     .list-row,
-    .list-row::before,
     .card-reveal::before,
     .list-row-shift {
       transition: none;

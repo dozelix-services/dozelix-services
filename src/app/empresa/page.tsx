@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ExternalLink } from "lucide-react"
 import { Container } from "@/components/ui/Container"
 import { SectionTitle } from "@/components/sections/SectionTitle"
 import { siteConfig } from "@/data/site"
@@ -45,7 +46,7 @@ const datos = [
   { etiqueta: "Ubicación", valor: siteConfig.location },
   { etiqueta: "Servicios", valor: siteConfig.role },
   { etiqueta: "Formato", valor: "Tienda de servicios — cotización con precio cerrado" },
-  { etiqueta: "Pago", valor: "50% al iniciar · 50% al entregar" },
+  { etiqueta: "Pago", valor: "Por metas: 50% al iniciar · saldo contra entregas acordadas" },
 ]
 
 export default function Empresa() {
@@ -87,6 +88,44 @@ export default function Empresa() {
                 </div>
               ))}
             </dl>
+
+            {/* Mapa estático autogenerado (tiles OSM, marcador en el centro
+                de Concepción): mismo activo reciclado en la página de
+                Contacto. Sin embed externo — la CSP bloquea iframes fuera
+                de Cal/Vercel y el mapa viaja con el repo. */}
+            <figure className="overflow-hidden rounded-lg border border-border">
+              {/* eslint-disable-next-line @next/next/no-img-element -- imagen estática local autogenerada */}
+              <img
+                src="/mapa-concepcion.jpg"
+                alt="Mapa de Concepción, Chile, con un marcador al centro de la ciudad"
+                className="h-52 w-full object-cover dark:brightness-90 sm:h-56"
+                loading="lazy"
+                width={768}
+                height={768}
+              />
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 bg-background px-4 py-3 text-xs text-muted-foreground">
+                <span>
+                  {siteConfig.location} · Mapa ©{" "}
+                  <a
+                    href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-2 hover:text-primary-strong"
+                  >
+                    colaboradores de OpenStreetMap
+                  </a>
+                </span>
+                <a
+                  href="https://www.openstreetmap.org/?mlat=-36.8201&mlon=-73.0443#map=13/-36.8201/-73.0443"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-primary-strong underline-offset-4 hover:underline"
+                >
+                  Abrir mapa interactivo
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </Container>
