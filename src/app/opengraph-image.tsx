@@ -22,32 +22,36 @@ export default function OGImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 72,
-              height: 72,
-              borderRadius: 8,
-              background: "#2455db",
-              color: "#ffffff",
-              fontSize: 44,
-              fontWeight: 900,
-            }}
-          >
-            <span>D</span>
-            <span
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: "50%",
-                background: "#35C9A7",
-                marginLeft: 3,
-                marginTop: 18,
-              }}
+          {/* Marca «D >_» (2026-12-14): misma geometría que
+              public/brand/mark.svg, en SVG inline para @vercel/og */}
+          <svg width="78" height="84" viewBox="251 176 603 648">
+            <path
+              fillRule="evenodd"
+              fill="#6475CE"
+              stroke="#13182A"
+              strokeWidth="8"
+              strokeLinejoin="round"
+              d="M270 195H515C710 195 835 315 835 500C835 685 710 805 515 805H270ZM355 275V725H510C660 725 745 635 745 500C745 365 660 275 510 275Z"
             />
-          </div>
+            <path
+              fill="#45B890"
+              stroke="#13182A"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M340 375C350 365 368 365 378 377L478 482C488 492 488 508 478 518L378 623C368 635 350 635 340 625C329 615 329 598 340 586L422 500L340 414C329 402 329 385 340 375Z"
+            />
+            <rect
+              x="440"
+              y="582"
+              width="165"
+              height="52"
+              rx="26"
+              fill="#45B890"
+              stroke="#13182A"
+              strokeWidth="10"
+            />
+          </svg>
           <div
             style={{
               display: "flex",

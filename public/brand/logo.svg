@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64">
-  <!-- Lockup horizontal para fondos claros -->
-  <rect width="64" height="64" rx="14" fill="#2455DB"/>
-  <path fill-rule="evenodd" fill="#FFFFFF" d="M16 14h18a18 18 0 0 1 0 36H16zM27 25h7a7 7 0 0 1 0 14h-7z"/>
-  <circle cx="56" cy="46" r="3" fill="#35C9A7"/>
-  <text x="80" y="42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#191E29">dozelix<tspan fill="#2F6A5A"> Services</tspan></text>
+  <!-- Lockup horizontal para fondos claros: marca + «dozelix Services» -->
+  <g transform="scale(0.098765) translate(-251 -176)">
+    <path fill-rule="evenodd" fill="#6475CE" stroke="#13182A" stroke-width="8" stroke-linejoin="round" d="M270 195H515C710 195 835 315 835 500C835 685 710 805 515 805H270ZM355 275V725H510C660 725 745 635 745 500C745 365 660 275 510 275Z"/>
+    <path fill="#45B890" stroke="#13182A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M340 375C350 365 368 365 378 377L478 482C488 492 488 508 478 518L378 623C368 635 350 635 340 625C329 615 329 598 340 586L422 500L340 414C329 402 329 385 340 375Z"/>
+    <rect x="440" y="582" width="165" height="52" rx="26" fill="#45B890" stroke="#13182A" stroke-width="10"/>
+  </g>
+  <text x="72" y="42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5" fill="#191E29">dozelix<tspan fill="#2F6A5A"> Services</tspan></text>
 </svg>

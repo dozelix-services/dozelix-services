@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/ui/ThemeToggle"
+import { BrandMark } from "@/components/ui/BrandMark"
 import { handleSameRouteClick } from "@/lib/scroll-top"
 
 const links = [
@@ -26,8 +27,9 @@ export function Navbar() {
         <Link
           href="/"
           onClick={(e) => handleSameRouteClick(e, pathname, "/")}
-          className="flex items-center text-foreground font-bold text-lg tracking-tight"
+          className="flex items-center gap-2.5 text-foreground font-bold text-lg tracking-tight"
         >
+          <BrandMark className="h-7 w-auto" />
           <span>
             dozelix <span className="text-secondary-strong">Services</span>
           </span>

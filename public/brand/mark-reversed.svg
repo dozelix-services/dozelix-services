@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="251 176 603 648">
+  <!-- Variante para fondos oscuros: el contorno tinta pasa a papel
+       para que la marca no se pierda sobre fondos oscuros. -->
+  <path fill-rule="evenodd" fill="#6475CE" stroke="#F2F3F8" stroke-width="8" stroke-linejoin="round" d="M270 195H515C710 195 835 315 835 500C835 685 710 805 515 805H270ZM355 275V725H510C660 725 745 635 745 500C745 365 660 275 510 275Z"/>
+  <path fill="#45B890" stroke="#F2F3F8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M340 375C350 365 368 365 378 377L478 482C488 492 488 508 478 518L378 623C368 635 350 635 340 625C329 615 329 598 340 586L422 500L340 414C329 402 329 385 340 375Z"/>
+  <rect x="440" y="582" width="165" height="52" rx="26" fill="#45B890" stroke="#F2F3F8" stroke-width="10"/>
+</svg>
