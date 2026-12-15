@@ -6,6 +6,9 @@ import { MobileBottomNav } from "@/components/layout/MobileBottomNav"
 import { StickyMobileCTA } from "@/components/layout/StickyMobileCTA"
 import { CookieBanner } from "@/components/ui/CookieBanner"
 import { Analytics } from "@/components/analytics/Analytics"
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics"
+import { Clarity } from "@/components/analytics/Clarity"
+import { MetaPixel } from "@/components/analytics/MetaPixel"
 
 function NavbarSkeleton() {
   return (
@@ -30,6 +33,9 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Analytics />
+      <GoogleAnalytics />
+      <Clarity />
+      <MetaPixel />
       <Suspense fallback={<NavbarSkeleton />}>
         <Navbar />
       </Suspense>

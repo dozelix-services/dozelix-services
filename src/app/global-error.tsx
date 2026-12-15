@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { fontVariables } from "@/lib/fonts"
 
 export default function GlobalError({
   error,
@@ -14,7 +15,7 @@ export default function GlobalError({
   }, [error])
 
   return (
-    <html lang="es">
+    <html lang="es-CL" className={fontVariables}>
       <body className="bg-background text-foreground font-sans antialiased flex items-center justify-center min-h-screen p-6">
         <div className="max-w-md text-center space-y-4">
           <h2 className="text-2xl font-bold">Ocurrió un error inesperado</h2>

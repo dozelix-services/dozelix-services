@@ -14,6 +14,7 @@
     "test:run": "vitest run --config infra/vitest.config.ts",
     "test:coverage": "vitest run --config infra/vitest.config.ts --coverage",
     "test:ci": "vitest run --config infra/vitest.config.ts --coverage --reporter=default --reporter=junit --outputFile.junit=coverage/junit.xml --reporter=json --outputFile.json=coverage/test-results.json",
+    "test:e2e": "playwright test --config infra/playwright.config.ts",
     "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "deploy": "pnpm dlx vercel --prod"
@@ -29,10 +30,12 @@
     "react-dom": "^19.2.8",
     "resend": "^6.43.2",
     "sharp": "^0.35.6",
+    "simple-icons": "^16.41.0",
     "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.65.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

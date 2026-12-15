@@ -20,52 +20,40 @@ const fichas = [
 export function HeroDecor() {
   return (
     <div className="relative w-full max-w-[460px]">
-      {/* SVG pattern backdrop — dots + blob en paleta tierra */}
+      {/* Backdrop geométrico angular (ticket 0003): marco hexagonal y
+          diagonales rectas en paleta marina, sin blob, textura ni gradiente */}
       <svg
         aria-hidden="true"
         viewBox="0 0 460 380"
-        className="absolute inset-0 h-full w-full text-primary-strong"
+        className="absolute inset-0 h-full w-full"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <pattern id="hero-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="1.2" fill="currentColor" />
-          </pattern>
-          <linearGradient id="hero-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.04" />
-          </linearGradient>
-        </defs>
-        <rect width="460" height="380" rx="28" fill="url(#hero-dots)" opacity="0.7" />
-        {/* blob orgánico */}
-        <path
-          d="M40 120 Q 110 20 230 70 T 410 120 T 380 300 Q 260 360 140 310 T 40 120 Z"
-          fill="url(#hero-grad)"
-          stroke="hsl(var(--primary) / 0.35)"
-          strokeWidth="1.2"
-        />
-        {/* wavy line sutil */}
-        <path
-          d="M20 260 Q 120 220 220 260 T 440 250"
+        <polygon
+          points="230,24 424,108 424,292 230,356 36,292 36,108"
           stroke="hsl(var(--primary) / 0.35)"
           strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeDasharray="6 8"
         />
+        <polygon
+          points="230,62 384,130 384,262 230,322 76,262 76,130"
+          stroke="hsl(var(--secondary) / 0.45)"
+          strokeWidth="1.2"
+        />
+        <path d="M36 108 L424 292" stroke="hsl(var(--outline) / 0.4)" strokeWidth="1" />
+        <path d="M424 108 L36 292" stroke="hsl(var(--outline) / 0.4)" strokeWidth="1" />
       </svg>
 
       {/* Card principal — simula browser mock */}
-      <div className="relative rounded-3xl border border-border/60 bg-card p-3 shadow-glass-strong">
+      <div className="relative rounded-lg border border-border bg-card p-3">
         {/* Browser header */}
-        <div aria-hidden="true" className="flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
+        <div aria-hidden="true" className="flex items-center justify-between rounded-md bg-card border border-border px-4 py-2.5">
           <div className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-red-400/80" />
-            <span className="size-2.5 rounded-full bg-yellow-400/80" />
-            <span className="size-2.5 rounded-full bg-green-400/80" />
+            <span className="size-2.5 rounded-full bg-primary" />
+            <span className="size-2.5 rounded-full bg-secondary" />
+            <span className="size-2.5 rounded-full bg-outline" />
           </div>
           <span className="text-[11px] font-semibold tracking-wide text-muted-foreground">tudominio.cl — Preview</span>
-          <span className="size-6 rounded-lg bg-primary/15 border border-primary/20" />
+          <span className="size-6 rounded-md bg-primary/15 border border-primary/20" />
         </div>
 
         {/* Fichas-botón: cada una lleva a su servicio en el catálogo.
@@ -78,38 +66,38 @@ export function HeroDecor() {
               key={etiqueta}
               href={`/servicios#${serviceAnchorId(title)}`}
               aria-label={`Ver ${title} en el catálogo de servicios`}
-              className={`flex flex-col items-center gap-2 rounded-2xl border p-4 transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-primary-strong hover:bg-primary/10 focus-visible:-translate-y-0.5 ${
+              className={`flex flex-col items-center gap-2 rounded-md border p-4 transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-primary-strong hover:bg-primary/10 focus-visible:-translate-y-0.5 ${
                 i === 0 ? "border-primary/15 bg-primary/10" : "border-border bg-card/50 hover:bg-primary/10"
               }`}
             >
-              <div className="flex size-10 items-center justify-center rounded-xl bg-card border border-border text-primary-strong shadow-sm">
+              <div className="flex size-10 items-center justify-center rounded-md bg-card border border-border text-primary-strong">
                 <Icon className="size-5" aria-hidden="true" />
               </div>
               <span className="text-[11px] font-bold text-foreground">{etiqueta}</span>
-              <span aria-hidden="true" className={`h-1.5 w-10 rounded-full ${i === 0 ? "bg-foreground/15" : "bg-muted"}`} />
+              <span aria-hidden="true" className={`h-1.5 w-10 rounded-sm ${i === 0 ? "bg-foreground/15" : "bg-muted"}`} />
             </Link>
           ))}
         </div>
 
         {/* Skeleton bars */}
-        <div aria-hidden="true" className="mt-3 space-y-2 rounded-2xl bg-card border border-border p-4">
+        <div aria-hidden="true" className="mt-3 space-y-2 rounded-md bg-card border border-border p-4">
           <div className="flex items-center gap-2">
             <Zap className="size-3.5 text-foreground" />
-            <span className="h-2 w-24 rounded-full bg-foreground/10" />
-            <span className="ml-auto flex items-center gap-1 text-[11px] font-bold text-green-800 dark:text-green-300">
+            <span className="h-2 w-24 rounded-sm bg-foreground/10" />
+            <span className="ml-auto flex items-center gap-1 text-[11px] font-bold text-secondary-strong">
               <Check className="size-3" /> SEO ok
             </span>
           </div>
-          <div className="h-2 w-full rounded-full bg-muted" />
-          <div className="h-2 w-3/4 rounded-full bg-muted/70" />
+          <div className="h-2 w-full rounded-sm bg-muted" />
+          <div className="h-2 w-3/4 rounded-sm bg-muted/70" />
           <div className="flex gap-1.5 pt-1">
-            <span className="h-6 w-20 rounded-full bg-primary/20 border border-primary/20" />
-            <span className="h-6 w-16 rounded-full bg-card border border-border" />
+            <span className="h-6 w-20 rounded-sm bg-primary/20 border border-primary/20" />
+            <span className="h-6 w-16 rounded-sm bg-card border border-border" />
           </div>
         </div>
 
         {/* Footer mini */}
-        <div aria-hidden="true" className="mt-3 flex items-center justify-between rounded-2xl bg-card border border-border px-4 py-2.5">
+        <div aria-hidden="true" className="mt-3 flex items-center justify-between rounded-md bg-card border border-border px-4 py-2.5">
           <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             <CalendarCheck className="size-3.5 text-primary-strong" /> 5-10 días hábiles
           </span>
@@ -120,8 +108,8 @@ export function HeroDecor() {
       </div>
 
       {/* Badge flotante secundario */}
-      <div aria-hidden="true" className="absolute -bottom-3 -left-2 flex items-center gap-2 rounded-2xl bg-card border border-border px-3 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-        <span className="size-2 rounded-full bg-green-500 animate-pulse" />
+      <div aria-hidden="true" className="absolute -bottom-3 -left-2 flex items-center gap-2 rounded-md bg-card border border-border px-3 py-2">
+        <span className="size-2 rounded-full bg-secondary animate-pulse" />
         <span className="text-xs font-semibold text-foreground">Tú controlas todo</span>
       </div>
     </div>

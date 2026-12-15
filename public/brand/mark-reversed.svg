@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="251 176 603 648">
-  <!-- Variante para fondos oscuros: el contorno tinta pasa a papel
-       para que la marca no se pierda sobre fondos oscuros. -->
-  <path fill-rule="evenodd" fill="#6475CE" stroke="#F2F3F8" stroke-width="8" stroke-linejoin="round" d="M270 195H515C710 195 835 315 835 500C835 685 710 805 515 805H270ZM355 275V725H510C660 725 745 635 745 500C745 365 660 275 510 275Z"/>
-  <path fill="#45B890" stroke="#F2F3F8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M340 375C350 365 368 365 378 377L478 482C488 492 488 508 478 518L378 623C368 635 350 635 340 625C329 615 329 598 340 586L422 500L340 414C329 402 329 385 340 375Z"/>
-  <rect x="440" y="582" width="165" height="52" rx="26" fill="#45B890" stroke="#F2F3F8" stroke-width="10"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="141 75 819 875">
+  <!-- Marca Dozelix services: «D» mayúscula + «>_» de terminal.
+       Geometría del logo vectorizado (grilla 1024, recortada con 15
+       unidades de aire por lado), en capas de contorno y relleno.
+       Fondo transparente. Construcción y uso: docs/identidad-marca.md -->
+  <path fill-rule="evenodd" fill="#FFFFFF" d="M156 90H609.5L820 190L945 392.5V632.5L820 835L609.5 935H156ZM293 228H522.8A284.5 284.5 0 0 1 522.8 797H293Z"/>
+  <path fill-rule="evenodd" fill="#6C93EF" d="M172.5 106.5V918.5H605.8L808.5 822.2L928.5 627.8V397.2L808.5 202.8L605.8 106.5ZM276.5 211.5H522.8A301 301 0 0 1 522.8 813.5H276.5Z"/>
+  <path fill="#FFFFFF" d="M176.2 316.5L350.9 512.5L176.2 708.5H312.4L487.1 512.5L312.4 316.5Z"/>
+  <path fill="#5CC4D6" d="M213 333L373 512.5L213 692H305L465 512.5L305 333Z"/>
+  <path fill="#FFFFFF" d="M427.1 608.5L357.6 710.5H584.3L655.3 608.5Z"/>
+  <path fill="#5CC4D6" d="M435.8 625H623.7L575.7 694H388.8Z"/>
 </svg>

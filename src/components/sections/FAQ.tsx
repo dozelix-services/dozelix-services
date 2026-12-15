@@ -14,7 +14,7 @@ const faqs = [
   },
   {
     question: '¿Cuáles son las formas de pago disponibles?',
-    answer: 'Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). Por lo general se solicita un 50% al iniciar y 50% al finalizar el proyecto.',
+    answer: 'Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). El pago se estructura por hitos acordados en la propuesta: un anticipo al iniciar y el saldo contra entregas verificables, hasta la publicación y entrega final.',
   },
   {
     question: '¿Tendré acceso para editar mi propia web o necesito programador?',
@@ -72,16 +72,22 @@ export function FAQ() {
               Agenda una llamada de 30 minutos y sales con propuesta, plazo y precio cerrados — o cuéntanos tu proyecto por el formulario.
             </p>
             <div className="mt-5 space-y-3">
-              <CalPopup>
-                <TrackingButton
-                  event="cta_cal_click"
-                  className="w-full gap-2"
-                  aria-label="Agendar llamada de 30 minutos con Cal.com"
-                >
-                  <Calendar className="size-4" aria-hidden="true" />
-                  Agendar llamada
-                </TrackingButton>
-              </CalPopup>
+              {/* Móvil (<lg): el aside se apila sobre el CTA grande que sigue
+                  en la home (<FAQ/><CTA/>), repetir Cal ahí duplicaba la
+                  acción. Abajo de lg queda solo el formulario (y la nota);
+                  en desktop el aside sticky conserva ambas salidas. */}
+              <div className="hidden lg:block">
+                <CalPopup>
+                  <TrackingButton
+                    event="cta_cal_click"
+                    className="w-full gap-2"
+                    aria-label="Agendar llamada de 30 minutos con Cal.com"
+                  >
+                    <Calendar className="size-4" aria-hidden="true" />
+                    Agendar llamada
+                  </TrackingButton>
+                </CalPopup>
+              </div>
               <Link
                 href="/contacto"
                 className={cn(buttonVariants({ variant: "outline", className: "w-full gap-2" }))}

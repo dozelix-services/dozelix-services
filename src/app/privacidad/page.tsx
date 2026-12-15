@@ -7,17 +7,17 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Política de Privacidad",
   description:
-    "Política de privacidad de dozelix Services SpA en Concepción, Chile. Datos personales, Cal.com, Plausible Analytics, derechos ARCO y Ley 19.628.",
+    "Política de privacidad de Dozelix services SpA en Concepción, Chile. Datos personales, Cal.com, Plausible Analytics, derechos ARCO y Ley 19.628.",
   alternates: { canonical: `${siteConfig.url}/privacidad` },
   openGraph: {
     title: `Política de Privacidad | ${siteConfig.name}`,
-    description: "Transparencia sobre datos personales, cookies y derechos ARCO en dozelix Services SpA.",
+    description: "Transparencia sobre datos personales, cookies y derechos ARCO en Dozelix services SpA.",
     url: `${siteConfig.url}/privacidad`,
   },
   twitter: {
     card: "summary_large_image",
     title: `Política de Privacidad | ${siteConfig.name}`,
-    description: "Transparencia sobre datos personales, cookies y derechos ARCO en dozelix Services SpA.",
+    description: "Transparencia sobre datos personales, cookies y derechos ARCO en Dozelix services SpA.",
   },
 }
 
@@ -33,7 +33,7 @@ export default function Privacidad() {
             Política de Privacidad
           </h1>
           <p className="text-sm text-muted-foreground mt-3">
-            Última actualización: {lastUpdate} · Responsable: dozelix Services SpA ·{" "}
+            Última actualización: {lastUpdate} · Responsable: Dozelix services SpA ·{" "}
             <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
               {siteConfig.contactEmail}
             </a>{" "}
@@ -47,7 +47,7 @@ export default function Privacidad() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Responsable del tratamiento</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                <strong className="text-foreground">dozelix Services SpA</strong> es responsable del tratamiento de los datos personales recopilados en{" "}
+                <strong className="text-foreground">Dozelix services SpA</strong> es responsable del tratamiento de los datos personales recopilados en{" "}
                 <a href={siteConfig.url} className="text-primary-strong hover:underline">
                   {siteConfig.url}
                 </a>

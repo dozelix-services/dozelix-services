@@ -1,30 +1,10 @@
 "use client"
 
 import Script from "next/script"
-import { useEffect, useState } from "react"
-import { STORAGE_KEY, readConsent } from "@/lib/consent"
+import { useAnalyticsConsent } from "./useAnalyticsConsent"
 
 export function Analytics() {
-  const [enabled, setEnabled] = useState(false)
-
-  useEffect(() => {
-    const check = () => {
-      const c = readConsent()
-      setEnabled(!!c?.analytics && !!c?.decided)
-    }
-    check()
-    const onConsent = () => check()
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) check()
-    }
-    window.addEventListener("dozelix:consent", onConsent as EventListener)
-    window.addEventListener("storage", onStorage)
-    // also listen custom booking successful for conversion
-    return () => {
-      window.removeEventListener("dozelix:consent", onConsent as EventListener)
-      window.removeEventListener("storage", onStorage)
-    }
-  }, [])
+  const enabled = useAnalyticsConsent()
 
   // Enable Plausible only if consent true. Domain is www.dozelix.cl
   // Plausible is cookieless; consent is still respected per GDPR lean.

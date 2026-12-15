@@ -26,8 +26,10 @@ export function serviceAnchorId(title: string): string {
 
 // Anti-SLOP: ficha de producto de tienda, no caja con icono teñido.
 // SKU + título + descripción + público, con enlace de cotización al final.
-// Hover-reveal (2026-12-13): la fila se lava y desplaza apenas, y «Cotizar»
-// se revela al hover/foco en escritorio (en táctil siempre visible).
+// Hover-reveal (2026-12-13): la fila se lava y desplaza apenas, y la flecha
+// de cotización se revela al hover/foco en escritorio (en táctil siempre
+// visible). Solo-flecha visible (2026-12-14): la palabra «Cotizar» se
+// repetía en cada fila; queda en el aria-label por servicio.
 export function ServiceCard({ title, description, example, index }: ServiceCardProps) {
   const sku = index !== undefined ? `SERV-${String(index).padStart(2, "0")}` : undefined
 
@@ -56,10 +58,9 @@ export function ServiceCard({ title, description, example, index }: ServiceCardP
       <Link
         href="/contacto"
         aria-label={`Cotizar ${title}`}
-        className="hover-reveal inline-flex items-center gap-1.5 self-start text-sm font-semibold text-primary-strong underline-offset-4 hover:underline sm:pt-1"
+        className="hover-reveal inline-flex min-h-10 min-w-10 items-center justify-center self-start rounded-sm border border-border bg-background text-primary-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-strong focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:mt-1"
       >
-        Cotizar
-        <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+        <ArrowRight className="size-5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
       </Link>
     </article>
   );

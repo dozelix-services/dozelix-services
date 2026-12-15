@@ -36,7 +36,7 @@ describe("ProjectGrid", () => {
       screen.queryByRole("heading", { level: 3, name: "Huachi Sport" })
     ).not.toBeInTheDocument()
     expect(
-      screen.queryByRole("heading", { level: 3, name: "dozelix Services" })
+      screen.queryByRole("heading", { level: 3, name: "Dozelix services" })
     ).not.toBeInTheDocument()
     expect(
       screen.queryByRole("heading", { level: 3, name: "EASML Framework" })

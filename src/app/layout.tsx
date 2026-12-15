@@ -4,6 +4,7 @@ import { ClientLayout } from "./ClientLayout"
 import { SkipLink } from "@/components/ui/SkipLink"
 import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
+import { fontVariables } from "@/lib/fonts"
 
 export const viewport: Viewport = {
   // Un color por esquema: el claro es el background de siempre; el oscuro
@@ -71,7 +72,7 @@ export const metadata: Metadata = {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "dozelix Services — Desarrollo web para PyMEs en Chile",
+        alt: "Dozelix services — Desarrollo web para PyMEs en Chile",
       },
     ],
   },
@@ -147,7 +148,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" dir="ltr" suppressHydrationWarning>
+    <html lang="es-CL" dir="ltr" suppressHydrationWarning className={fontVariables}>
       <head>
         <script key="theme-script" dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script

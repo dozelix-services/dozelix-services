@@ -36,13 +36,13 @@ describe("opengraph-image", () => {
     expect(res.options.height).toBe(630)
   })
 
-  it("contiene branding dozelix Services y subtítulo PyMEs", () => {
+  it("contiene branding Dozelix services y subtítulo PyMEs", () => {
     const res = OGImage() as unknown as { element: unknown }
     // El elemento es React element con hijos; stringify para verificar texto contiene
     const str = JSON.stringify(res.element)
     // Nota: JSX serializado incluye props style etc, buscamos string interior
     // Como el mock guarda element directo, convertimos a string via JSON
-    expect(str).toMatch(/dozelix/)
-    expect(str).toMatch(/Services/)
+    expect(str).toMatch(/Dozelix/)
+    expect(str).toMatch(/services/)
   })
 })

@@ -1,4 +1,4 @@
-# Documentación — dozelix Services
+# Documentación — Dozelix services
 
 > Índice central. Cada módulo es dueño de su tema; este README solo enlaza y fija el estado global.
 > Código en español. Diagramas en Mermaid.

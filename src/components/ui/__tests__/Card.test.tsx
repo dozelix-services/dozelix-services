@@ -35,5 +35,10 @@ describe("ServiceCard", () => {
     render(<ServiceCard title="Tienda online" description="D" example="E" index={2} />)
     const link = screen.getByRole("link", { name: /cotizar tienda online/i })
     expect(link).toHaveAttribute("href", "/contacto")
+    // Solo-flecha visible: sin texto «Cotizar», área táctil 40px y hover-reveal.
+    expect(link.textContent?.trim()).toBe("")
+    expect(link).toHaveClass("min-h-10")
+    expect(link).toHaveClass("min-w-10")
+    expect(link).toHaveClass("hover-reveal")
   })
 })

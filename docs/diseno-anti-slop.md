@@ -1,4 +1,4 @@
-# Diseño anti-SLOP — dozelix Services
+# Diseño anti-SLOP — Dozelix services
 
 Fecha: 2026-12-12 · Alcance: todo el frontend (`src/`). Verificable con grep
 (`pnpm` no requerido): al cerrar, `grep -rnE "pulse-glow|blur-\[|bg-gradient|Sparkles|TypeWriter|Reveal|shadow-\[0_" src`
@@ -121,6 +121,27 @@ vende servicios como productos. Se adopta la síntesis **E + catálogo**:
   links rectangulares, sin sombra.
 - OG image: sin orbes blur ni glow; lockup tipográfico plano.
 - Eliminados: `Reveal.tsx`, `useInView.ts`, `TypeWriter.tsx` (+ su test).
+
+## Revisión — estilo terminal geométrico marino (Samuel, 2026-12-15)
+
+Ticket `docs/tickets/0003-estilo-terminal-geometrico-marino.md`: el estilo
+compartido de Gemini `@terminal_geometrico_marino` se aplica en todo el
+sistema y reemplaza decisiones anteriores de este documento:
+
+- **Paleta**: azul marino profundo + verde azulado oscuro con contorno gris
+  medio sobre fondos claros (fuera el ámbar H38 y el jade H164 como
+  protagonistas). Contraste AA fijado por test también en `.dark`.
+- **Geometría**: radios angulares de 2–6 px en la escala `--radius-*`; las
+  piezas gráficas (OG, portada, `HeroDecor`) componen centrado y equilibrado.
+- **`HeroDecor`**: fuera el blob orgánico y la sombra difusa
+  (`--shadow-glass-strong` eliminado); backdrop de polígonos angulares y
+  semáforos del mockup en paleta marina. La excepción de sombra de la
+  primera vuelta queda revocada; el mockup mismo se mantiene.
+- **Tipografía**: Space Grotesk / Inter / JetBrains Mono vía
+  `next/font/google` (self-hosted). Revierte la decisión «cero webfonts»;
+  el coste se contiene con subsets `latin`+`latin-ext` y `display: swap`.
+- Se mantienen intactas las reglas anti-SLOP de fondo: sin gradientes
+  decorativos, sin glassmorphism, sin blur, sin orbes ni glow.
 
 ## Hosting — decisión consciente (Samuel, 2026-12-12)
 

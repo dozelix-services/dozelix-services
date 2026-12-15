@@ -30,7 +30,11 @@ describe("Navbar", () => {
   it("renderiza marca y links", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/")
     render(<Navbar />)
-    expect(screen.getByText(/dozelix/i)).toBeInTheDocument()
+    // Logo junto al wordmark visible (pedido Samuel, 2026-12-15); el
+    // aria-label se mantiene como nombre accesible exacto del enlace.
+    expect(screen.getByRole("link", { name: "Dozelix services" })).toBeInTheDocument()
+    expect(screen.getByText("Dozelix")).toBeInTheDocument()
+    expect(screen.getByText("services")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Portafolio" })).toHaveAttribute("href", "/portafolio")
     expect(screen.getByRole("link", { name: "Servicios" })).toHaveAttribute("href", "/servicios")
     expect(screen.getByRole("link", { name: "Contacto" })).toHaveAttribute("href", "/contacto")

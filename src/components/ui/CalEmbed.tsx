@@ -27,8 +27,8 @@ export function CalPopup({
       cal("ui", {
         theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
         cssVarsPerTheme: {
-          light: { "cal-brand": "#2455db" },
-          dark: { "cal-brand": "#2455db" },
+          light: { "cal-brand": "#173782" },
+          dark: { "cal-brand": "#6c93ef" },
         },
         hideEventTypeDetails: false,
         layout: "month_view",

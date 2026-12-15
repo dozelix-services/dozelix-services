@@ -1,16 +1,21 @@
 import { cn } from "@/lib/utils"
 
 /**
- * Marca gráfica dozelix Services: «D» mayúscula + «>_» de terminal
- * (vectorizada desde una imagen de Gemini, 2026-12-14; archivos
- * canónicos en `public/brand/mark*.svg`). El contorno usa el token
- * foreground para seguir el tema: tinta sobre claro, papel sobre
- * oscuro, sin cargar una segunda imagen por tema.
+ * Marca gráfica Dozelix services: «D» mayúscula + «>_» de terminal.
+ * Geometría del logo vectorizado (grilla 1024 recortada a
+ * `141 75 819 875`, capas de contorno y relleno; archivos canónicos en
+ * `public/brand/mark*.svg`). Desde el estilo terminal geométrico marino
+ * (2026-12-15, ticket 0003) el borde va en blanco `#FFFFFF` tal cual el
+ * logo vectorizado —sobre fondo claro se funde con el papel y el
+ * contorno se lee donde toca azul/verde; sobre oscuro, pop— y los
+ * rellenos salen de los tokens `--color-primary-strong` /
+ * `--color-secondary-strong` para seguir claro/oscuro sin cargar una
+ * segunda imagen por tema.
  */
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="251 176 603 648"
+      viewBox="141 75 819 875"
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -18,29 +23,29 @@ export function BrandMark({ className }: { className?: string }) {
     >
       <path
         fillRule="evenodd"
-        fill="#6475CE"
-        stroke="var(--color-foreground)"
-        strokeWidth="8"
-        strokeLinejoin="round"
-        d="M270 195H515C710 195 835 315 835 500C835 685 710 805 515 805H270ZM355 275V725H510C660 725 745 635 745 500C745 365 660 275 510 275Z"
+        fill="#FFFFFF"
+        d="M156 90H609.5L820 190L945 392.5V632.5L820 835L609.5 935H156ZM293 228H522.8A284.5 284.5 0 0 1 522.8 797H293Z"
       />
       <path
-        fill="#45B890"
-        stroke="var(--color-foreground)"
-        strokeWidth="10"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M340 375C350 365 368 365 378 377L478 482C488 492 488 508 478 518L378 623C368 635 350 635 340 625C329 615 329 598 340 586L422 500L340 414C329 402 329 385 340 375Z"
+        fillRule="evenodd"
+        style={{ fill: "var(--color-primary-strong)" }}
+        d="M172.5 106.5V918.5H605.8L808.5 822.2L928.5 627.8V397.2L808.5 202.8L605.8 106.5ZM276.5 211.5H522.8A301 301 0 0 1 522.8 813.5H276.5Z"
       />
-      <rect
-        x="440"
-        y="582"
-        width="165"
-        height="52"
-        rx="26"
-        fill="#45B890"
-        stroke="var(--color-foreground)"
-        strokeWidth="10"
+      <path
+        fill="#FFFFFF"
+        d="M176.2 316.5L350.9 512.5L176.2 708.5H312.4L487.1 512.5L312.4 316.5Z"
+      />
+      <path
+        style={{ fill: "var(--color-secondary-strong)" }}
+        d="M213 333L373 512.5L213 692H305L465 512.5L305 333Z"
+      />
+      <path
+        fill="#FFFFFF"
+        d="M427.1 608.5L357.6 710.5H584.3L655.3 608.5Z"
+      />
+      <path
+        style={{ fill: "var(--color-secondary-strong)" }}
+        d="M435.8 625H623.7L575.7 694H388.8Z"
       />
     </svg>
   )

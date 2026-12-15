@@ -20,3 +20,5 @@ coverage/
 *.tsbuildinfo
 .husky/_/
 .vitest/
+test-results/
+playwright-report/

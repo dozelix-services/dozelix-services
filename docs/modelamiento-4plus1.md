@@ -1,4 +1,4 @@
-# Modelamiento 4+1 — dozelix Services (hub)
+# Modelamiento 4+1 — Dozelix services (hub)
 
 > Documento histórico (2026-08-25), sincronizado y **modularizado el 2026-09-03**.
 > El contenido vive en [`docs/modulos/`](modulos/) con [`README`](README.md) como índice.

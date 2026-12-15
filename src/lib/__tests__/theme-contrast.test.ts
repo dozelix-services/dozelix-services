@@ -8,12 +8,16 @@ const css = readFileSync(join(process.cwd(), "src/css/main.css"), "utf8")
 
 type HSL = [number, number, number]
 
-function token(name: string): HSL {
+function token(name: string, source: string = css): HSL {
   const re = new RegExp(`--color-${name}:\\s*hsl\\((\\d+)\\s+(\\d+)%\\s+(\\d+)%\\)`)
-  const match = css.match(re)
+  const match = source.match(re)
   if (!match) throw new Error(`Token --color-${name} no encontrado en main.css`)
   return [Number(match[1]), Number(match[2]), Number(match[3])]
 }
+
+// Bloque `.dark`: desde 2026-12-15 (ticket 0003) el contraste AA se fija
+// también en oscuro, no solo en el tema claro que lee `token()` por defecto.
+const darkCss = css.slice(css.indexOf("\n  .dark {"))
 
 function luminance([h, s, l]: HSL): number {
   const sat = s / 100
@@ -65,5 +69,21 @@ describe("contraste AA de la paleta única", () => {
 
   it("ring sobre background ≥ 3:1 (indicador no-texto)", () => {
     expect(contrast(token("ring"), token("background"))).toBeGreaterThanOrEqual(3)
+  })
+
+  it.each(TEXT_TOKENS)("%s sobre background y card oscuros ≥ 4.5:1", (name) => {
+    for (const surface of SURFACES) {
+      expect(contrast(token(name, darkCss), token(surface, darkCss))).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it("muted-foreground oscuro sobre background y card ≥ 7:1 (legibilidad)", () => {
+    for (const surface of SURFACES) {
+      expect(contrast(token("muted-foreground", darkCss), token(surface, darkCss))).toBeGreaterThanOrEqual(7)
+    }
+  })
+
+  it("ring oscuro sobre background oscuro ≥ 3:1 (indicador no-texto)", () => {
+    expect(contrast(token("ring", darkCss), token("background", darkCss))).toBeGreaterThanOrEqual(3)
   })
 })

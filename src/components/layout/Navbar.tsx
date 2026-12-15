@@ -6,7 +6,6 @@ import { Container } from "@/components/ui/Container"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { ThemeToggle } from "@/components/ui/ThemeToggle"
-import { BrandMark } from "@/components/ui/BrandMark"
 import { handleSameRouteClick } from "@/lib/scroll-top"
 
 const links = [
@@ -24,14 +23,20 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background">
       <Container className="flex h-14 items-center justify-between">
+        {/* Logo + wordmark visible al lado (pedido de Samuel, 2026-12-15):
+            imagen entregada (public/brand/logo.png, recortada desde el PNG
+            original); el SVG BrandMark no se manipula ni se usa acá. El
+            aria-label se mantiene como nombre accesible exacto del enlace. */}
         <Link
           href="/"
           onClick={(e) => handleSameRouteClick(e, pathname, "/")}
-          className="flex items-center gap-2.5 text-foreground font-bold text-lg tracking-tight"
+          aria-label="Dozelix services"
+          className="flex items-center gap-2.5"
         >
-          <BrandMark className="h-7 w-auto" />
-          <span>
-            dozelix <span className="text-secondary-strong">Services</span>
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo raster entregado por el cliente, asset estatico local */}
+          <img src="/brand/logo.png" alt="" className="h-7 w-auto" />
+          <span className="font-display text-base font-bold tracking-tight text-foreground">
+            Dozelix <span className="text-secondary-strong">services</span>
           </span>
         </Link>
 

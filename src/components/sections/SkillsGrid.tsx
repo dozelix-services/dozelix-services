@@ -20,7 +20,7 @@ export function SkillsGrid() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle>Stack de la tienda</SectionTitle>
         <p className="max-w-2xl text-base text-muted-foreground leading-relaxed">
-          Frameworks, herramientas y bases de datos — construidos sobre Python, JavaScript y TypeScript — con los que dozelix Services entrega cada proyecto del catálogo.
+          Frameworks, herramientas y bases de datos — construidos sobre Python, JavaScript y TypeScript — con los que Dozelix services entrega cada proyecto del catálogo.
         </p>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mt-10">

@@ -80,7 +80,7 @@ export async function POST(request: Request) {
 
   const resend = new Resend(apiKey)
   const { data, error } = await resend.emails.send({
-    from: process.env.RESEND_FROM ?? `dozelix Services <contacto@mail.dozelix.cl>`,
+    from: process.env.RESEND_FROM ?? `Dozelix services <contacto@mail.dozelix.cl>`,
     to: process.env.CONTACT_TO ?? siteConfig.contactEmail,
     replyTo: lead.email,
     subject: `Nueva cotización web: ${TIPO_PROYECTO_LABELS[lead.tipoProyecto]} — ${lead.nombre}`,

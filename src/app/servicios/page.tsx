@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Servicios — dozelix Services en Concepción, Chile",
+        alt: "Servicios — Dozelix services en Concepción, Chile",
       },
     ],
   },
@@ -48,7 +48,7 @@ export default function Servicios() {
             Servicios web listos para cotizar
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-            Cada servicio se compra con plazo y condiciones publicadas: entrega en días hábiles, pago 50% al iniciar y 50% al entregar, sin suscripción mensual. El precio cerrado lo recibes tras una llamada de 30 minutos.
+            Cada servicio se compra con plazo y condiciones publicadas: entrega en días hábiles, pago por hitos (anticipo al iniciar y saldo contra entregas acordadas), sin suscripción mensual. El precio cerrado lo recibes tras una llamada de 30 minutos.
           </p>
         </div>
 

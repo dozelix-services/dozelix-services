@@ -1,18 +1,24 @@
-# Identidad de marca — dozelix Services
+# Identidad de marca — Dozelix services
 
-Fecha: 2026-12-14 · Responsable de uso: todo el frontend y perfiles públicos
-de la empresa. Esta guía formaliza lo que ya vive en `public/brand/` y
-los tokens de `src/css/main.css`.
+Fecha: 2026-12-14 · Revisión de estilo: 2026-12-15 (ticket 0003) ·
+Responsable de uso: todo el frontend y perfiles públicos de la empresa.
+Esta guía formaliza lo que ya vive en `public/brand/` y los tokens de
+`src/css/main.css`. La revisión 2026-12-15 aplica en todo el sistema el
+estilo «terminal geométrico marino» (azul marino profundo + verde azulado
+oscuro + contorno gris medio, tipografía Space Grotesk/Inter/JetBrains
+Mono) y reemplaza tipografía del sistema, paleta azul rey/jade/ámbar y
+contorno tinta de las secciones afectadas.
 
 ## Concepto
 
 **La «D» mayúscula + el símbolo de terminal «>_».** Dos gestos en uno:
 
 - La **D mayúscula** como banda cerrada (vástago vertical a la izquierda +
-  cuenco circular a la derecha) = la inicial de dozelix. El contorno tinta
-  que la bordea es parte de la marca, no un adorno agregado.
-- El **«>_' verde** dentro de la contraforma = el prompt de terminal: la
-  empresa vende presencia web y tecnología.
+  cuenco circular a la derecha) = la inicial de dozelix. El borde blanco uniforme
+  que la bordea (capas del logo vectorizado) es parte de la marca,
+  no un adorno agregado.
+- El **«>_' verde azulado oscuro** dentro de la contraforma = el prompt de
+  terminal: la empresa vende presencia web y tecnología.
 - Cero gradientes, cero brillo/glow, cero glassmorphism en la marca. La
   identidad es plana porque el sitio también lo es (ver
   `docs/diseno-anti-slop.md`).
@@ -22,72 +28,99 @@ guardada fuera del repo) y vectorizada a partir de esa imagen. La geometría
 y los colores del SVG vectorizado se conservaron; aquí solo se normalizó el
 formato (atributos de presentación en vez de `<style>`) y se recortó el
 `viewBox` al contenido. Reemplaza a la marca anterior —cuadrado azul rey con
-«d» minúscula y punto jade— vigente hasta el 2026-12-13.
+«d» minúscula y punto jade— vigente hasta el 2026-12-13. El 2026-12-15
+los rellenos vectorizados se recolorean a la paleta marina de la imagen
+de referencia original (azul marino y verde azulado oscuros, borde
+blanco), y la geometría se reemplaza por la del logo vectorizado
+adjunto por Samuel ese mismo día (`logo-d.svg`: capas de contorno y
+relleno en grilla 1024, D ochavada, «>» y «_» en paralelogramo; se
+integra sin su metadata C2PA). Los PNG se regeneran desde los SVG.
 
-Construcción (grilla original 1000×1000):
+Construcción (geometría en grilla 1024 del logo vectorizado):
 
-- «D» con fill-rule evenodd: contorno exterior `M270 195H515C710 195 835
-  315 835 500C835 685 710 805 515 805H270Z` menos contraforma `M355
-  275V725H510C660 725 745 635 745 500C745 365 660 275 510 275Z` (banda
-  ≈80–90 unidades), trazo tinta 8 con esquinas redondeadas.
-- «>»: path cerrado con extremos redondeados y vértice a la derecha, trazo
-  tinta 10. «_»: rectángulo 165×52, radio 26, mismo trazo.
-- `viewBox` final de los archivos: `251 176 603 648` — el contenido
-  (x 270–835, y 195–805) más su trazo y 15 unidades de aire por lado.
+- «D» en dos capas con fill-rule evenodd: contorno exterior `M156 90H609.5
+  L820 190L945 392.5V632.5L820 835L609.5 935H156Z` menos contraforma
+  `M293 228H522.8A284.5 284.5 0 0 1 522.8 797H293Z`; la capa azul va
+  inset ≈16,5 unidades respecto del contorno (ese inset *es* el borde,
+  no un stroke).
+- «>»: dos capas en paralelogramo angular (contorno
+  `M176.2 316.5L350.9 512.5L176.2 708.5H312.4L487.1 512.5L312.4 316.5Z` y
+  relleno inset; el borde de ambas capas es blanco `#FFFFFF`). «_»: dos capas romboidales inclinadas (`M427.1 608.5
+  L357.6 710.5H584.3L655.3 608.5Z` y relleno), sin radios.
+- `viewBox` recortado de los archivos: `141 75 819 875` — el contenido
+  (x 156–945, y 90–935) más 15 unidades de aire por lado.
 
 ## Archivos (`public/brand/`)
 
 | Archivo | Uso |
 |---|---|
 | `mark.svg` | Marca principal, fondo transparente. Fondos claros. |
-| `mark-reversed.svg` | Marca para fondos oscuros: contorno papel en vez de tinta. |
-| `mark-ink.svg` | Marca en tinta («D» tinta, «>_' jade) para fondos claros cuando el azul compite con otro elemento. |
+| `mark-reversed.svg` | Marca para fondos oscuros: borde blanco y rellenos con la inversión dark de la paleta. |
+| `mark-ink.svg` | Marca en tinta («D» tinta, «>_' verde azulado) para fondos claros cuando el azul compite con otro elemento. |
 | `logo.svg` | Lockup horizontal para fondos claros (documentos, presentaciones). |
 | `logo-reversed.svg` | Lockup horizontal para fondos oscuros. |
 | `mark-512.png` | Avatar de la organización en GitHub y redes (subir manual). PNG generado desde `mark.svg`. |
 | `cover.svg` / `cover.png` | Imagen de portada 1200×630 (marca + lockup + rubro). El PNG es la copia raster de `cover.svg` para perfiles y tarjetas sociales; editar el SVG y regenerar el PNG. |
 
-En la web la navbar y el footer combinan la marca gráfica con el lockup
-tipográfico «dozelix Services» (2026-12-14; revierte la decisión del
-2026-12-13 de usar solo el lockup tipográfico). El favicon
+En la web la navbar lleva la marca gráfica junto al wordmark
+«Dozelix services» visible, y el footer lleva solo el wordmark en texto,
+sin logo (pedido de Samuel, 2026-12-15; reemplaza el esquema solo-marca
+de ese mismo día). El favicon
 (`public/favicon.svg` + PNGs generados con `rsvg-convert` desde ese SVG)
 es la misma marca.
 
 ## Color
 
-Colores de la marca **gráfica** (extraídos de la imagen de Gemini;
-familias H224 azul y H164 jade, sin ser idénticos a los tokens del sitio):
+Colores de la marca **gráfica** sobre fondos claros (muestreo de la
+imagen de referencia original, ticket 0003; familias H222 azul marino y
+H189 verde azulado). Coinciden con los tokens `*-strong` del sitio:
 
 | Rol | HEX |
 |---|---|
-| Azul de la «D» | `#6475CE` |
-| Verde del «>_' | `#45B890` |
-| Contorno | `#13182A` (papel `#F2F3F8` en la variante reversed) |
+| Azul marino de la «D» | `#0F265C` |
+| Verde azulado del «>_' | `#124F59` |
+| Contorno (capas borde) | `#FFFFFF` en todas las variantes, tal cual el logo vectorizado |
+
+En la variante reversed (fondos oscuros) los rellenos usan la inversión
+dark de la paleta: `#6C93EF` para la «D» y `#5CC4D6` para el «>_'.
 
 Tokens del sitio (`src/css/main.css`) y su HEX equivalente —texto y UI—:
 
 | Rol | Token | HEX |
 |---|---|---|
-| Azul rey (marca) | `--color-primary` | `#2455DB` |
-| Azul rey fuerte (texto) | `--color-primary-strong` | `#1A3FA2` |
-| Jade (punto y acentos) | derivado de `--color-secondary` | `#35C9A7` |
-| Jade texto | `--color-secondary-strong` | `#2F6A5A` |
+| Azul marino (marca) | `--color-primary` | `#173782` |
+| Azul marino fuerte (texto) | `--color-primary-strong` | `#0F265C` |
+| Verde azulado (acentos) | `--color-secondary` | `#226A77` |
+| Verde azulado texto | `--color-secondary-strong` | `#124F59` |
+| Micro-acento | `--color-accent` | `#1D7787` |
+| Contorno gris medio | `--color-outline` | `#6F7785` |
 | Tinta | `--color-foreground` | `#191E29` |
 | Papel | `--color-background` | `#F2F3F8` |
 | Superficie | `--color-card` | `#E8EBF3` |
-| Borde | `--color-border` | `#D0D4DD` |
+| Borde | `--color-border` | `#AEB4C2` |
 
-Los colores de la marca gráfica son solo para la marca: el texto siempre
-desde tokens con contraste AA verificado por `theme-contrast.test.ts`.
-Regla: texto siempre desde tokens; nunca `#6475CE` ni `#45B890` en texto.
+El texto siempre va desde tokens con contraste AA verificado por
+`theme-contrast.test.ts` en claro y oscuro (ticket 0003). Regla: texto
+siempre desde tokens; los HEX de la marca gráfica no se usan como color
+de texto fuera de los lockups documentales.
 
 ## Tipografía
 
-- Sans del sistema (`system-ui…`), peso 800 en titulares de marca, 700 en
-  lockup; monoespaciada del sistema solo para datos (SKU, plazos, stack).
-  Cero webfonts: descarga cero, coherente con el hardware modesto.
-- Lockup: «dozelix» en tinta + «Services» en jade de texto, minúsculas,
-  tracking −0.5.
+Estilo «terminal geométrico marino» (ticket 0003), cargada con
+`next/font/google` en `src/lib/fonts.ts` y servida self-hosted (sin
+requests a Google en runtime; subsets `latin`+`latin-ext`, `swap`):
+
+- **Titulares**: Space Grotesk (`--font-display`; en web por regla base
+  `h1–h6` en `main.css`, peso 700 en lockups).
+- **Párrafos**: Inter (`--font-sans`, cuerpo del sitio y documentos).
+- **Acento/datos**: JetBrains Mono (`--font-mono`; SKU, plazos, stack y
+  microcopy en mayúsculas con tracking amplio).
+- Lockup tipográfico (documentos): «Dozelix» (D mayúscula) en tinta +
+  «services» (s minúscula) en verde azulado de texto, tracking −0.5
+  (casing por pedido de Samuel, 2026-12-15; el nombre en texto corrido
+  y metadata mantiene «Dozelix services»). En web no se usa:
+  navbar y footer llevan solo el logo. La imagen OG se renderiza con la
+  fuente interna de `@vercel/og` (sin webfont cargada en ese endpoint).
 
 ## Iconografía
 
@@ -96,8 +129,8 @@ Regla: texto siempre desde tokens; nunca `#6475CE` ni `#45B890` en texto.
 - **Tecnología**: nombres en texto, sin logos de marca (2026-12-13).
 - **Prohibido**: gradientes, sombras de color, glow, glassmorphism,
   emojis como iconos, iconos-c cliché decorativos (Sparkles y similares)
-  y cualquier contorno o sombra agregados sobre la marca (el contorno
-  tinta de la «D» y del «>_' es parte de su construcción).
+  y cualquier contorno o sombra agregados sobre la marca (el borde
+  blanco de la «D» y del «>_' es parte de su construcción).
 
 ## Tamaños y espacio libre
 
@@ -123,13 +156,20 @@ Habla la **empresa** (tienda SpA), nunca una persona:
 
 ## Aplicaciones
 
-- **Web**: navbar/footer con `BrandMark` (el mismo SVG inline; el contorno
-  sigue `--color-foreground` para adaptarse al tema claro/oscuro) junto al
-  lockup tipográfico, OG con la marca en SVG inline, favicon + manifest
-  con la marca en PNG.
-- **Imagen de portada**: `cover.png` (1200×630) para perfiles y tarjetas
-  sociales; el SVG editable es `cover.svg`.
+- **Web**: navbar con la imagen del logo entregada junto al wordmark
+  visible «Dozelix services», y footer solo con el wordmark en texto, sin
+  logo (pedido de Samuel, 2026-12-15). La imagen es `public/brand/logo.png`
+  (recortada desde el PNG original por Samuel y
+  regenerada desde `mark.svg` con `rsvg-convert` el 2026-12-15, ticket
+  0003; el componente SVG `BrandMark` —geometría intacta, sin usar en el
+  lockup— toma los rellenos de `--color-primary-strong` /
+  `--color-secondary-strong`; las capas borde van en blanco `#FFFFFF`
+  tal cual el logo vectorizado, y se adapta al tema claro/oscuro), OG con la marca en SVG inline y
+  composición centrada, favicon + manifest con la marca en PNG.
+- **Imagen de portada**: `cover.png` (1200×630, composición centrada
+  desde el ticket 0003) para perfiles y tarjetas sociales; el SVG editable
+  es `cover.svg` (Space Grotesk/Inter/JetBrains Mono).
 - **GitHub org**: subir `mark-512.png` como avatar desde la configuración
   de la organización (la API no permite avatar por API).
 - **Documentos**: `logo.svg` sobre papel; `logo-reversed.svg` sobre tinta
-  o azul rey oscuro.
+  o azul marino oscuro.

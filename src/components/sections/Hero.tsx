@@ -10,7 +10,7 @@ import { ArrowRight } from "lucide-react"
 // que él quiere para el hero.
 const datos = [
   { etiqueta: "Plazo", valor: "5–10 días hábiles" },
-  { etiqueta: "Pago", valor: "50% + 50%, sin suscripción" },
+  { etiqueta: "Pago", valor: "Por hitos, sin suscripción" },
   { etiqueta: "Alcance", valor: "Web, tienda online o sistema a medida" },
 ]
 

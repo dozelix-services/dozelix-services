@@ -14,18 +14,18 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Portafolio de Proyectos y Casos de Éxito",
   description:
-    "Descubre los proyectos, páginas web, tiendas online y sistemas digitales desarrollados por dozelix Services en Chile. Soluciones reales de código limpio y pragmático.",
+    "Descubre los proyectos, páginas web, tiendas online y sistemas digitales desarrollados por Dozelix services en Chile. Soluciones reales de código limpio y pragmático.",
   openGraph: {
     title: `Portafolio de Proyectos | ${siteConfig.name}`,
     description:
-      "Descubre los proyectos y sistemas digitales construidos por dozelix Services en Chile.",
+      "Descubre los proyectos y sistemas digitales construidos por Dozelix services en Chile.",
     url: `${siteConfig.url}/portafolio`,
     images: [
       {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Portafolio — Proyectos dozelix Services en Chile",
+        alt: "Portafolio — Proyectos Dozelix services en Chile",
       },
     ],
   },

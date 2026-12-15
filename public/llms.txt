@@ -1,11 +1,11 @@
-# dozelix Services
+# Dozelix services
 
 > Desarrollo web y software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
 
 Última actualización: 2026-08-31
 
 ## Sitio
-- Nombre: dozelix Services
+- Nombre: Dozelix services
 - URL: https://www.dozelix.cl
 - Descripción: Desarrollo web y de software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
 - Contacto: contacto@dozelix.cl
@@ -35,10 +35,10 @@
 - UI: React 19, TypeScript 5, Tailwind CSS 3.4, shadcn/ui (base-nova), lucide-react
 - Fuente: JetBrains Mono (sans principal)
 - Agendamiento: Cal.com (@calcom/embed-react)
-- Analytics: Plausible (cookieless, con consentimiento)
+- Analytics: Plausible (cookieless, con consentimiento); GA4, Microsoft Clarity y Meta Pixel opcionales por entorno, también con consentimiento
 
 ## Keywords
-- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, empresa de desarrollo web, next.js, react, tailwind css, desarrollo pragmático, dozelix services, diseño web profesional
+- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, empresa de desarrollo web, next.js, react, tailwind css, desarrollo pragmático, Dozelix services, diseño web profesional
 
 ## Sitemap
 - https://www.dozelix.cl/sitemap.xml

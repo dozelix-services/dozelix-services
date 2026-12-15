@@ -51,7 +51,7 @@ describe("Portafolio page", () => {
     // exactamente los 3 proyectos destacados definidos por el negocio
     expect(screen.getByRole("heading", { level: 3, name: "Huachi Sport" })).toBeInTheDocument()
     expect(screen.getByRole("heading", { level: 3, name: "Flotador" })).toBeInTheDocument()
-    expect(screen.getByRole("heading", { level: 3, name: "dozelix Services" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { level: 3, name: "Dozelix services" })).toBeInTheDocument()
     expect(screen.queryByRole("heading", { level: 3, name: "EASML Framework" })).not.toBeInTheDocument()
     expect(screen.getByRole("status")).toHaveTextContent("3 proyectos")
   })

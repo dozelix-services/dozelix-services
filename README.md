@@ -1,4 +1,4 @@
-# dozelix Services
+# Dozelix services
 
 Desarrollo web y de software pragmático, rápido y sin complicaciones. Next.js 16 + React 19 + TypeScript + Tailwind CSS.
 
@@ -43,4 +43,4 @@ src/
 
 ## Licencia
 
-MIT — ver [LICENSE](./LICENSE). Copyright © 2026 dozelix Services.
+MIT — ver [LICENSE](./LICENSE). Copyright © 2026 Dozelix services.

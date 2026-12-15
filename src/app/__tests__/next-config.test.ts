@@ -18,6 +18,22 @@ describe("next.config — headers de seguridad y redirect", () => {
     expect(headers["Content-Security-Policy"]).toMatch(/form-action 'none'/)
   })
 
+  it("CSP abre solo los orígenes de los loaders opt-in GA4/Clarity/Meta", async () => {
+    const rules = await nextConfig.headers!()
+    const csp = Object.fromEntries(rules[0].headers.map((h) => [h.key, h.value]))[
+      "Content-Security-Policy"
+    ]
+    // GA4
+    expect(csp).toMatch(/https:\/\/www\.googletagmanager\.com/)
+    expect(csp).toMatch(/https:\/\/www\.google-analytics\.com/)
+    // Microsoft Clarity
+    expect(csp).toMatch(/https:\/\/www\.clarity\.ms/)
+    expect(csp).toMatch(/https:\/\/\*\.clarity\.ms/)
+    // Meta Pixel
+    expect(csp).toMatch(/https:\/\/connect\.facebook\.net/)
+    expect(csp).toMatch(/https:\/\/www\.facebook\.com/)
+  })
+
   it("redirects: /sobre-mi → /empresa y dozelix.cl → www, permanentes", async () => {
     const rules = await nextConfig.redirects!()
     expect(rules).toHaveLength(2)
@@ -38,4 +54,5 @@ describe("next.config — headers de seguridad y redirect", () => {
   it("no ignora errores de TypeScript en build", () => {
     expect(nextConfig.typescript?.ignoreBuildErrors).toBeFalsy()
   })
+
 })

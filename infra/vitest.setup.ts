@@ -6,6 +6,7 @@ import React from "react"
 vi.mock("next/font/google", () => ({
   JetBrains_Mono: () => ({ variable: "--font-jetbrains-mono-mock", className: "font-mock" }),
   Inter: () => ({ variable: "--font-inter-mock", className: "font-mock" }),
+  Space_Grotesk: () => ({ variable: "--font-space-grotesk-mock", className: "font-mock" }),
 }))
 
 // ── next/image ──

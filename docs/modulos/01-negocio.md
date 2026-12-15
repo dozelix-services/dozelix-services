@@ -4,7 +4,7 @@
 
 ## Canvas
 
-| Bloque | dozelix Services |
+| Bloque | Dozelix services |
 | :--- | :--- |
 | **Segmentos** | PyMEs Chile: clínicas, constructoras, retail local, servicios profesionales, consultores (Concepción + RM). Con web obsoleta o sin web. E-commerce y sistemas con datos sensibles (pentesting). |
 | **Propuesta de Valor** | Webs ultrarrápidas en **5-10 días hábiles**, SEO local día 1, panel autoadministrable **sin suscripciones abusivas**. Trato directo con el dev. Auditorías de seguridad (pentesting) para operar con confianza. |

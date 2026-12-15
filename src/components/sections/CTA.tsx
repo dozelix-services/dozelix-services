@@ -20,7 +20,7 @@ export function CTA() {
               Elige un servicio y agenda tu cotización
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Llamada de 30 minutos, sin compromiso. Sales con propuesta, plazo y precio cerrados. Pago 50% al iniciar y 50% al entregar.
+              Llamada de 30 minutos, sin compromiso. Sales con propuesta, plazo y precio cerrados. Pago por hitos: anticipo al iniciar y saldo contra entregas acordadas.
             </p>
             <div className="pt-2">
               <CalPopup>

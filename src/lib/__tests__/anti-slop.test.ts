@@ -33,13 +33,10 @@ const PROHIBIDOS: Array<[string, RegExp]> = [
   ["sombra difusa arbitraria", /shadow-\[/],
 ]
 
-// Excepción documentada: HeroDecor (web embebida en CSS del hero) fue
-// restaurada por decisión explícita del negocio el 2026-12-12 («quiero que
-// vuelva la web embebida diseñada en CSS»), sombra difusa incluida solo en
-// su badge flotante. El resto del sitio sigue bajo la regla.
-const EXENTOS: Record<string, RegExp[]> = {
-  "src/components/sections/HeroDecor.tsx": [/shadow-\[/],
-}
+// Sin exentos desde 2026-12-15 (ticket 0003): el estilo terminal geométrico
+// marino retiró la sombra difusa de HeroDecor (antes exento por decisión
+// del negocio, 2026-12-12) y la separación quedó en borde + fondo plano.
+const EXENTOS: Record<string, RegExp[]> = {}
 
 describe("diseño anti-SLOP (catálogo de tienda)", () => {
   it.each(PROHIBIDOS)("%s no aparece en el código fuente", (_label, patron) => {
@@ -53,6 +50,7 @@ describe("diseño anti-SLOP (catálogo de tienda)", () => {
   it("main.css declara fondo plano: sin radial-gradient ni keyframes decorativos", () => {
     const css = readFileSync(join(SRC, "css/main.css"), "utf8")
     expect(css).not.toMatch(/radial-gradient|@keyframes pulse-glow/)
-    expect(css).toMatch(/--radius:\s*0\.375rem/)
+    expect(css).toMatch(/--radius:\s*0\.125rem/)
+    expect(css).not.toMatch(/shadow-glass/)
   })
 })

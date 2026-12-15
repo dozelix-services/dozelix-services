@@ -7,7 +7,7 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Términos y Condiciones",
   description:
-    "Términos y condiciones de dozelix Services, Concepción, Chile. Alcance del servicio, propiedad intelectual, pagos, garantías, limitación de responsabilidad y jurisdicción. Alineado a buenas prácticas ISO/IEC.",
+    "Términos y condiciones de Dozelix services, Concepción, Chile. Alcance del servicio, propiedad intelectual, pagos, garantías, limitación de responsabilidad y jurisdicción. Alineado a buenas prácticas ISO/IEC.",
   alternates: { canonical: `${siteConfig.url}/terminos` },
   openGraph: {
     title: `Términos y Condiciones | ${siteConfig.name}`,
@@ -33,7 +33,7 @@ export default function Terminos() {
             Términos y Condiciones
           </h1>
           <p className="text-sm text-muted-foreground mt-3">
-            Última actualización: {lastUpdate} · dozelix Services · Concepción, Chile ·{" "}
+            Última actualización: {lastUpdate} · Dozelix services · Concepción, Chile ·{" "}
             <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
               {siteConfig.contactEmail}
             </a>
@@ -50,7 +50,7 @@ export default function Terminos() {
                   {siteConfig.url}
                 </a>{" "}
                 y la prestación de servicios de desarrollo web, e-commerce y sistemas a medida por{" "}
-                <strong className="text-foreground">dozelix Services</strong> a PyMEs y personas en Chile.
+                <strong className="text-foreground">Dozelix services</strong> a PyMEs y personas en Chile.
               </p>
             </section>
 
@@ -77,7 +77,7 @@ export default function Terminos() {
               <h2 className="text-xl font-bold text-foreground">4. Cotizaciones y pagos</h2>
               <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
                 <li>Moneda CLP (transferencia) y/o pasarelas Mercado Pago/WebPay cuando se acuerde. Valores + IVA si corresponde.</li>
-                <li>Esquema habitual 50% inicio / 50% entrega, salvo acuerdo distinto.</li>
+                <li>Esquema por hitos: anticipo al iniciar y saldo contra entregas acordadas en la propuesta, salvo acuerdo distinto.</li>
                 <li>Retrasos por falta de contenidos del cliente pausan plazos sin responsabilidad para dozelix.</li>
               </ul>
             </section>

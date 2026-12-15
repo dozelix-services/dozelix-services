@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "dozelix Services — Desarrollo web para PyMEs en Concepción, Chile",
+        alt: "Dozelix services — Desarrollo web para PyMEs en Concepción, Chile",
       },
     ],
   },
@@ -58,7 +58,7 @@ const faqJsonLd = {
       name: "¿Cuáles son las formas de pago disponibles?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). Por lo general se solicita un 50% al iniciar y 50% al finalizar el proyecto.",
+        text: "Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). El pago se estructura por hitos acordados en la propuesta: un anticipo al iniciar y el saldo contra entregas verificables, hasta la publicación y entrega final.",
       },
     },
     {

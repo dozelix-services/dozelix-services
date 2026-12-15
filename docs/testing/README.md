@@ -1,4 +1,4 @@
-# Testing — dozelix Services
+# Testing — Dozelix services
 
 > Dueño: proceso de pruebas estandarizado según **ISO/IEC/IEEE 29119-3:2021** (compatible con **IEEE 829-2008**). Español con campos ISO en inglés entre paréntesis. Diagramas en Mermaid.
 

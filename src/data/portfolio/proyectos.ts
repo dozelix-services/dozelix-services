@@ -41,7 +41,7 @@ export const proyectos: Proyecto[] = [
     order: 2,
   },
   {
-    title: "dozelix Services",
+    title: "Dozelix services",
     slug: "dozelix-services",
     status: "ACTIVE",
     category: "web",
@@ -50,7 +50,7 @@ export const proyectos: Proyecto[] = [
     problem:
       "La empresa necesitaba una presencia web profesional que mostrara sus servicios de desarrollo de forma clara y atractiva para PyMEs en Chile.",
     context:
-      "Canal de venta de dozelix Services: catálogo de servicios con cotización y agendamiento integrados, con diseño cuidado en móvil y escritorio.",
+      "Canal de venta de Dozelix services: catálogo de servicios con cotización y agendamiento integrados, con diseño cuidado en móvil y escritorio.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     role: "Diseño y desarrollo full-stack",
     result:

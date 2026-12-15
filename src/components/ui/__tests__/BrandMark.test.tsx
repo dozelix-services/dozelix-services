@@ -9,7 +9,7 @@ describe("BrandMark", () => {
     expect(svg).toBeInTheDocument()
     // viewBox recortado al contenido (geometría de mark.svg) y oculto
     // a lectores de pantalla: el nombre accesible lo da el lockup.
-    expect(svg).toHaveAttribute("viewBox", "251 176 603 648")
+    expect(svg).toHaveAttribute("viewBox", "141 75 819 875")
     expect(svg).toHaveAttribute("aria-hidden", "true")
     expect(svg?.querySelectorAll("path").length).toBeGreaterThanOrEqual(2)
   })

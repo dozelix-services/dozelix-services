@@ -12,7 +12,7 @@ fecha: 2026-09-12
 
 ## 1. Identificación (Test Plan Identifier)
 
-`TEST-PLAN-MASTER-001` — Plan maestro de pruebas del proyecto **dozelix Services** (Next.js 16 App Router, React 19, TypeScript 5).
+`TEST-PLAN-MASTER-001` — Plan maestro de pruebas del proyecto **Dozelix services** (Next.js 16 App Router, React 19, TypeScript 5).
 
 ## 2. Alcance (Scope)
 

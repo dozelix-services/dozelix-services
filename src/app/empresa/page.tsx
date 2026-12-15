@@ -7,18 +7,18 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Empresa — Desarrollo web y software en Concepción",
   description:
-    "dozelix Services es una empresa chilena de desarrollo web y software con sede en Concepción. Tienda de servicios: catálogo, cotización con precio cerrado y pago 50/50.",
+    "Dozelix services es una empresa chilena de desarrollo web y software con sede en Concepción. Tienda de servicios: catálogo, cotización con precio cerrado y pago por hitos.",
   openGraph: {
     title: `Empresa | ${siteConfig.name}`,
     description:
-      "Tienda de servicios de desarrollo web y software de dozelix Services, Concepción, Chile. Precio cerrado tras cotización, sin suscripciones.",
+      "Tienda de servicios de desarrollo web y software de Dozelix services, Concepción, Chile. Precio cerrado tras cotización, sin suscripciones.",
     url: `${siteConfig.url}/empresa`,
     images: [
       {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "dozelix Services — Empresa de desarrollo web en Concepción, Chile",
+        alt: "Dozelix services — Empresa de desarrollo web en Concepción, Chile",
       },
     ],
   },
@@ -46,7 +46,7 @@ const datos = [
   { etiqueta: "Ubicación", valor: siteConfig.location },
   { etiqueta: "Servicios", valor: siteConfig.role },
   { etiqueta: "Formato", valor: "Tienda de servicios — cotización con precio cerrado" },
-  { etiqueta: "Pago", valor: "Por metas: 50% al iniciar · saldo contra entregas acordadas" },
+  { etiqueta: "Pago", valor: "Por hitos: anticipo al iniciar · saldo contra entregas acordadas" },
 ]
 
 export default function Empresa() {
@@ -59,7 +59,7 @@ export default function Empresa() {
             Una tienda de servicios web, operada como empresa
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-            dozelix Services es una sociedad por acciones chilena que vende servicios de desarrollo web y software. Eliges del catálogo, cotizas con precio cerrado y pagas 50% + 50%, sin suscripciones.
+            Dozelix services es una sociedad por acciones chilena que vende servicios de desarrollo web y software. Eliges del catálogo, cotizas con precio cerrado y pagas por hitos contra entregas acordadas, sin suscripciones.
           </p>
         </div>
 

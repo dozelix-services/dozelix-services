@@ -76,4 +76,36 @@ describe("track()", () => {
 
     expect(() => track("cta_cal_click")).not.toThrow()
   })
+
+  it("hace fan-out a plausible y gtag cuando ambos están cargados", () => {
+    const plausible = vi.fn()
+    const gtag = vi.fn()
+    ;(window as unknown as Record<string, unknown>).plausible = plausible
+    ;(window as unknown as Record<string, unknown>).gtag = gtag
+
+    track("cta_cal_click", { source: "hero" })
+
+    expect(plausible).toHaveBeenCalledWith("cta_cal_click", { props: { source: "hero" } })
+    expect(gtag).toHaveBeenCalledWith("event", "cta_cal_click", { source: "hero" })
+  })
+
+  it("dispara Lead en Meta Pixel solo ante lead_submit", () => {
+    const fbq = vi.fn()
+    ;(window as unknown as Record<string, unknown>).fbq = fbq
+
+    track("cta_cal_click")
+    expect(fbq).not.toHaveBeenCalled()
+
+    track("lead_submit", { tipo: "pagina-web" })
+    expect(fbq).toHaveBeenCalledWith("track", "Lead")
+  })
+
+  it("no lanza si fbq throw", () => {
+    const fbq = vi.fn(() => {
+      throw new Error("boom")
+    })
+    ;(window as unknown as Record<string, unknown>).fbq = fbq
+
+    expect(() => track("lead_submit")).not.toThrow()
+  })
 })

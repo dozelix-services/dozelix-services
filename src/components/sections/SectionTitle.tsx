@@ -12,8 +12,8 @@ type Props = {
 }
 
 // Anti-SLOP: línea fina regleada en vez de barra gruesa tipo píldora.
-// El guion va en ámbar (accent, el 10% de la paleta 60 azul rey / 30 jade /
-// 10 ámbar): la única chispa cálida por sección, el resto manda el azul.
+// El guion va en verde azulado (accent): micro-destacado del estilo
+// terminal geométrico marino (ticket 0003), sin salir de la paleta sobria.
 export function SectionTitle({ children, as = "h2" }: Props) {
   return (
     <div className="flex items-center gap-3 mb-6 md:mb-8">
