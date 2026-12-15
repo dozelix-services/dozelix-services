@@ -22,6 +22,13 @@ describe("MobileBottomNav", () => {
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" })
   })
 
+  it("la nav se fija en pantalla con la corrección de viewport (ticket 0005)", () => {
+    vi.mocked(nav.usePathname).mockReturnValue("/")
+    render(<MobileBottomNav />)
+    const el = screen.getByRole("navigation", { name: /móvil inferior/i })
+    expect(el.style.transform).toMatch(/translateY\(var\(--stable-bottom-correction/)
+  })
+
   it("Inicio activo solo en / no en /servicios", () => {
     vi.mocked(nav.usePathname).mockReturnValue("/servicios")
     render(<MobileBottomNav />)

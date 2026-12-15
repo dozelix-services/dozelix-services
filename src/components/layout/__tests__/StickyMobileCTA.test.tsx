@@ -9,6 +9,10 @@ describe("StickyMobileCTA", () => {
     expect(screen.getByRole("region", { name: /llamada a la acción/i })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: /agendar asesoría gratis/i })).toBeInTheDocument()
     expect(screen.getByText(/sin compromiso/i)).toBeInTheDocument()
+    // El CTA se mueve junto a la nav durante el resize transitorio (0005)
+    expect(screen.getByRole("region", { name: /llamada a la acción/i }).className).toMatch(
+      /stable-bottom-correction/,
+    )
   })
 
   it("track se dispara al click", () => {

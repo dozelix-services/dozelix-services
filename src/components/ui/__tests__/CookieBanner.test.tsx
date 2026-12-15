@@ -34,6 +34,10 @@ describe("CookieBanner", () => {
       vi.advanceTimersByTime(2000)
     })
     expect(screen.getByRole("dialog", { name: /cookies/i })).toBeInTheDocument()
+    // Fijo frente al resize transitorio de la toolbar móvil (ticket 0005)
+    expect(screen.getByRole("dialog", { name: /cookies/i }).className).toMatch(
+      /stable-bottom-correction/,
+    )
   })
 
   it("aceptar todo guarda analytics:true y oculta", async () => {

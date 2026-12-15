@@ -80,7 +80,9 @@ export function StickyMobileCTA() {
 
   return (
     <div
-      className={`md:hidden fixed bottom-[var(--sticky-cta-bottom,64px)] left-0 right-0 z-30 border-t border-border bg-background px-4 py-3 transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-[200%] pointer-events-none"}`}
+      // La corrección inferior compartida (ticket 0005) mueve este CTA junto
+      // a la nav durante el resize transitorio de la toolbar: nunca se separan.
+      className={`md:hidden fixed bottom-[calc(var(--sticky-cta-bottom,64px)_+_var(--stable-bottom-correction,0px))] left-0 right-0 z-30 border-t border-border bg-background px-4 py-3 transition-transform duration-300 ${visible ? "translate-y-0" : "translate-y-[200%] pointer-events-none"}`}
       role="region"
       aria-label="Llamada a la acción principal"
     >

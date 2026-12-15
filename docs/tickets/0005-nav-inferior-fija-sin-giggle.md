@@ -1,0 +1,50 @@
+# 0005 — Nav inferior móvil fija, sin giggle transicional al hacer scroll
+
+Reporte de Samuel (2026-12-15, con grabación en teléfono real): al hacer
+scroll, la nav inferior móvil se desplaza hacia abajo y al volver hacia
+arriba se desplaza hacia arriba, transitoriamente, y regresa a su sitio
+cuando termina la animación de la toolbar del navegador. «Debe ser fijo».
+
+## Causa verificada (análisis frame a frame del video)
+
+- El desplazamiento es de la caja completa de la nav (±~23 px CSS medidos,
+  con recorte bajo el borde de la pantalla en un sentido y contenido visible
+  bajo la nav en el otro): no es un cambio de padding ni de paint.
+- Chrome Android redimensiona transitoriamente el layout viewport mientras
+  la toolbar se muestra/oculta (el borde inferior del viewport se mueve
+  decenas de px) y lo restaura al terminar la animación. La posición
+  asentada es la misma con toolbar visible u oculta; el `fixed bottom-0`
+  sigue al viewport transitorio → giggle en ambos sentidos.
+- En emulación de escritorio no se reproduce (verificado con Playwright,
+  dispositivo Pixel 5: la nav queda clavada en todo el scroll): es
+  comportamiento del navegador real con toolbar dinámica.
+
+## Historia de usuario
+
+Como visitante en móvil quiero la navegación inferior siempre en el mismo
+sitio visual para que hacer scroll no distraiga ni provoque saltos.
+
+## Criterios de aceptación
+
+- Given la página en un teléfono real, when hago scroll hacia abajo o hacia
+  arriba, then la nav inferior no se desplaza en pantalla durante la
+  animación de la toolbar (se contra-translada lo que el viewport se mueve).
+- Given la orientación del teléfono o un resize genuino, when cambia el
+  viewport de forma permanente, then la nav se reasienta en el fondo sin
+  quedar flotando ni recortada.
+- Given escritorio (pointer fino), then el comportamiento es el actual:
+  `fixed bottom-0` sin compensador.
+- La suite existente sigue verde; la lógica de compensación queda cubierta
+  por tests unitarios puros.
+
+## Alcance
+
+- Compensador por `visualViewport` en `MobileBottomNav` que publica la
+  corrección en `--stable-bottom-correction` (documentElement).
+- `StickyMobileCTA` y `CookieBanner` consumen la misma corrección para
+  moverse junto a la nav (son barras fijas inferiores apiladas).
+- Sin cambios en el meta viewport: agregar `viewport-fit=cover` alteraría
+  `env(safe-area-inset-bottom)` en iOS y es otro cambio.
+
+Verificación en dispositivo real: re-grabar el mismo gesto de scroll tras
+desplegar; la nav debe permanecer en la misma Y de pantalla.
