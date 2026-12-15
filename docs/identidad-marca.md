@@ -66,8 +66,11 @@ En la web la navbar lleva la marca gráfica junto al wordmark
 «Dozelix services» visible, y el footer lleva solo el wordmark en texto,
 sin logo (pedido de Samuel, 2026-12-15; reemplaza el esquema solo-marca
 de ese mismo día). El favicon
-(`public/favicon.svg` + PNGs generados con `rsvg-convert` desde ese SVG)
-es la misma marca.
+(`public/favicon.svg` + PNGs generados con `rsvg-convert` desde ese SVG,
+marca centrada sin estirar en lienzo cuadrado; `.ico` 16/32/48)
+es la misma marca. Las URLs de íconos van versionadas (`?v=2` desde
+2026-12-15) en metadata y manifest: la caché de favicon del navegador no
+se invalida sola tras un cambio de marca.
 
 ## Color
 

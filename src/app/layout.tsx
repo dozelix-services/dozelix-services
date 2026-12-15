@@ -83,15 +83,18 @@ export const metadata: Metadata = {
     creator: "@dozelix",
     images: [`${siteConfig.url}/opengraph-image`],
   },
+  // URLs de íconos versionadas (?v=2, 2026-12-15): la caché de favicon del
+  // navegador no se invalida sola tras un cambio de marca; sin esto, las
+  // pestañas seguían mostrando el ícono anterior al rediseño.
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "32x32" },
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" },
     ],
-    shortcut: "/favicon.ico",
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico?v=2",
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
   },
 }
 
@@ -114,7 +117,7 @@ const jsonLd = {
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: `${siteConfig.url}/android-chrome-512x512.png`,
+      logo: `${siteConfig.url}/android-chrome-512x512.png?v=2`,
       description: siteConfig.description,
       email: siteConfig.contactEmail,
       address: {
