@@ -5,7 +5,11 @@ import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 import { Home, Zap, Code2, Building2, MessageSquare } from "lucide-react"
 import { handleSameRouteClick } from "@/lib/scroll-top"
-import { stableBottomCorrection } from "@/lib/stable-bottom"
+import {
+  createStableBottomState,
+  nextStableBottomState,
+  type StableBottomMode,
+} from "@/lib/stable-bottom"
 
 const navItems = [
   { label: "Portafolio", href: "/portafolio", icon: Code2 },
@@ -19,18 +23,24 @@ export function MobileBottomNav() {
   const pathname = usePathname()
 
   // Fija en pantalla durante la animación de la toolbar móvil (ticket 0005):
-  // Chrome Android redimensiona transitoriamente el layout viewport al
-  // mostrar/ocultar la toolbar y un `fixed bottom-0` sigue ese movimiento
-  // (el giggle). Se publica la contra-corrección en
+  // al hacer scroll el layout viewport cambia de alto entre svh y lvh sin
+  // que el borde superior se desplace en sincronía, y un `fixed bottom-0`
+  // sigue ese movimiento (el giggle). Se publica la contra-corrección en
   // `--stable-bottom-correction` para esta nav y para las barras fijas
   // inferiores apiladas (StickyMobileCTA, CookieBanner). Lógica pura y
-  // testeada en lib/stable-bottom.ts (banda muerta [svh, lvh]: cero en
-  // ambos estados asentados, compensar solo el overshoot transitorio).
-  // Solo pointer grueso (teléfonos): en escritorio el viewport no tiene
-  // toolbar dinámica y no se toca nada.
+  // testeada en lib/stable-bottom.ts: Chrome Android usa la cota asentada
+  // vigente (bound); iOS Safari y Firefox, cuyo viewport cambia continuo,
+  // usan la banda muerta [svh, lvh]. Solo pointer grueso (teléfonos): en
+  // escritorio el viewport no tiene toolbar dinámica y no se toca nada.
   useEffect(() => {
     const vv = window.visualViewport
     if (!vv || !window.matchMedia("(pointer: coarse)").matches) return
+
+    const ua = navigator.userAgent
+    const isIOS =
+      /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    const mode: StableBottomMode = isIOS || /Firefox/.test(ua) ? "deadband" : "bound"
 
     // Límites de la banda: altos asentados con toolbar visible/oculta,
     // medidos con las unidades CSS svh/lvh (constantes del navegador).
@@ -55,6 +65,7 @@ export function MobileBottomNav() {
     let raf = 0
     let reprobeTimer = 0
     let applied = 0
+    let state = createStableBottomState()
 
     const apply = () => {
       raf = 0
@@ -63,18 +74,22 @@ export function MobileBottomNav() {
         lastWidth = window.innerWidth
         bounds = probeBounds()
       }
-      const correction = stableBottomCorrection({
-        innerHeight: window.innerHeight,
-        smallHeight: bounds.smallHeight,
-        largeHeight: bounds.largeHeight,
-        scale: vv.scale,
-        keyboardGap: window.innerHeight - vv.height - vv.offsetTop,
-      })
-      if (correction !== applied) {
-        applied = correction
+      state = nextStableBottomState(
+        state,
+        {
+          innerHeight: window.innerHeight,
+          smallHeight: bounds.smallHeight,
+          largeHeight: bounds.largeHeight,
+          scale: vv.scale,
+          keyboardGap: window.innerHeight - vv.height - vv.offsetTop,
+        },
+        mode,
+      )
+      if (state.correction !== applied) {
+        applied = state.correction
         document.documentElement.style.setProperty(
           "--stable-bottom-correction",
-          `${correction}px`,
+          `${state.correction}px`,
         )
       }
     }
@@ -115,8 +130,11 @@ export function MobileBottomNav() {
       aria-label="Navegación móvil inferior"
       // Sin transition sobre transform a propósito: la corrección se aplica
       // por frame siguiendo al viewport; animarla crearía un lag visible.
+      // Padding inferior fijo (sin env(safe-area)): ese inset cambia con la
+      // toolbar en Chrome Android y desplazaría el contenido de la barra;
+      // el layout viewport ya excluye el área del gesto del navegador.
       style={{ transform: "translateY(var(--stable-bottom-correction, 0px))" }}
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border px-2 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] flex items-center justify-around"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border px-2 pt-1.5 pb-1.5 flex items-center justify-around"
     >
       {navItems.map((item) => {
         const Icon = item.icon

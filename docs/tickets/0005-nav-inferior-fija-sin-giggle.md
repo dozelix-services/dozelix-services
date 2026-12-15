@@ -62,3 +62,24 @@ asentados el `fixed bottom-0` nativo ya deja la nav en el borde visible
 (corrección 0); solo se contra-translada el overshoot transitorio fuera de
 la banda durante la animación de la toolbar. Sin reasentados que detectar.
 Se mantiene el resguardo de teclado (gap > 120 px) y zoom (scale > 1).
+
+## Revisión 2 (2026-12-15) — la banda muerta no bastó en Chrome Android
+
+Con la versión de banda muerta el giggle volvió en el teléfono: en el modo
+shrink de Chrome Android el borde inferior del viewport se mueve *mientras
+el alto aún está dentro de la banda* (el borde superior se desplaza recién
+al final), así que con corrección 0 dentro de la banda la nav igual salta.
+
+Rediseño final, por modo según navegador:
+
+- Chrome Android (`bound`): la corrección sigue a la última cota asentada
+  (svh/lvh). Cancela el avance del borde inferior durante toda la
+  transición, incluso dentro de la banda, y al llegar el alto a la cota
+  opuesta reasienta con corrección 0 en el mismo commit en que el borde
+  superior se desplaza (sin salto ni flotación).
+- iOS Safari y Firefox (`deadband`): viewport continuo acoplado; corrección
+  0 dentro de la banda y solo overshoot fuera de ella.
+
+Además se quitó `env(safe-area-inset-bottom)` del padding inferior de la
+nav: ese inset cambia con la toolbar en Chrome Android y desplaza el
+contenido interno de la barra.
