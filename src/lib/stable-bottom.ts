@@ -3,78 +3,57 @@
  * de cookies) frente al giggle transicional de los navegadores móviles.
  *
  * Causa (ticket 0005, verificado en teléfono real): al hacer scroll, Chrome
- * Android (y equivalentes) redimensiona transitoriamente el layout viewport
- * mientras la toolbar se muestra/oculta — el borde inferior del viewport se
- * mueve decenas de px — y lo restaura al terminar la animación. Un elemento
- * `fixed bottom-0` sigue ese movimiento y vuelve a su sitio al asentarse:
- * el «giggle» al bajar y al subir. La posición asentada es la misma con la
- * toolbar visible u oculta.
+ * Android redimensiona transitoriamente el layout viewport mientras la
+ * toolbar se muestra/oculta y un elemento `fixed bottom-0` sigue ese
+ * movimiento y vuelve a su sitio al asentarse.
  *
- * Estrategia: mantener una línea base del alto del layout viewport en estado
- * asentado. Mientras el alto se desvía de la base sin que cambie el ancho ni
- * el `offsetTop` del visual viewport (firma del resize transitorio, con el
- * borde superior quieto), la corrección contra-translada la barra en sentido
- * contrario para fijarla en pantalla. Cuando el borde superior se desplaza
- * (salto de asiento al terminar la animación de la toolbar, pan de teclado,
- * zoom) o el alto se aleja demasiado de la base (rotación, resize genuino),
- * se reasienta la base y la corrección vuelve a 0.
+ * Estrategia — banda muerta [svh, lvh]: el alto asentado con toolbar visible
+ * es `svh` y con toolbar oculta es `lvh`; en ambos estados el `bottom-0`
+ * nativo ya deja la barra en el borde visible, así que dentro de la banda la
+ * corrección es 0. Solo el overshoot transitorio *fuera* de la banda (el
+ * viewport se pasa del alto final durante la animación) se contra-translada.
+ *
+ * La primera versión (línea base fija al cargar) dejaba la corrección
+ * aplicada en el estado oculto asentado — la nav flotaba ~51 px sobre el
+ * CTA, medido en video del 2026-12-15 — porque nunca reasentaba en el modo
+ * shrink de Chrome. La banda muerta no necesita reasentar: los límites son
+ * constantes del navegador, no del scroll.
  */
 
 export interface BottomViewportSample {
   innerHeight: number
-  innerWidth: number
-  offsetTop: number
+  /** Alto del small viewport (toolbar visible), medido con CSS `svh`. */
+  smallHeight: number
+  /** Alto del large viewport (toolbar oculta), medido con CSS `lvh`. */
+  largeHeight: number
+  /** Escala del visual viewport; >1 es zoom con pinza/pan. */
   scale: number
+  /**
+   * Parte del layout viewport tapada por el teclado u otra UI superpuesta:
+   * `innerHeight - visualViewport.height - visualViewport.offsetTop`.
+   * Sobre ~120 px hay teclado: manda el comportamiento nativo.
+   */
+  keyboardGap: number
 }
 
-export interface StableBottomState {
-  baselineInnerHeight: number
-  baselineInnerWidth: number
-  lastOffsetTop: number
-  /** Px a trasladar la barra (translateY) para fijarla en pantalla. */
-  correction: number
-}
+/** Overshoot máximo que se tolera corregir (toolbar ≈ 50–90 px). */
+const MAX_OVERSHOOT_PX = 120
+const KEYBOARD_GAP_PX = 120
 
-/** Desviación máxima que se tolera como transitoria (toolbar ≈ 50–90 px). */
-const MAX_TRANSIENT_PX = 120
-/** Sobre este salto el cambio es genuino (rotación/resize), no transitorio. */
-const REBASELINE_DELTA_PX = 160
-const EPS_PX = 2
+export function stableBottomCorrection(sample: BottomViewportSample): number {
+  if (sample.scale > 1.01 || sample.keyboardGap > KEYBOARD_GAP_PX) return 0
 
-export function createStableBottomState(sample: BottomViewportSample): StableBottomState {
-  return {
-    baselineInnerHeight: sample.innerHeight,
-    baselineInnerWidth: sample.innerWidth,
-    lastOffsetTop: sample.offsetTop,
-    correction: 0,
+  const lo = Math.min(sample.smallHeight, sample.largeHeight)
+  const hi = Math.max(sample.smallHeight, sample.largeHeight)
+  // Sin viewports dinámicos distinguibles (escritorio, navegador viejo):
+  // no hay giggle que corregir y cualquier corrección estorba.
+  if (hi - lo < 1) return 0
+
+  if (sample.innerHeight > hi) {
+    return -Math.min(MAX_OVERSHOOT_PX, sample.innerHeight - hi)
   }
-}
-
-export function nextStableBottomState(
-  state: StableBottomState,
-  sample: BottomViewportSample,
-): StableBottomState {
-  const rebaseline =
-    // Zoom con pinza/pan: el layout deja de ser la referencia de pantalla.
-    sample.scale > 1.01 ||
-    // Rotación o resize genuino: cambia el ancho.
-    Math.abs(sample.innerWidth - state.baselineInnerWidth) > EPS_PX ||
-    // El borde superior se desplazó: salto de asiento de la toolbar, pan
-    // por teclado o gesto de zoom. La base anterior ya no aplica.
-    Math.abs(sample.offsetTop - state.lastOffsetTop) > EPS_PX ||
-    // Salto de alto demasiado grande para ser la toolbar: resize genuino.
-    Math.abs(sample.innerHeight - state.baselineInnerHeight) > REBASELINE_DELTA_PX
-
-  if (rebaseline) {
-    return {
-      baselineInnerHeight: sample.innerHeight,
-      baselineInnerWidth: sample.innerWidth,
-      lastOffsetTop: sample.offsetTop,
-      correction: 0,
-    }
+  if (sample.innerHeight < lo) {
+    return Math.min(MAX_OVERSHOOT_PX, lo - sample.innerHeight)
   }
-
-  const raw = state.baselineInnerHeight - sample.innerHeight
-  const correction = Math.max(-MAX_TRANSIENT_PX, Math.min(MAX_TRANSIENT_PX, raw))
-  return { ...state, lastOffsetTop: sample.offsetTop, correction }
+  return 0
 }

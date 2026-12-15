@@ -48,3 +48,17 @@ sitio visual para que hacer scroll no distraiga ni provoque saltos.
 
 Verificación en dispositivo real: re-grabar el mismo gesto de scroll tras
 desplegar; la nav debe permanecer en la misma Y de pantalla.
+
+## Revisión 2026-12-15 — bug recesivo tras el primer deploy (video 2)
+
+La primera versión comparaba contra una línea base fija (alto al cargar) y
+nunca reasentaba en el modo shrink de Chrome Android (sin salto de
+`offsetTop`): con la toolbar oculta asentada, la corrección quedaba aplicada
+de forma permanente y la nav flotaba ~51 px CSS sobre el CTA (borde superior
+de la nav: y=1606 asentado oculto vs y=1759 en reposo, medido frame a frame).
+
+Rediseño: banda muerta [svh, lvh] medida con unidades CSS. En ambos estados
+asentados el `fixed bottom-0` nativo ya deja la nav en el borde visible
+(corrección 0); solo se contra-translada el overshoot transitorio fuera de
+la banda durante la animación de la toolbar. Sin reasentados que detectar.
+Se mantiene el resguardo de teclado (gap > 120 px) y zoom (scale > 1).

@@ -1,96 +1,67 @@
 import { describe, it, expect } from "vitest"
-import {
-  createStableBottomState,
-  nextStableBottomState,
-  type BottomViewportSample,
-} from "../stable-bottom"
+import { stableBottomCorrection, type BottomViewportSample } from "../stable-bottom"
 
-// Alto asentado con toolbar visible (carga inicial) y oculta (tras scroll):
-// en Chrome Android el viewport transitoriamente se pasa de ambos valores
-// durante la animación y vuelve; la corrección debe cancelarlo (ticket 0005).
+// Banda típica de teléfono: asentado con toolbar visible = svh (600),
+// oculta = lvh (660). La primera versión (línea base al cargar) dejaba la
+// corrección aplicada en el asentado oculto — la nav flotaba ~51 px sobre
+// el CTA (medido en video, ticket 0005) —; la banda muerta corrige eso:
+// dentro de [600, 660] no se toca nada.
+
 const sample = (over: Partial<BottomViewportSample> = {}): BottomViewportSample => ({
-  innerHeight: 640,
-  innerWidth: 360,
-  offsetTop: 0,
+  innerHeight: 600,
+  smallHeight: 600,
+  largeHeight: 660,
   scale: 1,
+  keyboardGap: 0,
   ...over,
 })
 
 describe("stable-bottom", () => {
-  it("parte sin corrección con la base en el alto de carga", () => {
-    const s = createStableBottomState(sample())
-    expect(s.correction).toBe(0)
-    expect(s.baselineInnerHeight).toBe(640)
+  it("asentado con toolbar visible (svh) no corrige", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 600 }))).toBe(0)
   })
 
-  it("viewport que crece transitoriamente (scroll abajo): contra-translada hacia arriba", () => {
-    let s = createStableBottomState(sample({ innerHeight: 600, offsetTop: 56 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 660, offsetTop: 56 }))
-    expect(s.correction).toBe(-60)
-    // La base no se mueve durante el transitorio: ese es el punto
-    expect(s.baselineInnerHeight).toBe(600)
+  it("asentado con toolbar oculta (lvh) no corrige: la nav queda en el borde visible sola", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 660 }))).toBe(0)
   })
 
-  it("viewport que encoge transitoriamente (scroll arriba): contra-translada hacia abajo", () => {
-    let s = createStableBottomState(sample({ innerHeight: 660 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 612 }))
-    expect(s.correction).toBe(48)
+  it("durante la animación (alto intermedio) no corrige", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 631 }))).toBe(0)
   })
 
-  it("al asentarse con salto de offsetTop (toolbar terminada) reasienta la base y anula la corrección", () => {
-    let s = createStableBottomState(sample({ innerHeight: 600, offsetTop: 56 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 668, offsetTop: 56 }))
-    expect(s.correction).toBe(-68)
-    // Chrome termina la animación: el borde superior salta y el alto queda
-    // en su valor asentado (660); la barra ya está en pantalla por el
-    // bottom nativo, así que la corrección debe volver a 0 sin salto.
-    s = nextStableBottomState(s, sample({ innerHeight: 660, offsetTop: 0 }))
-    expect(s.correction).toBe(0)
-    expect(s.baselineInnerHeight).toBe(660)
+  it("overshoot sobre lvh al ocultar la toolbar: contra-translada hacia arriba solo el exceso", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 683 }))).toBe(-23)
   })
 
-  it("tras reasentar, un nuevo transitorio en sentido contrario se compensa contra la base nueva", () => {
-    let s = createStableBottomState(sample({ innerHeight: 600, offsetTop: 56 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 660, offsetTop: 0 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 618, offsetTop: 0 }))
-    expect(s.correction).toBe(42)
+  it("undershoot bajo svh al mostrar la toolbar: contra-translada hacia abajo solo el defecto", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 577 }))).toBe(23)
   })
 
-  it("rotación (cambia el ancho) reasienta y anula la corrección", () => {
-    let s = createStableBottomState(sample({ innerHeight: 640 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 620 }))
-    expect(s.correction).toBe(20)
-    s = nextStableBottomState(s, sample({ innerHeight: 360, innerWidth: 640 }))
-    expect(s.correction).toBe(0)
-    expect(s.baselineInnerHeight).toBe(360)
-    expect(s.baselineInnerWidth).toBe(640)
+  it("acota la corrección a ±120 px", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 900 }))).toBe(-120)
+    expect(stableBottomCorrection(sample({ innerHeight: 300 }))).toBe(120)
   })
 
-  it("salto de alto genuino (>160px sin cambio de ancho) reasienta", () => {
-    let s = createStableBottomState(sample({ innerHeight: 640 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 430 }))
-    expect(s.correction).toBe(0)
-    expect(s.baselineInnerHeight).toBe(430)
+  it("zoom con pinza (scale > 1) anula la corrección", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 683, scale: 2 }))).toBe(0)
   })
 
-  it("zoom con pinza (scale > 1) anula la corrección y reasienta", () => {
-    let s = createStableBottomState(sample({ innerHeight: 640 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 620 }))
-    expect(s.correction).toBe(20)
-    s = nextStableBottomState(s, sample({ innerHeight: 620, scale: 2 }))
-    expect(s.correction).toBe(0)
+  it("teclado abierto (gap > 120) anula la corrección: manda el nativo", () => {
+    expect(stableBottomCorrection(sample({ innerHeight: 683, keyboardGap: 300 }))).toBe(0)
   })
 
-  it("acota la corrección a ±120px aunque el transitorio sea mayor", () => {
-    let s = createStableBottomState(sample({ innerHeight: 640 }))
-    s = nextStableBottomState(s, sample({ innerHeight: 760 }))
-    expect(s.correction).toBe(-120)
+  it("sin banda distinguible (svh == lvh) nunca corrige", () => {
+    expect(
+      stableBottomCorrection(sample({ innerHeight: 700, smallHeight: 600, largeHeight: 600 })),
+    ).toBe(0)
   })
 
-  it("sin desviación no corrige", () => {
-    const s0 = createStableBottomState(sample())
-    const s = nextStableBottomState(s0, sample())
-    expect(s.correction).toBe(0)
-    expect(s.baselineInnerHeight).toBe(640)
+  it("normaliza el orden de la banda aunque lleguen invertidos", () => {
+    expect(
+      stableBottomCorrection(sample({ innerHeight: 683, smallHeight: 660, largeHeight: 600 })),
+    ).toBe(-23)
+    expect(
+      stableBottomCorrection(sample({ innerHeight: 660, smallHeight: 660, largeHeight: 600 })),
+    ).toBe(0)
   })
 })

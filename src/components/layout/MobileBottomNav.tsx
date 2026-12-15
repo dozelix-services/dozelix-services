@@ -5,12 +5,7 @@ import { useEffect } from "react"
 import { usePathname } from "next/navigation"
 import { Home, Zap, Code2, Building2, MessageSquare } from "lucide-react"
 import { handleSameRouteClick } from "@/lib/scroll-top"
-import {
-  createStableBottomState,
-  nextStableBottomState,
-  type BottomViewportSample,
-  type StableBottomState,
-} from "@/lib/stable-bottom"
+import { stableBottomCorrection } from "@/lib/stable-bottom"
 
 const navItems = [
   { label: "Portafolio", href: "/portafolio", icon: Code2 },
@@ -29,36 +24,70 @@ export function MobileBottomNav() {
   // (el giggle). Se publica la contra-corrección en
   // `--stable-bottom-correction` para esta nav y para las barras fijas
   // inferiores apiladas (StickyMobileCTA, CookieBanner). Lógica pura y
-  // testeada en lib/stable-bottom.ts. Solo pointer grueso (teléfonos):
-  // en escritorio el viewport no tiene toolbar dinámica y no se toca nada.
+  // testeada en lib/stable-bottom.ts (banda muerta [svh, lvh]: cero en
+  // ambos estados asentados, compensar solo el overshoot transitorio).
+  // Solo pointer grueso (teléfonos): en escritorio el viewport no tiene
+  // toolbar dinámica y no se toca nada.
   useEffect(() => {
     const vv = window.visualViewport
     if (!vv || !window.matchMedia("(pointer: coarse)").matches) return
 
-    const sample = (): BottomViewportSample => ({
-      innerHeight: window.innerHeight,
-      innerWidth: window.innerWidth,
-      offsetTop: vv.offsetTop,
-      scale: vv.scale,
-    })
+    // Límites de la banda: altos asentados con toolbar visible/oculta,
+    // medidos con las unidades CSS svh/lvh (constantes del navegador).
+    const probeBounds = () => {
+      const measure = (unit: "svh" | "lvh") => {
+        const el = document.createElement("div")
+        el.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:100${unit}`
+        document.body.appendChild(el)
+        const h = el.getBoundingClientRect().height
+        el.remove()
+        return h
+      }
+      return { smallHeight: measure("svh"), largeHeight: measure("lvh") }
+    }
 
-    let state: StableBottomState = createStableBottomState(sample())
+    let bounds = probeBounds()
+    // Sin banda distinguible (emulación, escritorio táctil, navegador sin
+    // svh/lvh): el comportamiento nativo ya es el correcto, no instalar.
+    if (Math.abs(bounds.largeHeight - bounds.smallHeight) < 1) return
+
+    let lastWidth = window.innerWidth
     let raf = 0
+    let reprobeTimer = 0
     let applied = 0
 
     const apply = () => {
       raf = 0
-      state = nextStableBottomState(state, sample())
-      if (state.correction !== applied) {
-        applied = state.correction
+      // Rotación o resize de ancho: los límites dependen del ancho.
+      if (Math.abs(window.innerWidth - lastWidth) > 1) {
+        lastWidth = window.innerWidth
+        bounds = probeBounds()
+      }
+      const correction = stableBottomCorrection({
+        innerHeight: window.innerHeight,
+        smallHeight: bounds.smallHeight,
+        largeHeight: bounds.largeHeight,
+        scale: vv.scale,
+        keyboardGap: window.innerHeight - vv.height - vv.offsetTop,
+      })
+      if (correction !== applied) {
+        applied = correction
         document.documentElement.style.setProperty(
           "--stable-bottom-correction",
-          `${state.correction}px`,
+          `${correction}px`,
         )
       }
     }
     const onChange = () => {
       if (!raf) raf = window.requestAnimationFrame(apply)
+      // Resize genuino sostenido (ventana, rotación): re-medir la banda
+      // cuando el alto lleve ~250 ms quieto, no durante el gesto.
+      window.clearTimeout(reprobeTimer)
+      reprobeTimer = window.setTimeout(() => {
+        bounds = probeBounds()
+        lastWidth = window.innerWidth
+        apply()
+      }, 250)
     }
 
     vv.addEventListener("resize", onChange)
@@ -71,6 +100,7 @@ export function MobileBottomNav() {
       window.removeEventListener("resize", onChange)
       window.removeEventListener("orientationchange", onChange)
       if (raf) window.cancelAnimationFrame(raf)
+      window.clearTimeout(reprobeTimer)
       document.documentElement.style.removeProperty("--stable-bottom-correction")
     }
   }, [])
