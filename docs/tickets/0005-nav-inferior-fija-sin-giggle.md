@@ -83,3 +83,12 @@ Rediseño final, por modo según navegador:
 Además se quitó `env(safe-area-inset-bottom)` del padding inferior de la
 nav: ese inset cambia con la toolbar en Chrome Android y desplaza el
 contenido interno de la barra.
+
+## Revisión posterior — signo invertido en CTA y banner
+
+Al revisar el código se detectó que CTA y banner sumaban la corrección a
+`bottom`, donde el signo en pantalla es el opuesto al del `translateY` de la
+nav: en vez de moverse junto a ella, se alejaban (hasta ~2× la corrección de
+separación en modo `bound`). Corregido: el CTA resta la variable en su
+`calc(...)` y el banner usa el mismo `transform` que la nav. Los tests ahora
+fijan el signo.

@@ -34,10 +34,11 @@ describe("CookieBanner", () => {
       vi.advanceTimersByTime(2000)
     })
     expect(screen.getByRole("dialog", { name: /cookies/i })).toBeInTheDocument()
-    // Fijo frente al resize transitorio de la toolbar móvil (ticket 0005)
-    expect(screen.getByRole("dialog", { name: /cookies/i }).className).toMatch(
-      /stable-bottom-correction/,
-    )
+    // Fijo frente al resize transitorio de la toolbar móvil (ticket 0005):
+    // misma corrección translateY que la nav, nunca vía `bottom` (signo inverso)
+    const dialog = screen.getByRole("dialog", { name: /cookies/i })
+    expect(dialog.className).not.toMatch(/stable-bottom-correction/)
+    expect(dialog.style.transform).toMatch(/translateY\(var\(--stable-bottom-correction, 0px\)\)/)
   })
 
   it("aceptar todo guarda analytics:true y oculta", async () => {

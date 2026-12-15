@@ -9,9 +9,11 @@ describe("StickyMobileCTA", () => {
     expect(screen.getByRole("region", { name: /llamada a la acción/i })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: /agendar asesoría gratis/i })).toBeInTheDocument()
     expect(screen.getByText(/sin compromiso/i)).toBeInTheDocument()
-    // El CTA se mueve junto a la nav durante el resize transitorio (0005)
+    // El CTA se mueve junto a la nav durante el resize transitorio (0005).
+    // Debe ser resta: la corrección es un translateY y vía `bottom` el signo
+    // en pantalla se invierte (sumar separaba CTA y nav en vez de juntarlos).
     expect(screen.getByRole("region", { name: /llamada a la acción/i }).className).toMatch(
-      /stable-bottom-correction/,
+      /calc\(var\(--sticky-cta-bottom,64px\)_-_var\(--stable-bottom-correction,0px\)\)/,
     )
   })
 
