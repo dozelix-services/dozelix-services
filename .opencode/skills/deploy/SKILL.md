@@ -1,5 +1,5 @@
 ---
-name: Deploy a producción
+name: deploy
 description: Gestiona el ciclo de deploy a Vercel: pre-flight checks (build, lint, typecheck, tests) y deploy a producción. Úsala cuando se pida desplegar, publicar o pushear cambios a producción.
 ---
 
