@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import "@/css/main.css"
+import { Analytics } from "@vercel/analytics/next"
 import { ClientLayout } from "./ClientLayout"
 import { SkipLink } from "@/components/ui/SkipLink"
 import { Footer } from "@/components/layout/Footer"
@@ -171,6 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ClientLayout>{children}</ClientLayout>
           <Footer />
         </div>
+        <Analytics />
       </body>
     </html>
   )
