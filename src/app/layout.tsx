@@ -5,6 +5,7 @@ import { SkipLink } from "@/components/ui/SkipLink"
 import { Footer } from "@/components/layout/Footer"
 import { siteConfig } from "@/data/site"
 import { fontVariables } from "@/lib/fonts"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 export const viewport: Viewport = {
   // Un color por esquema: el claro es el background de siempre; el oscuro
@@ -171,6 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ClientLayout>{children}</ClientLayout>
           <Footer />
         </div>
+        <SpeedInsights />
       </body>
     </html>
   )
