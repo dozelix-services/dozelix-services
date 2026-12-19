@@ -1,7 +1,7 @@
 import { ImageResponse } from "@vercel/og"
 
 export const runtime = "nodejs"
-export const alt = "Dozelix services — Tienda de servicios web para PyMEs en Chile"
+export const alt = "Dozelix services — Samuel, desarrollo web y software para PyMEs en Chile"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -77,7 +77,7 @@ export default function OGImage() {
               color: "#191e29",
             }}
           >
-            Tienda de servicios web para PyMEs
+            Desarrollo web y software para PyMEs
           </div>
           <div
             style={{

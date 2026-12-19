@@ -14,15 +14,15 @@ const faqs = [
   },
   {
     question: '¿Cuáles son las formas de pago disponibles?',
-    answer: 'Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). El pago se estructura por hitos acordados en la propuesta: un anticipo al iniciar y el saldo contra entregas verificables, hasta la publicación y entrega final.',
+    answer: 'Trabajo con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). El pago se estructura por hitos acordados en la propuesta: un anticipo al iniciar y el saldo contra entregas verificables, hasta la publicación y entrega final.',
   },
   {
     question: '¿Tendré acceso para editar mi propia web o necesito programador?',
-    answer: 'Entregamos las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizamos actualizaciones directas. Te capacitamos para que tengas autonomía total sobre tu contenido.',
+    answer: 'Entrego las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizo las actualizaciones por ti. Te capacito para que tengas autonomía total sobre tu contenido.',
   },
   {
     question: '¿Incluyen hosting y dominio?',
-    answer: 'Te asesoramos en la compra de tu dominio (.cl o .com) y configuramos el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.',
+    answer: 'Te asesoro en la compra de tu dominio (.cl o .com) y configuro el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.',
   },
 ]
 
@@ -69,7 +69,7 @@ export function FAQ() {
           <aside className="h-fit rounded-lg border border-border bg-background p-6 lg:sticky lg:top-24">
             <h3 className="text-lg font-bold text-foreground">¿No está tu duda?</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Agenda una llamada de 30 minutos y sales con propuesta, plazo y precio cerrados — o cuéntanos tu proyecto por el formulario.
+              Agenda una llamada de 30 minutos y sales con propuesta, plazo y precio cerrados — o cuéntame tu proyecto por el formulario.
             </p>
             <div className="mt-5 space-y-3">
               {/* Móvil (<lg): el aside se apila sobre el CTA grande que sigue
@@ -98,7 +98,7 @@ export function FAQ() {
             </div>
             <p className="mt-5 flex items-center gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <Clock className="size-4 shrink-0 text-primary-strong" aria-hidden="true" />
-              Respondemos en menos de 24 horas hábiles, sin compromiso.
+              Respondo en menos de 24 horas hábiles, sin compromiso.
             </p>
           </aside>
         </div>

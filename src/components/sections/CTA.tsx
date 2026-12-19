@@ -6,7 +6,7 @@ import { Calendar, ArrowRight } from "lucide-react"
 // Anti-SLOP: panel claro alineado a la izquierda, mismo fondo que el resto
 // de la página (el bloque oscuro de tinta hacía ruido visual y se retiró,
 // 2026-12-13). Sin orbes con glow ni titular de entusiasmo vacío: dice qué
-// pasa después de agendar, como las condiciones de una tienda.
+// pasa después de agendar, como las condiciones de la marca personal.
 export function CTA() {
   return (
     <section className="py-20">

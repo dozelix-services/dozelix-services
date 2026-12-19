@@ -14,11 +14,11 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Portafolio de Proyectos y Casos de Éxito",
   description:
-    "Descubre los proyectos, páginas web, tiendas online y sistemas digitales desarrollados por Dozelix services en Chile. Soluciones reales de código limpio y pragmático.",
+    "Descubre los proyectos, páginas web, tiendas online y sistemas digitales que he desarrollado en Chile. Soluciones reales de Samuel, con código limpio y pragmático.",
   openGraph: {
     title: `Portafolio de Proyectos | ${siteConfig.name}`,
     description:
-      "Descubre los proyectos y sistemas digitales construidos por Dozelix services en Chile.",
+      "Descubre los proyectos y sistemas digitales que he construido en Chile.",
     url: `${siteConfig.url}/portafolio`,
     images: [
       {
@@ -104,9 +104,9 @@ export default function Portafolio() {
       <section className="bg-transparent py-20 md:py-28">
         <Container>
           <div className="mx-auto max-w-3xl space-y-8 text-center">
-            <SectionTitle>Trabajemos Juntos</SectionTitle>
+            <SectionTitle>Hablemos</SectionTitle>
             <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-              ¿Tienes un problema similar? Hablemos y descubramos cómo podemos ayudarte a
+              ¿Tienes un problema similar? Hablemos y veamos cómo puedo ayudarte a
               resolverlo.
             </p>
             <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "mx-auto gap-2" }))}>

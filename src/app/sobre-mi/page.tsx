@@ -5,67 +5,70 @@ import { SectionTitle } from "@/components/sections/SectionTitle"
 import { siteConfig } from "@/data/site"
 
 export const metadata: Metadata = {
-  title: "Empresa — Desarrollo web y software en Concepción",
+  title: "Sobre mí — Samuel, desarrollo web en Concepción",
   description:
-    "Dozelix services es una empresa chilena de desarrollo web y software con sede en Concepción. Tienda de servicios: catálogo, cotización con precio cerrado y pago por hitos.",
+    "Soy Samuel, el único detrás de Dozelix services. Desarrollo web y software en Concepción, Chile: trabajo directo contigo, cotización con precio cerrado y pago por hitos.",
   openGraph: {
-    title: `Empresa | ${siteConfig.name}`,
+    title: `Sobre mí | ${siteConfig.name}`,
     description:
-      "Tienda de servicios de desarrollo web y software de Dozelix services, Concepción, Chile. Precio cerrado tras cotización, sin suscripciones.",
-    url: `${siteConfig.url}/empresa`,
+      "Trabajas directamente conmigo, sin intermediarios: catálogo, cotización con precio cerrado y pago por hitos en Concepción, Chile.",
+    url: `${siteConfig.url}/sobre-mi`,
     images: [
       {
         url: `${siteConfig.url}/opengraph-image`,
         width: 1200,
         height: 630,
-        alt: "Dozelix services — Empresa de desarrollo web en Concepción, Chile",
+        alt: "Dozelix services — Sobre mí: Samuel, desarrollo web en Concepción, Chile",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Empresa | ${siteConfig.name}`,
-    description: "Empresa chilena de desarrollo web y software. Catálogo de servicios con cotización y precio cerrado.",
+    title: `Sobre mí | ${siteConfig.name}`,
+    description: "Soy Samuel, el único detrás de Dozelix services. Desarrollo web y software sin intermediarios, con precio cerrado y pago por hitos.",
     images: [`${siteConfig.url}/opengraph-image`],
   },
   alternates: {
-    canonical: `${siteConfig.url}/empresa`,
+    canonical: `${siteConfig.url}/sobre-mi`,
   },
 }
 
-// Página de empresa (reemplaza a la antigua página personal, 2026-12-12):
-// la web representa a la compañía que vende los servicios, no a una
-// persona. La ruta antigua redirige aquí desde next.config.ts.
+// Página personal (vuelve el 2026-12-18, ticket 0006): Dozelix services es
+// la marca personal de Samuel, que hoy opera solo como startup unipersonal.
+// La antigua ruta /empresa redirige aquí desde next.config.ts. La versión
+// de empresa queda congelada en el tag empresa-2026-12-18.
 const principios = [
   "Código limpio, mantenible y de alto rendimiento",
-  "Comunicación transparente y directa con la empresa",
+  "Comunicación transparente y directa conmigo, sin intermediarios",
   "Enfoque en conversión y usabilidad de cada entrega",
 ]
 
 const datos = [
+  { etiqueta: "Nombre", valor: siteConfig.personName },
+  { etiqueta: "Marca", valor: siteConfig.name },
   { etiqueta: "Ubicación", valor: siteConfig.location },
   { etiqueta: "Servicios", valor: siteConfig.role },
-  { etiqueta: "Formato", valor: "Tienda de servicios — cotización con precio cerrado" },
+  { etiqueta: "Formato", valor: "Trabajo directo contigo — cotización con precio cerrado" },
   { etiqueta: "Pago", valor: "Por hitos: anticipo al iniciar · saldo contra entregas acordadas" },
 ]
 
-export default function Empresa() {
+export default function SobreMi() {
   return (
     <section className="py-20 md:py-28">
       <Container>
         <div className="max-w-3xl mb-16">
-          <SectionTitle>La empresa</SectionTitle>
+          <SectionTitle>Sobre mí</SectionTitle>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground mt-3">
-            Una tienda de servicios web, operada como empresa
+            Trabajas directamente conmigo, sin intermediarios
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-            Dozelix services es una sociedad por acciones chilena que vende servicios de desarrollo web y software. Eliges del catálogo, cotizas con precio cerrado y pagas por hitos contra entregas acordadas, sin suscripciones.
+            Hablo contigo desde la primera llamada hasta la entrega final: eliges del catálogo, cotizo con precio cerrado y pagas por hitos contra entregas acordadas, sin suscripciones.
           </p>
         </div>
 
         <div className="grid gap-12 md:grid-cols-2 items-start">
           <div className="border border-border bg-card p-8 sm:p-10 space-y-8">
-            <h2 className="text-2xl font-bold text-foreground">Cómo trabajamos</h2>
+            <h2 className="text-2xl font-bold text-foreground">Cómo trabajo</h2>
             <p className="text-base text-muted-foreground leading-relaxed">{siteConfig.bio}</p>
             <ul className="border-t border-border">
               {principios.map((principio) => (
@@ -77,7 +80,7 @@ export default function Empresa() {
           </div>
 
           <div className="border border-border bg-card p-8 sm:p-10 space-y-8">
-            <h2 className="text-2xl font-bold text-foreground">Datos de la empresa</h2>
+            <h2 className="text-2xl font-bold text-foreground">Datos</h2>
             <dl>
               {datos.map((dato) => (
                 <div key={dato.etiqueta} className="list-row flex items-baseline justify-between gap-6 border-b border-border py-4 first:pt-0 last:border-b-0">

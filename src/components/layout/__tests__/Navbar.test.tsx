@@ -114,9 +114,9 @@ describe("Navbar", () => {
   })
 
   it("usa clase activa con bg-card para active", () => {
-    vi.mocked(nav.usePathname).mockReturnValue("/empresa")
+    vi.mocked(nav.usePathname).mockReturnValue("/sobre-mi")
     render(<Navbar />)
-    const link = screen.getByRole("link", { name: "Empresa" })
+    const link = screen.getByRole("link", { name: "Sobre mí" })
     // bg-card sólido sin backdrop-blur (perf: sin capas de desenfoque)
     expect(link.className).toMatch(/(^|\s)bg-card(\s|$)/)
     expect(link.className).not.toMatch(/backdrop-blur/)

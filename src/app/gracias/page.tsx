@@ -9,18 +9,18 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "¡Gracias! Reserva confirmada",
   description:
-    "Tu solicitud fue recibida. Te contactaremos pronto desde Concepción, Chile para impulsar tu proyecto web. Revisa tu correo para la confirmación de Cal.com.",
+    "Tu solicitud fue recibida. Te contactaré pronto desde Concepción, Chile para impulsar tu proyecto web. Revisa tu correo para la confirmación de Cal.com.",
   robots: { index: false, follow: false },
   alternates: { canonical: `${siteConfig.url}/gracias` },
   openGraph: {
     title: `¡Gracias! | ${siteConfig.name}`,
-    description: "Reserva recibida. Nos pondremos en contacto pronto.",
+    description: "Reserva recibida. Me pondré en contacto pronto.",
     url: `${siteConfig.url}/gracias`,
   },
   twitter: {
     card: "summary_large_image",
     title: `¡Gracias! | ${siteConfig.name}`,
-    description: "Reserva recibida. Nos pondremos en contacto pronto.",
+    description: "Reserva recibida. Me pondré en contacto pronto.",
   },
 }
 
@@ -38,7 +38,7 @@ export default function Gracias() {
               ¡Gracias por tu interés!
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Hemos recibido tu solicitud. Si agendaste vía Cal.com, revisa tu correo para la confirmación. Te responderemos desde{" "}
+              He recibido tu solicitud. Si agendaste vía Cal.com, revisa tu correo para la confirmación. Te responderé desde{" "}
               <span className="font-semibold text-foreground">Concepción, Chile</span> en menos de 24h hábiles.
             </p>
           </div>

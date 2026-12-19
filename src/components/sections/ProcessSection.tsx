@@ -10,7 +10,7 @@ const steps: ProcessStep[] = [
   {
     title: "Análisis",
     description:
-      "Levantamos requerimientos y objetivos comerciales para proponer la solución más directa y rentable, sin agregar funciones de más.",
+      "Levanto requerimientos y objetivos comerciales para proponer la solución más directa y rentable, sin agregar funciones de más.",
   },
   {
     title: "Propuesta cerrada",
@@ -20,7 +20,7 @@ const steps: ProcessStep[] = [
   {
     title: "Desarrollo",
     description:
-      "Construimos la plataforma con avances visibles durante el proceso y comunicación constante.",
+      "Construyo la plataforma con avances visibles durante el proceso y comunicación constante.",
   },
   {
     title: "Entrega",
@@ -35,7 +35,7 @@ export function ProcessSection() {
   return (
     <section className="border-t border-border py-20 md:py-28">
       <Container>
-        <SectionTitle>Procesos</SectionTitle>
+        <SectionTitle>Mi proceso</SectionTitle>
         <div className="max-w-3xl">
           {steps.map((step, i) => (
             <div

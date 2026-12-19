@@ -7,22 +7,22 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Política de Privacidad",
   description:
-    "Política de privacidad de Dozelix services SpA en Concepción, Chile. Datos personales, Cal.com, Plausible Analytics, derechos ARCO y Ley 19.628.",
+    "Política de privacidad de Samuel (Dozelix services) en Concepción, Chile. Datos personales, Cal.com, Plausible Analytics, derechos ARCO y Ley 19.628.",
   alternates: { canonical: `${siteConfig.url}/privacidad` },
   openGraph: {
     title: `Política de Privacidad | ${siteConfig.name}`,
-    description: "Transparencia sobre datos personales, cookies y derechos ARCO en Dozelix services SpA.",
+    description: "Transparencia sobre datos personales, cookies y derechos ARCO en Dozelix services.",
     url: `${siteConfig.url}/privacidad`,
   },
   twitter: {
     card: "summary_large_image",
     title: `Política de Privacidad | ${siteConfig.name}`,
-    description: "Transparencia sobre datos personales, cookies y derechos ARCO en Dozelix services SpA.",
+    description: "Transparencia sobre datos personales, cookies y derechos ARCO en Dozelix services.",
   },
 }
 
 export default function Privacidad() {
-  const lastUpdate = "28 de agosto de 2026"
+  const lastUpdate = "18 de diciembre de 2026"
 
   return (
     <section className="py-16 md:py-24 bg-background">
@@ -33,7 +33,7 @@ export default function Privacidad() {
             Política de Privacidad
           </h1>
           <p className="text-sm text-muted-foreground mt-3">
-            Última actualización: {lastUpdate} · Responsable: Dozelix services SpA ·{" "}
+            Última actualización: {lastUpdate} · Responsable: Samuel (Dozelix services) ·{" "}
             <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
               {siteConfig.contactEmail}
             </a>{" "}
@@ -47,7 +47,7 @@ export default function Privacidad() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">1. Responsable del tratamiento</h2>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                <strong className="text-foreground">Dozelix services SpA</strong> es responsable del tratamiento de los datos personales recopilados en{" "}
+                <strong className="text-foreground">Samuel, operando como Dozelix services,</strong> es responsable del tratamiento de los datos personales recopilados en{" "}
                 <a href={siteConfig.url} className="text-primary-strong hover:underline">
                   {siteConfig.url}
                 </a>
@@ -61,7 +61,7 @@ export default function Privacidad() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-bold text-foreground">2. Datos que recopilamos</h2>
+              <h2 className="text-xl font-bold text-foreground">2. Datos que recopilo</h2>
               <ul className="list-disc pl-5 space-y-2 text-sm text-muted-foreground">
                 <li>
                   <strong className="text-foreground">Datos que tú entregas</strong> al agendar vía{" "}
@@ -82,7 +82,7 @@ export default function Privacidad() {
                 </li>
               </ul>
               <p className="text-xs text-muted-foreground border-l-2 border-primary/30 pl-3">
-                No solicitamos RUT, datos bancarios ni documentación sensible a través del sitio. Los pagos se gestionan por transferencia o pasarelas externas fuera de esta plataforma.
+                No solicito RUT, datos bancarios ni documentación sensible a través del sitio. Los pagos se gestionan por transferencia o pasarelas externas fuera de esta plataforma.
               </p>
             </section>
 
@@ -99,7 +99,7 @@ export default function Privacidad() {
                 <li>Cumplir obligaciones legales aplicables.</li>
               </ul>
               <p className="text-sm text-muted-foreground mt-2">
-                <strong className="text-foreground">No vendemos, cedemos ni compartimos</strong> tus datos personales con terceros para fines comerciales o de marketing. No utilizamos tu información para envío de publicidad no solicitada (spam).
+                <strong className="text-foreground">No vendo, cedo ni comparto</strong> tus datos personales con terceros para fines comerciales o de marketing. No utilizo tu información para envío de publicidad no solicitada (spam).
               </p>
             </section>
 
@@ -115,17 +115,17 @@ export default function Privacidad() {
                 <li><strong className="text-foreground">Obligación legal</strong> cuando aplique normativa tributaria o civil vigente.</li>
               </ul>
               <p className="text-sm text-muted-foreground mt-2">
-                Nos ajustamos a la <strong className="text-foreground">Ley N° 19.628</strong> sobre protección de la vida privada de Chile. La futura <strong className="text-foreground">Ley 21.719</strong> (vigente desde 2026) refuerza derechos y crea la Agencia de Protección de Datos Personales — nos comprometemos a cumplirla íntegramente.
+                Me ajusto a la <strong className="text-foreground">Ley N° 19.628</strong> sobre protección de la vida privada de Chile. La futura <strong className="text-foreground">Ley 21.719</strong> (vigente desde 2026) refuerza derechos y crea la Agencia de Protección de Datos Personales — me comprometo a cumplirla íntegramente.
               </p>
               <p className="text-xs text-muted-foreground border-l-2 border-primary/30 pl-3">
-                Al igualar principios de las normas ISO/IEC 27701 y 29100, aplicamos minimización, transparencia, seguridad y control de acceso a datos. Esto es compromiso de buenas prácticas, no certificación formal.
+                Al igualar principios de las normas ISO/IEC 27701 y 29100, aplico minimización, transparencia, seguridad y control de acceso a datos. Esto es compromiso de buenas prácticas, no certificación formal.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">5. Transferencia de datos a terceros</h2>
               <p className="text-sm text-muted-foreground">
-                Trabajamos con proveedores de tecnología que actúan como <strong className="text-foreground">encargados del tratamiento</strong> bajo contrato y medidas de seguridad:
+                Trabajo con proveedores de tecnología que actúan como <strong className="text-foreground">encargados del tratamiento</strong> bajo contrato y medidas de seguridad:
               </p>
               <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
                 <li><strong className="text-foreground">Cal.com, Inc.</strong> — Agendamiento de reuniones. Política de privacidad:{" "}
@@ -152,7 +152,7 @@ export default function Privacidad() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">6. Conservación de datos</h2>
               <p className="text-sm text-muted-foreground">
-                Conservamos los datos solo el tiempo necesario para cumplir las finalidades descritas:
+                Conservo los datos solo el tiempo necesario para cumplir las finalidades descritas:
               </p>
               <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
                 <li><strong className="text-foreground">Datos de contacto y agendamiento</strong>: máximo 12 meses desde la última gestión. Luego se eliminan o anonimizan de forma irreversible.</li>
@@ -169,7 +169,7 @@ export default function Privacidad() {
                 En cumplimiento de la Ley N° 19.628, tienes derecho a:
               </p>
               <ul className="list-disc pl-5 space-y-1 text-sm text-muted-foreground">
-                <li><strong className="text-foreground">Acceso</strong>: conocer qué datos tenemos sobre ti.</li>
+                <li><strong className="text-foreground">Acceso</strong>: conocer qué datos tengo sobre ti.</li>
                 <li><strong className="text-foreground">Rectificación</strong>: corregir datos inexactos o incompletos.</li>
                 <li><strong className="text-foreground">Cancelación</strong>: solicitar eliminación de tus datos.</li>
                 <li><strong className="text-foreground">Oposición</strong>: oponerte al tratamiento de tus datos para fines específicos.</li>
@@ -180,7 +180,7 @@ export default function Privacidad() {
                 <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>{" "}
-                con asunto <strong className="text-foreground">&ldquo;Derechos ARCO&rdquo;</strong>. Responderemos en un plazo máximo de <strong className="text-foreground">20 días hábiles</strong> conforme a la legislación vigente. También puedes presentar un reclamo ante los tribunales competentes.
+                con asunto <strong className="text-foreground">&ldquo;Derechos ARCO&rdquo;</strong>. Responderé en un plazo máximo de <strong className="text-foreground">20 días hábiles</strong> conforme a la legislación vigente. También puedes presentar un reclamo ante los tribunales competentes.
               </p>
             </section>
 
@@ -226,18 +226,18 @@ export default function Privacidad() {
             <section className="space-y-3 border-t border-border pt-6">
               <h2 className="text-xl font-bold text-foreground">9. Cambios en la política</h2>
               <p className="text-sm text-muted-foreground">
-                Esta política puede actualizarse para reflejar cambios en nuestras prácticas o en la legislación aplicable. Cualquier modificación se publicará con la fecha de última actualización en el encabezado de este documento, vigente desde su publicación en{" "}
+                Esta política puede actualizarse para reflejar cambios en mis prácticas o en la legislación aplicable. Cualquier modificación se publicará con la fecha de última actualización en el encabezado de este documento, vigente desde su publicación en{" "}
                 <a href={`${siteConfig.url}/privacidad`} className="text-primary-strong hover:underline">
                   {siteConfig.url}/privacidad
                 </a>
                 . El uso continuado del sitio implica aceptación de los cambios.
               </p>
               <p className="text-sm text-muted-foreground mt-2">
-                Para dudas o consultas, contáctanos directamente en{" "}
+                Para dudas o consultas, contáctame directamente en{" "}
                 <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline">
                   {siteConfig.contactEmail}
                 </a>{" "}
-                — Concepción, Chile. También puedes consultar nuestros{" "}
+                — Concepción, Chile. También puedes consultar mis{" "}
                 <Link href="/terminos" className="text-primary-strong hover:underline">
                   Términos y Condiciones
                 </Link>

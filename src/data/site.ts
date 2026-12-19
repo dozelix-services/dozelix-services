@@ -1,11 +1,12 @@
 export const siteConfig = {
   name: 'Dozelix services',
+  personName: 'Samuel',
   title: 'Dozelix services | Desarrollo Web y Software Pragmático en Chile',
-  description: 'Desarrollo web y de software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.',
+  description: 'Desarrollo web y de software pragmático, rápido y sin complicaciones, directo con Samuel en Chile. Creo páginas web modernas, tiendas online E-Commerce y sistemas a medida.',
   url: 'https://www.dozelix.cl',
   ogImage: 'https://www.dozelix.cl/opengraph-image',
   contactEmail: 'contacto@dozelix.cl',
-  bio: 'Dozelix services crea páginas web y sistemas digitales simples, rápidos y que funcionan de verdad, sin rodeos ni complicaciones tecnológicas.',
+  bio: 'Soy Samuel, el único detrás de Dozelix services. Creo páginas web y sistemas digitales simples, rápidos y que funcionan de verdad, sin rodeos ni complicaciones tecnológicas — y hablas directamente conmigo en todo el proceso.',
   location: 'Concepción, Chile',
   role: 'Desarrollo web y software a medida',
   keywords: [
@@ -14,7 +15,7 @@ export const siteConfig = {
     'creación de sitios web',
     'desarrollo de software',
     'e-commerce chile',
-    'empresa de desarrollo web',
+    'desarrollador web en Chile',
     'next.js',
     'react',
     'tailwind css',

@@ -1,7 +1,8 @@
 # Identidad de marca — Dozelix services
 
 Fecha: 2026-12-14 · Revisión de estilo: 2026-12-15 (ticket 0003) ·
-Responsable de uso: todo el frontend y perfiles públicos de la empresa.
+Giro a marca personal: 2026-12-18 (ticket 0006) ·
+Responsable de uso: todo el frontend y perfiles públicos de la marca personal.
 Esta guía formaliza lo que ya vive en `public/brand/` y los tokens de
 `src/css/main.css`. La revisión 2026-12-15 aplica en todo el sistema el
 estilo «terminal geométrico marino» (azul marino profundo + verde azulado
@@ -18,7 +19,7 @@ contorno tinta de las secciones afectadas.
   que la bordea (capas del logo vectorizado) es parte de la marca,
   no un adorno agregado.
 - El **«>_' verde azulado oscuro** dentro de la contraforma = el prompt de
-  terminal: la empresa vende presencia web y tecnología.
+  terminal: Samuel vende presencia web y tecnología.
 - Cero gradientes, cero brillo/glow, cero glassmorphism en la marca. La
   identidad es plana porque el sitio también lo es (ver
   `docs/diseno-anti-slop.md`).
@@ -150,12 +151,16 @@ requests a Google en runtime; subsets `latin`+`latin-ext`, `swap`):
 
 ## Voz de marca
 
-Habla la **empresa** (tienda SpA), nunca una persona:
+Habla **Samuel**, en primera persona singular (giro del 2026-12-18,
+ticket 0006; la versión de empresa quedó en el tag `empresa-2026-12-18`):
 
-- Plurales de empresa: «creamos», «respondemos», «entregamos».
+- Singular siempre: «creo», «entrego», «respondo», «trabajo contigo».
+  Nunca plural de empresa («creamos», «nuestros servicios») ni «la empresa».
+- Dozelix services es mi marca comercial; yo soy el único detrás, como
+  startup unipersonal. Nombre visible: solo «Samuel».
 - Copy concreto: plazo, pago y entregables; cero entusiasmo vacío.
-- Nada de currículum: sin «habilidades de», sin «rol de», sin primera
-  persona singular. Ver barrido persona→empresa en `docs/diseno-anti-slop.md`.
+- El barrido persona→empresa anterior (2026-12-12) queda como registro
+  histórico en `docs/diseno-anti-slop.md`, no se reescribe.
 
 ## Aplicaciones
 

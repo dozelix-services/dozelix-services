@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect } from "react"
 import { usePathname } from "next/navigation"
-import { Home, Zap, Code2, Building2, MessageSquare } from "lucide-react"
+import { Home, Zap, Code2, User, MessageSquare } from "lucide-react"
 import { handleSameRouteClick } from "@/lib/scroll-top"
 import {
   createStableBottomState,
@@ -15,7 +15,7 @@ const navItems = [
   { label: "Portafolio", href: "/portafolio", icon: Code2 },
   { label: "Servicios", href: "/servicios", icon: Zap },
   { label: "Inicio", href: "/", icon: Home },
-  { label: "Empresa", href: "/empresa", icon: Building2 },
+  { label: "Sobre mí", href: "/sobre-mi", icon: User },
   { label: "Contacto", href: "/contacto", icon: MessageSquare },
 ]
 

@@ -18,7 +18,7 @@ describe("FAQ", () => {
     const boton = screen.getByRole("button", { name: /agendar llamada/i })
     expect(boton.closest("div.hidden")).toHaveClass("lg:block")
     expect(screen.getByRole("link", { name: /ir al formulario de cotización/i })).toBeInTheDocument()
-    expect(screen.getByText(/respondemos en menos de 24 horas/i)).toBeInTheDocument()
+    expect(screen.getByText(/respondo en menos de 24 horas/i)).toBeInTheDocument()
   })
 
   it("panel lateral con las dos salidas: agendar y formulario", () => {

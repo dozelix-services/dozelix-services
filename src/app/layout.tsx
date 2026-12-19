@@ -116,6 +116,10 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
+      founder: {
+        "@type": "Person",
+        name: siteConfig.personName,
+      },
       url: siteConfig.url,
       logo: `${siteConfig.url}/android-chrome-512x512.png?v=2`,
       description: siteConfig.description,

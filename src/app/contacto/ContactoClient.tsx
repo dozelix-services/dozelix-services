@@ -22,7 +22,7 @@ export function ContactoClient() {
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             Sin formularios complejos ni esperas eternas. Elige el canal que te resulte más
-            cómodo y respondemos en menos de 24 horas hábiles.
+            cómodo y respondo en menos de 24 horas hábiles.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export function ContactoClient() {
             {/* Sin tarjeta de correo: repetiría el canal del formulario
                 de al lado (feedback 2026-12-13). El email directo sigue
                 en el footer. */}
-            {/* Ubicación como mapa reciclado (mismo activo que en Empresa):
+            {/* Ubicación como mapa reciclado (mismo activo que en Sobre mí):
                 reemplaza la tarjeta de texto — muestra, no solo dice. */}
             <figure className="overflow-hidden border border-border bg-card">
               {/* eslint-disable-next-line @next/next/no-img-element -- imagen estática local autogenerada */}
@@ -79,7 +79,7 @@ export function ContactoClient() {
               <div className="space-y-2">
                 <h2 className="text-xl font-bold text-foreground">Agenda una reunión</h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  30 minutos para entender tu proyecto y ver cómo podemos ayudarte. Sin
+                  30 minutos para entender tu proyecto y ver cómo puedo ayudarte. Sin
                   compromiso.
                 </p>
               </div>
@@ -92,7 +92,7 @@ export function ContactoClient() {
               </CalPopup>
 
               <p className="text-xs text-muted-foreground text-center">
-                Respondemos la confirmación por correo en menos de 24h hábiles
+                Respondo la confirmación por correo en menos de 24h hábiles
               </p>
             </div>
           </div>

@@ -9,7 +9,7 @@ describe("Hero", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/páginas web y tiendas online/i)
     // Regla de 3 segundos: el texto que explica el servicio está completo
     // en el primer render (SSR), no tipeado carácter a carácter.
-    expect(screen.getByText(/Creamos tu web, tienda online o sistema a medida/i)).toBeInTheDocument()
+    expect(screen.getByText(/Creo tu web, tienda online o sistema a medida/i)).toBeInTheDocument()
     // Sin duplicar el CTA fijo de Cal.com: el hero ya no trae «Agendar»
     expect(screen.queryByRole("link", { name: /agendar asesoría/i })).toBeNull()
     expect(screen.getByRole("link", { name: /explorar servicios/i })).toHaveAttribute("href", "/servicios")

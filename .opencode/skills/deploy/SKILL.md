@@ -40,4 +40,5 @@ Post-deploy (verificar el deployment automático, no darlo por hecho):
 - Verificar que `https://www.dozelix.cl` sirva el HTML nuevo (buscar un
   marcador del cambio en el HTML) y que el deployment no tenga errores
 - Probar rutas principales manualmente (`/`, `/servicios`, `/portafolio`,
-  `/empresa`, `/contacto`, `/privacidad`, `/terminos`, `/gracias` → 200)
+  `/sobre-mi`, `/contacto`, `/privacidad`, `/terminos`, `/gracias` → 200;
+  `/empresa` → redirect 308 a `/sobre-mi`)

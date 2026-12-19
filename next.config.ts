@@ -43,9 +43,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        // La página personal «Sobre mí» pasó a página de empresa.
-        source: "/sobre-mi",
-        destination: "/empresa",
+        // La antigua página de empresa (2026-12-12) volvió a personal:
+        // Dozelix es marca personal de Samuel (ticket 0006).
+        source: "/empresa",
+        destination: "/sobre-mi",
         permanent: true,
       },
       {

@@ -12,11 +12,11 @@ import { siteConfig } from "@/data/site"
 export const metadata: Metadata = {
   title: "Servicios de Desarrollo Web y E-Commerce",
   description:
-    "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce, desarrollo a medida, pentesting y optimización SEO en Chile. Sin cuotas abusivas ni intermediarios.",
+    "Explora mis servicios de creación de páginas web modernas, tiendas online E-Commerce, desarrollo a medida, pentesting y optimización SEO en Chile. Sin cuotas abusivas ni intermediarios.",
   openGraph: {
     title: `Servicios de Desarrollo Web y E-Commerce | ${siteConfig.name}`,
     description:
-      "Explora nuestros servicios de creación de páginas web modernas, tiendas online E-Commerce y desarrollo a medida en Chile.",
+      "Explora mis servicios de creación de páginas web modernas, tiendas online E-Commerce y desarrollo a medida en Chile.",
     url: `${siteConfig.url}/servicios`,
     images: [
       {
@@ -70,7 +70,7 @@ export default function Servicios() {
           </p>
           <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-foreground">¿Necesitas algo a la medida?</h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
-            Cuéntanos el problema y cotizamos un servicio nuevo con el mismo formato: alcance, plazo y precio por escrito antes de pagar.
+            Cuéntame el problema y te cotizo un servicio nuevo con el mismo formato: alcance, plazo y precio por escrito antes de pagar.
           </p>
           <Link href="/contacto" className={cn(buttonVariants({ size: "lg", className: "mt-6 gap-2" }))}>
             Solicitar cotización

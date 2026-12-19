@@ -1,16 +1,16 @@
 # Dozelix services
 
-> Desarrollo web y software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
+> Desarrollo web y software pragmático, rápido y sin complicaciones, directo con Samuel en Chile. Creo páginas web modernas, tiendas online E-Commerce y sistemas a medida.
 
-Última actualización: 2026-08-31
+Última actualización: 2026-12-18
 
 ## Sitio
 - Nombre: Dozelix services
 - URL: https://www.dozelix.cl
-- Descripción: Desarrollo web y de software pragmático, rápido y sin complicaciones. Creamos páginas web modernas, tiendas online E-Commerce y sistemas a medida en Chile.
+- Descripción: Desarrollo web y de software pragmático, rápido y sin complicaciones, directo con Samuel en Chile. Creo páginas web modernas, tiendas online E-Commerce y sistemas a medida.
 - Contacto: contacto@dozelix.cl
 - Ubicación: Concepción, Chile
-- Rubro: Empresa de desarrollo web y software
+- Rubro: Desarrollo web y software — marca personal de Samuel (Dozelix services)
 - GitHub: https://github.com/dozelix-services
 
 ## Servicios
@@ -24,7 +24,7 @@
 - Inicio: https://www.dozelix.cl/
 - Servicios: https://www.dozelix.cl/servicios
 - Portafolio: https://www.dozelix.cl/portafolio
-- Empresa: https://www.dozelix.cl/empresa
+- Sobre mí: https://www.dozelix.cl/sobre-mi
 - Contacto: https://www.dozelix.cl/contacto
 - Privacidad: https://www.dozelix.cl/privacidad
 - Términos: https://www.dozelix.cl/terminos
@@ -38,7 +38,7 @@
 - Analytics: Plausible (cookieless, con consentimiento); GA4, Microsoft Clarity y Meta Pixel opcionales por entorno, también con consentimiento
 
 ## Keywords
-- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, empresa de desarrollo web, next.js, react, tailwind css, desarrollo pragmático, Dozelix services, diseño web profesional
+- desarrollo web, páginas web chile, creación de sitios web, desarrollo de software, e-commerce chile, desarrollador web en Chile, next.js, react, tailwind css, desarrollo pragmático, Dozelix services, diseño web profesional
 
 ## Sitemap
 - https://www.dozelix.cl/sitemap.xml

@@ -27,7 +27,7 @@ export default function NotFound() {
               Página no encontrada
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
-              La página que buscas no existe o fue movida. Te llevamos de vuelta a los lugares que importan para tu PyME.
+              La página que buscas no existe o fue movida. Te llevo de vuelta a los lugares que importan para tu PyME.
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export default function NotFound() {
           </div>
 
           <p className="text-xs text-muted-foreground pt-4">
-            ¿Crees que es un error? Escríbenos a{" "}
+            ¿Crees que es un error? Escríbeme a{" "}
             <a href={`mailto:${siteConfig.contactEmail}`} className="text-primary-strong hover:underline font-medium">
               {siteConfig.contactEmail}
             </a>{" "}

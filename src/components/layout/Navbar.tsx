@@ -11,7 +11,7 @@ import { handleSameRouteClick } from "@/lib/scroll-top"
 const links = [
   { href: "/portafolio", label: "Portafolio" },
   { href: "/servicios", label: "Servicios" },
-  { href: "/empresa", label: "Empresa" },
+  { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/contacto", label: "Contacto" },
 ]
 

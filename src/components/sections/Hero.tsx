@@ -3,7 +3,7 @@ import { TrackLink } from "@/components/ui/TrackLink"
 import { HeroDecor } from "@/components/sections/HeroDecor"
 import { ArrowRight } from "lucide-react"
 
-// Anti-SLOP: sin orbes con blur ni badges con brillo. La tienda se presenta
+// Anti-SLOP: sin orbes con blur ni badges con brillo. La marca personal se presenta
 // como catálogo: qué se vende, en qué plazo y con qué pago — datos, no
 // adjetivos. A la derecha vuelve la web embebida en CSS (HeroDecor),
 // restaurada por decisión del negocio (2026-12-12): es la primera impresión
@@ -29,7 +29,7 @@ export function Hero() {
 
           {/* Texto completo en SSR, visible en el primer paint */}
           <p className="max-w-2xl text-base sm:text-lg text-muted-foreground font-sans leading-relaxed">
-            Creamos tu web, tienda online o sistema a medida en 5 a 10 días hábiles. Catálogo de servicios con precio cerrado tras una llamada de 30 minutos, sin suscripciones.
+            Creo tu web, tienda online o sistema a medida en 5 a 10 días hábiles. Catálogo de servicios con precio cerrado tras una llamada de 30 minutos, sin suscripciones.
           </p>
 
           {/* Sin CTA «Agendar» en el hero: duplicaba al botón fijo móvil de

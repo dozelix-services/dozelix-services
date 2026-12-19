@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 }
 
 export default function Terminos() {
-  const lastUpdate = "25 de agosto de 2026"
+  const lastUpdate = "18 de diciembre de 2026"
 
   return (
     <section className="py-16 md:py-24 bg-background">
@@ -50,7 +50,7 @@ export default function Terminos() {
                   {siteConfig.url}
                 </a>{" "}
                 y la prestación de servicios de desarrollo web, e-commerce y sistemas a medida por{" "}
-                <strong className="text-foreground">Dozelix services</strong> a PyMEs y personas en Chile.
+                <strong className="text-foreground">Samuel (Dozelix services)</strong> a PyMEs y personas en Chile.
               </p>
             </section>
 
@@ -101,7 +101,7 @@ export default function Terminos() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">7. Estándares y calidad (ISO/IEC)</h2>
               <p className="text-sm text-muted-foreground">
-                Trabajamos con buenas prácticas inspiradas en{" "}
+                Trabajo con buenas prácticas inspiradas en{" "}
                 <strong className="text-foreground">ISO/IEC 27001 (seguridad), 25010 (calidad software) y 29100 (privacidad)</strong>: control de cambios, backups, revisión de vulnerabilidades y pruebas en móvil/velocidad antes de lanzar. Sin certificación formal, pero con compromiso de mejora continua.
               </p>
             </section>
@@ -116,14 +116,14 @@ export default function Terminos() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">9. Disponibilidad y enlaces</h2>
               <p className="text-sm text-muted-foreground">
-                Procuramos disponibilidad alta (Vercel), pero no garantizamos uptime 100%. Enlaces a GitHub o Cal.com son de terceros bajo sus términos.
+                Procuro disponibilidad alta (Vercel), pero no garantizo uptime 100%. Enlaces a GitHub o Cal.com son de terceros bajo sus términos.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">10. Limitación de responsabilidad</h2>
               <p className="text-sm text-muted-foreground">
-                En la medida permitida por ley chilena, la responsabilidad se limita al monto pagado por el servicio que originó el reclamo. No respondemos por lucro cesante indirecto o pérdida de datos si el cliente no respalda. Nada aquí limita derechos irrenunciables del consumidor (Ley 19.496 si aplica como consumidor final).
+                En la medida permitida por ley chilena, la responsabilidad se limita al monto pagado por el servicio que originó el reclamo. No respondo por lucro cesante indirecto o pérdida de datos si el cliente no respalda. Nada aquí limita derechos irrenunciables del consumidor (Ley 19.496 si aplica como consumidor final).
               </p>
             </section>
 
@@ -141,7 +141,7 @@ export default function Terminos() {
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-foreground">12. Modificaciones</h2>
               <p className="text-sm text-muted-foreground">
-                Podemos actualizar estos Términos con nueva fecha arriba. Cambios relevantes se comunican en el sitio. El uso continuado implica aceptación.
+                Puedo actualizar estos Términos con nueva fecha arriba. Cambios relevantes se comunican en el sitio. El uso continuado implica aceptación.
               </p>
             </section>
 

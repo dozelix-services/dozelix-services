@@ -13,7 +13,7 @@ import { ArrowRight } from "lucide-react"
 export const metadata: Metadata = {
   title: "Desarrollo Web y Software para PyMEs en Chile",
   description:
-    "Creamos páginas web modernas, tiendas online y sistemas a medida rápidos y sin complicaciones para PyMEs en Concepción y todo Chile. Cotiza sin compromiso.",
+    "Creo páginas web modernas, tiendas online y sistemas a medida rápidos y sin complicaciones para PyMEs en Concepción y todo Chile, directo conmigo. Cotiza sin compromiso.",
   openGraph: {
     title: `Desarrollo Web y Software para PyMEs | ${siteConfig.name}`,
     description:
@@ -58,7 +58,7 @@ const faqJsonLd = {
       name: "¿Cuáles son las formas de pago disponibles?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Trabajamos con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). El pago se estructura por hitos acordados en la propuesta: un anticipo al iniciar y el saldo contra entregas verificables, hasta la publicación y entrega final.",
+        text: "Trabajo con transferencia bancaria (pesos chilenos - CLP), tarjetas de crédito/débito y pasarelas integradas (Mercado Pago / WebPay). El pago se estructura por hitos acordados en la propuesta: un anticipo al iniciar y el saldo contra entregas verificables, hasta la publicación y entrega final.",
       },
     },
     {
@@ -66,7 +66,7 @@ const faqJsonLd = {
       name: "¿Tendré acceso para editar mi propia web o necesito programador?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Entregamos las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizamos actualizaciones directas. Te capacitamos para que tengas autonomía total sobre tu contenido.",
+        text: "Entrego las páginas con paneles autoadministrables sencillos si lo requieres, o bien realizo las actualizaciones por ti. Te capacito para que tengas autonomía total sobre tu contenido.",
       },
     },
     {
@@ -74,7 +74,7 @@ const faqJsonLd = {
       name: "¿Incluyen hosting y dominio?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Te asesoramos en la compra de tu dominio (.cl o .com) y configuramos el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.",
+        text: "Te asesoro en la compra de tu dominio (.cl o .com) y configuro el hosting de alta velocidad en Vercel o servidores optimizados, garantizando máxima seguridad (SSL) y rendimiento.",
       },
     },
   ],
@@ -95,7 +95,7 @@ export default function Home() {
                 Catálogo de servicios web
               </h2>
               <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
-                Seis servicios con plazo y pago publicados. Eliges uno, agendamos una llamada de 30 minutos y recibes propuesta con precio cerrado.
+                Seis servicios con plazo y pago publicados. Eliges uno, agendo contigo una llamada de 30 minutos y recibes propuesta con precio cerrado.
               </p>
             </div>
             <Link

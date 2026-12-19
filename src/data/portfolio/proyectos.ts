@@ -29,7 +29,7 @@ export const proyectos: Proyecto[] = [
     problem:
       "Un estanque puede rebalsar o quedarse seco sin aviso oportuno; se necesitaba conocer el nivel en tiempo real y conservar el historial ante cortes de Wi-Fi o internet.",
     context:
-      "Proyecto IoT (TI3042) de la empresa: firmware del ESP32, cableado de sensores y app Android desarrollados de punta a punta.",
+      "Proyecto IoT (TI3042): firmware del ESP32, cableado de sensores y app Android desarrollados de punta a punta.",
     stack: ["ESP32 (PlatformIO)", "Kotlin", "Jetpack Compose", "Room/SQLite", "Cloud Firestore", "HMAC-SHA256"],
     role: "Firmware, hardware y app Android",
     result:
@@ -46,11 +46,11 @@ export const proyectos: Proyecto[] = [
     status: "ACTIVE",
     category: "web",
     description:
-      "Tienda de servicios construida con Next.js 16, React 19, TypeScript y Tailwind CSS.",
+      "Mi tienda de servicios construida con Next.js 16, React 19, TypeScript y Tailwind CSS.",
     problem:
-      "La empresa necesitaba una presencia web profesional que mostrara sus servicios de desarrollo de forma clara y atractiva para PyMEs en Chile.",
+      "Necesitaba una presencia web profesional que mostrara mis servicios de desarrollo de forma clara y atractiva para PyMEs en Chile.",
     context:
-      "Canal de venta de Dozelix services: catálogo de servicios con cotización y agendamiento integrados, con diseño cuidado en móvil y escritorio.",
+      "Mi canal de venta: catálogo de servicios con cotización y agendamiento integrados, con diseño cuidado en móvil y escritorio.",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
     role: "Diseño y desarrollo full-stack",
     result:

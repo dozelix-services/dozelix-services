@@ -34,12 +34,12 @@ describe("next.config — headers de seguridad y redirect", () => {
     expect(csp).toMatch(/https:\/\/www\.facebook\.com/)
   })
 
-  it("redirects: /sobre-mi → /empresa y dozelix.cl → www, permanentes", async () => {
+  it("redirects: /empresa → /sobre-mi y dozelix.cl → www, permanentes", async () => {
     const rules = await nextConfig.redirects!()
     expect(rules).toHaveLength(2)
     expect(rules[0]).toMatchObject({
-      source: "/sobre-mi",
-      destination: "/empresa",
+      source: "/empresa",
+      destination: "/sobre-mi",
       permanent: true,
     })
     expect(rules[1]).toMatchObject({

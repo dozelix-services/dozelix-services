@@ -89,11 +89,10 @@ export function ProjectCard({ proyecto, destacado = proyecto.featured }: Project
           ))}
         </ul>
 
-        {/* «Ejecución» de la empresa, no «Rol» de una persona: la tienda
-            habla como SpA, no como portafolio personal. */}
+        {/* «Mi rol»: esto es trabajo mío, como marca personal (Samuel). */}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
           <p className="text-xs text-muted-foreground">
-            <span className="font-mono uppercase tracking-wider text-primary-strong">Ejecución: </span>
+            <span className="font-mono uppercase tracking-wider text-primary-strong">Mi rol: </span>
             {proyecto.role}
           </p>
           <ProjectLinks githubUrl={proyecto.githubUrl} demoUrl={proyecto.demoUrl} />

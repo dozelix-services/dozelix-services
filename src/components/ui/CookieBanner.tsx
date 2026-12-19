@@ -65,9 +65,9 @@ export function CookieBanner() {
         </div>
 
         <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-          Usamos cookies necesarias para que el sitio y el agendamiento con{" "}
+          Uso cookies necesarias para que el sitio y el agendamiento con{" "}
           <span className="font-medium text-foreground">Cal.com</span> funcionen. Las analíticas
-          (Plausible, cookieless) solo se activan si aceptas. Lee nuestra{" "}
+          (Plausible, cookieless) solo se activan si aceptas. Lee mi{" "}
           <Link href="/privacidad" className="text-primary-strong hover:underline font-medium">
             Política de Privacidad
           </Link>{" "}

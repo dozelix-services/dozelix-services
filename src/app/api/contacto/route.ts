@@ -91,7 +91,7 @@ export async function POST(request: Request) {
   if (error) {
     console.error("[contacto] Resend error:", error.message)
     return NextResponse.json(
-      { ok: false, error: "No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos a contacto@dozelix.cl." },
+      { ok: false, error: "No pudimos enviar tu mensaje. Intenta de nuevo o escríbeme a contacto@dozelix.cl." },
       { status: 502 },
     )
   }

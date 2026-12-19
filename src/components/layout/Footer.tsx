@@ -15,7 +15,7 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground" aria-label="Enlaces del sitio">
             <Link href="/servicios" className="hover:text-primary-strong transition-colors">Servicios</Link>
-            <Link href="/empresa" className="hover:text-primary-strong transition-colors">Empresa</Link>
+            <Link href="/sobre-mi" className="hover:text-primary-strong transition-colors">Sobre mí</Link>
             <Link href="/contacto" className="hover:text-primary-strong transition-colors">Contacto</Link>
             <span className="hidden sm:inline text-border">|</span>
             <Link href="/privacidad" className="hover:text-primary-strong transition-colors">Privacidad</Link>
@@ -28,7 +28,7 @@ export function Footer() {
 
         <div className="border-t border-border mt-6 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Dozelix services. Todos los derechos reservados.</p>
-          <p className="text-muted-foreground">Tienda de servicios web · Concepción, Chile</p>
+          <p className="text-muted-foreground">Samuel · Desarrollo web y software · Concepción, Chile</p>
         </div>
       </Container>
     </footer>

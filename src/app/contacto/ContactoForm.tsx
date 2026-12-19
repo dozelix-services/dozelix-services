@@ -89,9 +89,9 @@ export function ContactoForm() {
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       <div className="space-y-2">
-        <h2 className="text-xl font-bold text-foreground">Cuéntanos tu proyecto</h2>
+        <h2 className="text-xl font-bold text-foreground">Cuéntame tu proyecto</h2>
         <p className="text-sm text-muted-foreground">
-          Respondemos en menos de 24 horas hábiles. Sin compromiso.
+          Respondo en menos de 24 horas hábiles. Sin compromiso.
         </p>
       </div>
 
@@ -188,7 +188,7 @@ export function ContactoForm() {
         {sending ? "Enviando…" : "Enviar cotización"}
       </button>
       <p className="text-xs text-muted-foreground text-center">
-        Al enviar aceptas que te contactemos por este medio. Sin spam ni cesión de datos.
+        Al enviar aceptas que te contacte por este medio. Sin spam ni cesión de datos.
       </p>
     </form>
   )
